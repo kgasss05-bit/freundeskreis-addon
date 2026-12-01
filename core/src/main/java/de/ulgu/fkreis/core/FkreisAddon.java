@@ -16,7 +16,7 @@ import net.labymod.api.util.logging.Logging;
 
 /**
  * Freundeskreis – ULGU Software.
- * Steckbrief, Sammelbuch, Notizbuch-Regal, Freundschafts-Muenzen, Kalender (Geburtstage + HUD) und Fotoalbum.
+ * Steckbrief, Sammelbuch, Notizbuch-Regal, Freundschafts-Muenzen, Kalender (Geburtstage + HUD) und Name-Tag-Farbe.
  */
 @AddonMain
 public class FkreisAddon extends LabyAddon<FkreisConfig> {
@@ -54,6 +54,9 @@ public class FkreisAddon extends LabyAddon<FkreisConfig> {
     this.labyAPI().tagRegistry().registerAfter("fkreis_coin", "fkreis_cake",
         PositionType.RIGHT_TO_NAME, new CakeNameTag());
 
+    // Name-Tag-Farben (eigene und die anderer Addon-Nutzer)
+    this.registerListener(new de.ulgu.fkreis.core.tag.NameTagListener(this));
+
     // HUD-Widget "Naechster Geburtstag"
     try {
       this.labyAPI().hudWidgetRegistry().register(new BirthdayWidget(this));
@@ -67,7 +70,6 @@ public class FkreisAddon extends LabyAddon<FkreisConfig> {
     this.registerCommand(new FkCommands.Steckbrief());
     this.registerCommand(new FkCommands.Hub());
     this.registerCommand(new FkCommands.Kalender());
-    this.registerCommand(new FkCommands.Fotoalbum());
 
     // Tagebuch: privat, nur ueber /fk oder die Taste – bewusst NICHT im Freundeskreis-Rad
     this.registerListener(new de.ulgu.fkreis.core.diary.DiaryTicker(this));

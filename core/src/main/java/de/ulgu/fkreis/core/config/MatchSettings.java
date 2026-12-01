@@ -13,9 +13,9 @@ import net.labymod.api.util.MethodOrder;
 /** Unterseite "Freunde-Match". */
 public class MatchSettings extends Config {
 
-  /** Wenn an: Sucht jemand auf dem Server nach passenden Spielern, werden deine Antworten zum Vergleichen geschickt. */
+  /** Wenn an: Sucht jemand auf dem Server nach passenden Spielern, werden alle deine 100 Antworten an ihn geschickt. Standard: aus. */
   @SwitchSetting
-  private final ConfigProperty<Boolean> participate = new ConfigProperty<>(true);
+  private final ConfigProperty<Boolean> participate = new ConfigProperty<>(false);
 
   /** "Blockmatch" im Freundeskreis-Rad zeigen. */
   @SwitchSetting

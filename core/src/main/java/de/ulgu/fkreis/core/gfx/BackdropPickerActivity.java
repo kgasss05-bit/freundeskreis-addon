@@ -37,9 +37,11 @@ public class BackdropPickerActivity extends FkActivity {
   }
 
   private float[] cell(int i) {
-    float cw = 104, ch = 70;
+    // bei kleinem Fenster schrumpfen die Felder, damit alle drei Reihen sichtbar bleiben
+    float f = Math.max(0.45F, Math.min(1F, Math.min((this.h - 46) / 210F, (this.w - 8) / 416F)));
+    float cw = 104 * f, ch = 70 * f;
     float x0 = this.x + (this.w - 4 * cw) / 2F, y0 = this.y + Math.max(40, (this.h - ((Backdrop.IDS.length + 3) / 4) * ch) / 2F + 10);
-    return new float[] {x0 + (i % 4) * cw + 4, y0 + (i / 4) * ch, 96, 52};
+    return new float[] {x0 + (i % 4) * cw + 4 * f, y0 + (i / 4) * ch, 96 * f, 52 * f};
   }
 
   @Override

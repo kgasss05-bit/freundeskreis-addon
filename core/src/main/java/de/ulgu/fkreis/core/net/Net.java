@@ -220,10 +220,38 @@ public class Net {
   // ------------------------------------------------------------------ Laby-Broadcast
 
   private static final String KEY = "fkreis";
-  private final AlbumShare album = new AlbumShare();
+  private final de.ulgu.fkreis.core.tag.NameTags nameTags = new de.ulgu.fkreis.core.tag.NameTags();
+  private String lastNameTag;
+  private long lastNameTagAt;
 
-  public AlbumShare album() {
-    return this.album;
+  public de.ulgu.fkreis.core.tag.NameTags nameTags() {
+    return this.nameTags;
+  }
+
+  /** Teilt die eigene Name-Tag-Farbe mit den anderen Addon-Nutzern auf dem Server: nur wenn der Schalter an ist, bei Aenderung und alle 30 Sekunden. */
+  private void shareNameTag() {
+    var cfg = this.addon.configuration().nameTag();
+    String choice = cfg.share().get() ? cfg.choice().get() : "";
+    if (!de.ulgu.fkreis.core.tag.NameFx.valid(choice)) {
+      choice = "";
+    }
+    if (!Laby.labyAPI().minecraft().isIngame()) {
+      this.lastNameTag = null; // nach dem naechsten Beitreten neu schicken
+      return;
+    }
+    boolean silent = choice.isEmpty() && (this.lastNameTag == null || this.lastNameTag.isEmpty());
+    if (silent) {
+      this.lastNameTag = "";
+      return;
+    }
+    long now = System.currentTimeMillis();
+    if (choice.equals(this.lastNameTag) && now - this.lastNameTagAt < 30_000L) {
+      return;
+    }
+    if (this.broadcast(null, "NTC", choice.isEmpty() ? null : choice)) {
+      this.lastNameTag = choice;
+      this.lastNameTagAt = now;
+    }
   }
 
   private final MatchShare matchShare = new MatchShare();
@@ -401,24 +429,8 @@ public class Net {
         this.diaryShare.onChunk(from, payload);
         break;
       }
-      case "ALQ": {
-        this.album.onRequest(from);
-        break;
-      }
-      case "ALC": {
-        this.album.onCount(from, payload);
-        break;
-      }
-      case "ALN": {
-        this.album.onDenied(from);
-        break;
-      }
-      case "ALP": {
-        this.album.onPhoto(from, payload);
-        break;
-      }
-      case "ALX": {
-        this.album.onPart(from, payload);
+      case "NTC": {
+        this.nameTags.onReceive(from, payload);
         break;
       }
       case "BDY": {
@@ -452,6 +464,10 @@ public class Net {
     if (event.phase() != Phase.POST) {
       return;
     }
+    if (!this.addon.on()) { // Addon ausgeschaltet: nichts verarbeiten, nichts speichern, nichts senden
+      this.mainThread.clear();
+      return;
+    }
     Runnable r;
     while ((r = this.mainThread.poll()) != null) {
       r.run();
@@ -469,9 +485,11 @@ public class Net {
     }
 
     ++this.ticks;
-    this.album.tick(this);
     this.diaryShare.tick(this);
     this.stickerShare.tick();
+    if (this.ticks % 20 == 7) {
+      this.shareNameTag();
+    }
     if (this.ticks % 40 == 1) {
       this.refreshFriendSince();
     }
@@ -479,7 +497,7 @@ public class Net {
       this.birthdayField();
     }
     // Einmal am Tag: am eigenen Geburtstag allen Online-Freunden Bescheid geben + Hinweise
-    if (this.ticks % 200 == 0 && this.addon.on()) {
+    if (this.ticks % 200 == 0) {
       this.birthdayBroadcast();
       this.birthdayReminders();
     }

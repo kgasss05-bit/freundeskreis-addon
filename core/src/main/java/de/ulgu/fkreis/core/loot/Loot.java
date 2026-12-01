@@ -140,12 +140,9 @@ public final class Loot {
 
   public void save() {
     try {
-      Files.createDirectories(FILE.getParent());
-      try (Writer w = Files.newBufferedWriter(FILE, StandardCharsets.UTF_8)) {
-        GSON.toJson(this, w);
-      }
-    } catch (Exception e) {
-      FkreisAddon.log().warn("Truhe konnte nicht gespeichert werden: " + e);
+      de.ulgu.fkreis.core.data.Disk.write(FILE, GSON.toJson(this));
+    } catch (RuntimeException e) {
+      de.ulgu.fkreis.core.FkreisAddon.log().warn("Freundeskreis: " + e);
     }
   }
 
@@ -194,6 +191,13 @@ public final class Loot {
   public static int price(String id) {
     if (id.startsWith(MobStickers.PREFIX)) {
       return MobStickers.price(id.substring(MobStickers.PREFIX.length()));
+    }
+    if (id.startsWith("fx:")) {
+      try {
+        return de.ulgu.fkreis.core.tag.NameFx.price(Integer.parseInt(id.substring(3)));
+      } catch (NumberFormatException e) {
+        return Integer.MAX_VALUE;
+      }
     }
     switch (id) {
       case "wood:dark_oak":

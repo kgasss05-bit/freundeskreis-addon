@@ -26,7 +26,7 @@ import net.labymod.api.Laby;
  * Tagebuch teilen – freiwillig und nur per Code.
  *
  * Wer teilt, erzeugt einen Code. Wer den Code kennt, kann das Tagebuch lesen (nicht aendern), solange
- * beide mit dem Addon auf demselben Server online sind. Ablauf ueber denselben Laby-Broadcast wie das Fotoalbum:
+ * beide mit dem Addon auf demselben Server online sind. Ablauf ueber den Laby-Broadcast:
  * Anfrage "DRQ" (enthaelt nur einen Pruefwert aus Code + eigener UUID, nie den Code selbst) ->
  * der Besitzer schickt das Tagebuch gepackt und mit dem Code verschluesselt in Stuecken "DRC" zurueck.
  * Ohne den Code kann also niemand mitlesen, auch wenn er die Nachrichten sieht.

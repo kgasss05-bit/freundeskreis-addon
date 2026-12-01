@@ -73,12 +73,9 @@ public class Tapes {
 
   public void save() {
     try {
-      Files.createDirectories(FILE.getParent());
-      try (Writer w = Files.newBufferedWriter(FILE, StandardCharsets.UTF_8)) {
-        GSON.toJson(this, w);
-      }
-    } catch (Exception e) {
-      FkreisAddon.log().warn("Mixtapes konnten nicht gespeichert werden: " + e);
+      de.ulgu.fkreis.core.data.Disk.write(FILE, GSON.toJson(this));
+    } catch (RuntimeException e) {
+      de.ulgu.fkreis.core.FkreisAddon.log().warn("Freundeskreis: " + e);
     }
   }
 

@@ -38,8 +38,6 @@ public class Store {
   public Map<String, String> birthdayToday = new HashMap<>();
   /** uuid -> Datum, an dem wir schon gratuliert/benachrichtigt haben. */
   public Map<String, String> birthdayNotified = new HashMap<>();
-  /** Fotoalbum. */
-  public List<Photo> photos = new ArrayList<>();
 
   public static Path dir() {
     return FILE.getParent();
@@ -74,16 +72,12 @@ public class Store {
     if (this.birthdayCommitted == null) this.birthdayCommitted = "";
     if (this.birthdayToday == null) this.birthdayToday = new HashMap<>();
     if (this.birthdayNotified == null) this.birthdayNotified = new HashMap<>();
-    if (this.photos == null) this.photos = new ArrayList<>();
   }
 
   public void save() {
     try {
-      Files.createDirectories(FILE.getParent());
-      try (Writer w = Files.newBufferedWriter(FILE, StandardCharsets.UTF_8)) {
-        GSON.toJson(this, w);
-      }
-    } catch (Exception e) {
+      Disk.write(FILE, GSON.toJson(this));
+    } catch (RuntimeException e) {
       de.ulgu.fkreis.core.FkreisAddon.log().warn("Freundeskreis: " + e);
     }
   }

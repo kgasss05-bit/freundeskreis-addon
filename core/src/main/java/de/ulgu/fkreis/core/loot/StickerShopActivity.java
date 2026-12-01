@@ -28,8 +28,12 @@ public class StickerShopActivity extends FkActivity {
   private long shakeUntil;
   private final Grotto grotto = new Grotto();
 
-  /** 0 = Sticker-Grotte, 1 = die Holz-Grotte am anderen Ende der Schiene. */
+  /** 0 = Sticker-Grotte, 1 = Holz-Grotte, 2 = Farbeffekt-Grotte (jeweils eine Lore weiter). */
   private int room;
+  /** Mit welcher Lore gefahren wird: true = die rechte (weiter), false = die linke (zurueck). */
+  private boolean rideRight = true;
+  private int fx = -1, fxPage;
+  private final long[] fxBought = new long[de.ulgu.fkreis.core.tag.NameFx.COUNT];
   /** Zeitpunkt, zu dem die Lore losgefahren ist (0 = sie steht). */
   private long rideAt;
   private boolean switched = true, arriving = true;
@@ -51,18 +55,38 @@ public class StickerShopActivity extends FkActivity {
     return a;
   }
 
+  /** Oeffnet direkt die Farbeffekt-Grotte (aus der Name-Tag-Auswahl heraus). */
+  public static StickerShopActivity effects() {
+    StickerShopActivity a = new StickerShopActivity();
+    a.room = 2;
+    a.grotto.skipOutside();
+    return a;
+  }
+
   // ------------------------------------------------------------------ Schiene und Lore
 
   private float cartSize() {
     return Math.max(32F, Math.min(56F, this.w * 0.055F));
   }
 
-  /** Wo die Lore steht: in der Sticker-Grotte rechts neben den Strahlen, in der Holz-Grotte links davon. */
-  private float cartHome(int inRoom) {
+  /** Gibt es in dieser Grotte eine Lore auf dieser Seite? Rechts geht es weiter, links zurueck. */
+  private boolean hasCart(int inRoom, boolean right) {
+    return right ? inRoom < 2 : inRoom > 0;
+  }
+
+  /** Wo die Lore steht: rechts neben den Strahlen (weiter) bzw. links davon (zurueck). */
+  private float cartHome(int inRoom, boolean right) {
     float cs = this.cartSize();
-    if (inRoom == 0) {
-      float[] last = this.slot(this.offer.length - 1);
-      return Math.max(this.x + this.w * 0.80F, last[0] + last[2] / 2F + 20 + cs / 2F);
+    if (right) {
+      if (inRoom == 0) {
+        float[] last = this.slot(this.offer.length - 1);
+        return Math.max(this.x + this.w * 0.80F, last[0] + last[2] / 2F + 20 + cs / 2F);
+      }
+      float[] last = this.woodSlot(Backdrop.IDS.length - 1);
+      return Math.min(this.x + this.w - cs / 2F - 6F, Math.max(this.x + this.w * 0.88F, last[0] + last[2] / 2F + 14 + cs / 2F));
+    }
+    if (inRoom == 2) {
+      return this.x + Math.max(cs / 2F + 12F, this.w * 0.09F);
     }
     float[] first = this.woodSlot(0);
     return Math.min(this.x + this.w * 0.20F, first[0] - first[2] / 2F - 14 - cs / 2F);
@@ -76,16 +100,24 @@ public class StickerShopActivity extends FkActivity {
     return this.rideAt > 0 && System.currentTimeMillis() - this.rideAt < OUT_MS + DARK_MS + IN_MS;
   }
 
-  private boolean cartHit(float mx, float my) {
-    float cs = this.cartSize(), cx = this.cartHome(this.room);
+  private boolean cartHit(float mx, float my, boolean right) {
+    float cs = this.cartSize(), cx = this.cartHome(this.room, right);
     return G.in(mx, my, cx - cs / 2F - 5, this.railY() + 7 - cs * 0.5F - 5, cs + 10, cs * 0.5F + 12);
   }
 
   /** Schiene vom Stellplatz bis zum Rand der Grotte und die Lore darauf (sie faehrt beim Anklicken hinaus und drueben herein). */
   private void drawCart(Stack s, float mx, float my) {
+    for (int k = 0; k < 2; k++) {
+      if (this.hasCart(this.room, k == 1)) {
+        this.drawCartSide(s, mx, my, k == 1);
+      }
+    }
+  }
+
+  private void drawCartSide(Stack s, float mx, float my, boolean right) {
     long now = System.currentTimeMillis();
-    float cs = this.cartSize(), home = this.cartHome(this.room), ry = this.railY();
-    boolean right = this.room == 0; // in der Sticker-Grotte fuehrt die Schiene nach rechts hinaus, in der Holz-Grotte nach links
+    float cs = this.cartSize(), home = this.cartHome(this.room, right), ry = this.railY();
+    boolean active = this.rideAt != 0 && right == (this.switched ? !this.rideRight : this.rideRight); // nur die Lore, die gerade faehrt
     float from = right ? home - cs * 0.9F : this.x, to = right ? this.x + this.w : home + cs * 0.9F;
     // Steinboden unter dem Gleis bis zum Bildrand, damit die Schiene nicht ins Leere fuehrt
     float floorY = this.y + this.h - Grotto.FLOOR;
@@ -121,7 +153,7 @@ public class StickerShopActivity extends FkActivity {
     }
     // Lore: steht, faehrt hinaus (immer schneller) oder kommt herein (wird langsamer)
     float cx = home;
-    long e = this.rideAt == 0 ? -1 : now - this.rideAt;
+    long e = !active ? -1 : now - this.rideAt;
     if (e >= 0 && e < OUT_MS) {
       float f = e / (float) OUT_MS;
       float edge = right ? this.x + this.w + cs : this.x - cs;
@@ -134,8 +166,8 @@ public class StickerShopActivity extends FkActivity {
       cx = edge + (home - edge) * ease;
     }
     if (cx > -9000F) {
-      boolean over = this.rideAt == 0 && this.cartHit(mx, my);
-      float bump = this.rideAt == 0 ? 0F : (float) Math.abs(Math.sin(now / 45.0)) * 1.2F;
+      boolean over = this.rideAt == 0 && this.cartHit(mx, my, right);
+      float bump = !active ? 0F : (float) Math.abs(Math.sin(now / 45.0)) * 1.2F;
       if (over) { // leuchtet auf wie der Hoehleneingang
         float pulse = 0.7F + 0.3F * (float) Math.sin(now / 200.0);
         for (int i = 0; i < 5; i++) {
@@ -188,9 +220,10 @@ public class StickerShopActivity extends FkActivity {
     }
     if (e >= OUT_MS + DARK_MS / 2 && !this.switched) {
       this.switched = true;
-      this.room = 1 - this.room;
+      this.room += this.rideRight ? 1 : -1;
       this.selected = -1;
       this.wood = -1;
+      this.fx = -1;
     }
     int due = (int) (e / 210L); // Schienenstoesse: tak-tak ... tak-tak
     if (e >= OUT_MS + DARK_MS && !this.arriving) { // auch beim Hereinrollen hoert man die Lore
@@ -306,6 +339,161 @@ public class StickerShopActivity extends FkActivity {
     return true;
   }
 
+  // ------------------------------------------------------------------ Farbeffekt-Grotte
+
+  private static String fxName(int id) {
+    return L.raw("fkreis.ui.fx." + id);
+  }
+
+  private static String ownName() {
+    String n = net.labymod.api.Laby.labyAPI().getName();
+    return n == null ? "Steve" : n;
+  }
+
+  private int fxCols() {
+    return 3;
+  }
+
+  /** Bereich fuer die Karten: {links, oben, breite, hoehe der Karte, Zeilen}. */
+  private float[] fxArea() {
+    float cs = this.cartSize();
+    float left = this.cartHome(2, false) + cs / 2F + 20F, right = this.x + this.w - 16F, top = this.y + 50F, bottom = this.y + this.h - Grotto.FLOOR - 6F;
+    float cw = Math.max(70F, (right - left - (this.fxCols() - 1) * 8F) / this.fxCols()), ch = 32F;
+    int rows = Math.max(1, Math.min(4, (int) ((bottom - top) / (ch + 8F))));
+    return new float[] {left, top, cw, ch, rows};
+  }
+
+  private int fxPerPage() {
+    return this.fxCols() * (int) this.fxArea()[4];
+  }
+
+  private int fxPages() {
+    return (de.ulgu.fkreis.core.tag.NameFx.COUNT + this.fxPerPage() - 1) / this.fxPerPage();
+  }
+
+  private float[] fxCard(int local) {
+    float[] a = this.fxArea();
+    return new float[] {a[0] + (local % this.fxCols()) * (a[2] + 8F), a[1] + (local / this.fxCols()) * (a[3] + 8F), a[2], a[3]};
+  }
+
+  private float[] fxButton() {
+    return new float[] {this.x + this.w / 2F - 10, this.y + this.h - 32, 150, 18};
+  }
+
+  private float[] fxArrow(boolean next) {
+    float[] a = this.fxArea();
+    return new float[] {next ? a[0] + this.fxCols() * (a[2] + 8F) - 30F : a[0], this.y + this.h - 32, 28, 18};
+  }
+
+  private void drawEffects(Stack s, float mx, float my) {
+    Grotto.drawInside(s, this.x, this.y, this.w, this.h);
+    this.drawCart(s, mx, my);
+    this.header(s, L.t("loot.effects"), mx, my);
+    Loot.balance(s, this.x + this.w - 10, this.y + 38);
+    long now = System.currentTimeMillis();
+    String cur = de.ulgu.fkreis.core.FkreisAddon.get().configuration().nameTag().choice().get();
+    int per = this.fxPerPage(), from = this.fxPage * per;
+    for (int local = 0; local < per && from + local < de.ulgu.fkreis.core.tag.NameFx.COUNT; local++) {
+      int id = from + local;
+      float[] c = this.fxCard(local);
+      int tier = de.ulgu.fkreis.core.tag.NameFx.tier(id), glow = GLOW[tier <= 1 ? 0 : tier == 2 ? 1 : tier == 3 ? 2 : 3];
+      String key = "fx:" + id, price = String.valueOf(de.ulgu.fkreis.core.tag.NameFx.price(id));
+      boolean own = Loot.get().owned.contains(key), sel = id == this.fx, over = G.in(mx, my, c[0], c[1], c[2], c[3]);
+      float pulse = 0.6F + 0.4F * (float) Math.sin(now / 500.0 + id * 1.3);
+      if (sel || over) {
+        G.rect(s, c[0] - 3, c[1] - 3, c[2] + 6, c[3] + 6, G.alpha(glow, 0.28F + 0.12F * pulse));
+      }
+      G.rect(s, c[0] - 1, c[1] - 1, c[2] + 2, c[3] + 2, G.alpha(glow, 0.9F));
+      G.rect(s, c[0], c[1], c[2], c[3], 0xFF10131E);
+      de.ulgu.fkreis.core.tag.NameTagPickerActivity.paintNameCentered(s, G.fit(ownName(), c[2] - 8, 1F), de.ulgu.fkreis.core.tag.NameFx.effect(id),
+          c[0] + c[2] / 2F, c[1] + 5, 1F, now);
+      if (own) {
+        G.centered(s, key.equals("fx:" + de.ulgu.fkreis.core.tag.NameFx.effectId(cur)) ? "✔ " + L.t("nametag.worn") : "✔ " + L.t("loot.bought"), c[0] + c[2] / 2F,
+            c[1] + 20, 0xFF7CFFB0, 0.8F, false);
+      } else {
+        float tw = G.width(price) * 0.9F + 12;
+        Loot.coin(s, c[0] + c[2] / 2F - tw / 2F, c[1] + 19, 1.3F);
+        G.text(s, price, c[0] + c[2] / 2F - tw / 2F + 11, c[1] + 19, Loot.get().coins >= Integer.parseInt(price) ? 0xFFF2C94C : 0xFFE06060, 0.9F, true);
+      }
+      if (this.fxBought[id] > 0 && now - this.fxBought[id] < 900) {
+        float e = (now - this.fxBought[id]) / 900F;
+        for (int k = 0; k < 12; k++) {
+          double a = k / 12.0 * Math.PI * 2;
+          G.rect(s, c[0] + c[2] / 2F + (float) Math.cos(a) * 50 * e, c[1] + c[3] / 2F + (float) Math.sin(a) * 30 * e, 3, 3, G.alpha(glow, 1F - e));
+        }
+      }
+    }
+    // unten: Seitenpfeile und Kaufen/Anlegen
+    for (int k = 0; k < 2; k++) {
+      float[] a = this.fxArrow(k == 1);
+      boolean ok = k == 1 ? this.fxPage < this.fxPages() - 1 : this.fxPage > 0, over = ok && G.in(mx, my, a[0], a[1], a[2], a[3]);
+      G.rect(s, a[0], a[1], a[2], a[3], ok ? (over ? 0xFF7C86C8 : 0xFF4A5290) : 0x60303040);
+      G.centered(s, k == 1 ? "›" : "‹", a[0] + a[2] / 2F, a[1] + 3, ok ? 0xFFFFFFFF : 0xFF707080, 1.3F, false);
+    }
+    G.centered(s, (this.fxPage + 1) + " / " + this.fxPages(), this.fxArea()[0] + (this.fxCols() * (this.fxArea()[2] + 8F)) / 2F - 56, this.y + this.h - 27, 0xFFC9BCE6, 0.85F, true);
+    if (this.fx >= 0) {
+      String key = "fx:" + this.fx, name = fxName(this.fx);
+      int price = de.ulgu.fkreis.core.tag.NameFx.price(this.fx);
+      float[] b = this.fxButton();
+      boolean own = Loot.get().owned.contains(key), worn = this.fx == de.ulgu.fkreis.core.tag.NameFx.effectId(cur);
+      boolean ok = own || Loot.get().coins >= price, bo = G.in(mx, my, b[0], b[1], b[2], b[3]);
+      G.rect(s, b[0], b[1], b[2], b[3], ok ? (bo ? 0xFFFFE08A : 0xFFF2C94C) : 0xFF5A5068);
+      G.rect(s, b[0], b[1] + b[3] - 2, b[2], 2, ok ? 0xFF8A6A10 : 0xFF3A3246);
+      String label = own ? (worn ? L.t("nametag.take") : L.t("nametag.wear")) : ok ? L.t("loot.buy", price) : L.t("loot.poor");
+      G.centered(s, G.fit(name + " · " + label, b[2] - 6, 0.85F), b[0] + b[2] / 2F, b[1] + 5, ok ? 0xFF1A1400 : 0xFFC9C0D8, 0.85F, false);
+    } else {
+      G.centered(s, L.t("nametag.hint"), this.x + this.w / 2F + 60, this.y + this.h - 27, 0xFFC9BCE6, 0.8F, true);
+    }
+    this.grotto.veil(s, this.x, this.y, this.w, this.h);
+    this.rideVeil(s);
+  }
+
+  private boolean clickEffects(float mx, float my) {
+    int pages = this.fxPages();
+    for (int k = 0; k < 2; k++) {
+      float[] a = this.fxArrow(k == 1);
+      if (G.in(mx, my, a[0], a[1], a[2], a[3])) {
+        int np = this.fxPage + (k == 1 ? 1 : -1);
+        if (np >= 0 && np < pages) {
+          this.fxPage = np;
+          this.fx = -1;
+          G.sound("item.book.page_turn", 1F);
+        }
+        return true;
+      }
+    }
+    var cfg = de.ulgu.fkreis.core.FkreisAddon.get().configuration().nameTag().choice();
+    float[] b = this.fxButton();
+    if (this.fx >= 0 && G.in(mx, my, b[0], b[1], b[2], b[3])) {
+      String key = "fx:" + this.fx;
+      if (!Loot.get().owned.contains(key)) {
+        if (Loot.get().buy(key)) {
+          this.fxBought[this.fx] = System.currentTimeMillis();
+          G.sound("entity.player.levelup", 1.4F);
+          G.sound("block.amethyst_block.chime", 1.2F);
+        } else {
+          G.sound("block.note_block.bass", 0.7F);
+        }
+      } else {
+        String mine = de.ulgu.fkreis.core.tag.NameFx.effect(this.fx);
+        cfg.set(mine.equals(cfg.get()) ? "" : mine);
+        G.sound("item.armor.equip_leather", 1F);
+      }
+      return true;
+    }
+    int per = this.fxPerPage(), from = this.fxPage * per;
+    for (int local = 0; local < per && from + local < de.ulgu.fkreis.core.tag.NameFx.COUNT; local++) {
+      float[] c = this.fxCard(local);
+      if (G.in(mx, my, c[0], c[1], c[2], c[3])) {
+        this.fx = from + local;
+        G.sound("block.amethyst_block.hit", 1F + (local % 6) * 0.08F);
+        return true;
+      }
+    }
+    this.fx = -1;
+    return true;
+  }
+
   /** Mitte, Stickergroesse und Bodenlinie eines Platzes: {cx, base, sw, sh}. */
   private float[] slot(int i) {
     float sw = Math.max(36F, Math.min(56F, this.w * 0.62F / 4F - 20)), sh = sw * 1.25F;
@@ -326,6 +514,10 @@ public class StickerShopActivity extends FkActivity {
     }
     if (this.room == 1) {
       this.drawWoods(s, mx, my);
+      return;
+    }
+    if (this.room == 2) {
+      this.drawEffects(s, mx, my);
       return;
     }
     Grotto.drawInside(s, this.x, this.y, this.w, this.h);
@@ -407,7 +599,12 @@ public class StickerShopActivity extends FkActivity {
     if (this.riding()) {
       return true;
     }
-    if (this.cartHit(mx, my)) { // Lore angeklickt: sie faehrt los
+    for (int k = 0; k < 2; k++) {
+      boolean right = k == 1;
+      if (!this.hasCart(this.room, right) || !this.cartHit(mx, my, right)) {
+        continue;
+      }
+      this.rideRight = right; // Lore angeklickt: sie faehrt los
       this.rideAt = System.currentTimeMillis();
       this.switched = false;
       this.arriving = false;
@@ -417,6 +614,9 @@ public class StickerShopActivity extends FkActivity {
     }
     if (this.room == 1) {
       return this.clickWoods(mx, my);
+    }
+    if (this.room == 2) {
+      return this.clickEffects(mx, my);
     }
     for (int i = 0; i < this.offer.length; i++) {
       float[] p = this.slot(i);

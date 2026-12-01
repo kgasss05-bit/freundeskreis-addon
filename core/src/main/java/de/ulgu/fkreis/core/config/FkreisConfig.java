@@ -30,7 +30,7 @@ public class FkreisConfig extends AddonConfig {
   private final CalendarSettings calendar = new CalendarSettings();
 
   @IntroducedIn(namespace = "fkreis", value = "2.0.0")
-  private final AlbumSettings album = new AlbumSettings();
+  private final NameTagSettings nameTag = new NameTagSettings();
 
   @IntroducedIn(namespace = "fkreis", value = "2.0.0")
   private final VanishSettings vanish = new VanishSettings();
@@ -103,11 +103,11 @@ public class FkreisConfig extends AddonConfig {
     return this.diary;
   }
 
-  public VanishSettings vanish() {
-    return this.vanish;
+  public NameTagSettings nameTag() {
+    return this.nameTag;
   }
 
-  public AlbumSettings album() {
-    return this.album;
+  public VanishSettings vanish() {
+    return this.vanish;
   }
 }

@@ -20,7 +20,7 @@ public class StickerSettings extends Config {
   private final ConfigProperty<Boolean> accept = new ConfigProperty<>(true);
 
   @SwitchSetting
-  private final ConfigProperty<Boolean> share = new ConfigProperty<>(true);
+  private final ConfigProperty<Boolean> share = new ConfigProperty<>(false);
 
   @MultiKeyBindSetting
   private final ConfigProperty<Key[]> openKeys = new ConfigProperty<>(new Key[0]);

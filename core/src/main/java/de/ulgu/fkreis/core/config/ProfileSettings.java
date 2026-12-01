@@ -19,7 +19,7 @@ import net.labymod.api.util.MethodOrder;
 public class ProfileSettings extends Config {
 
   @SwitchSetting
-  private final ConfigProperty<Boolean> share = new ConfigProperty<>(true);
+  private final ConfigProperty<Boolean> share = new ConfigProperty<>(false);
 
   @SwitchSetting
   private final ConfigProperty<Boolean> inWheel = new ConfigProperty<>(true);

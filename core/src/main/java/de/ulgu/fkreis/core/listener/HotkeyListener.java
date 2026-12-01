@@ -41,8 +41,6 @@ public class HotkeyListener {
       Screens.openOwnProfile();
     } else if (combo(this.addon.configuration().calendar().openKeys().get(), key)) {
       Screens.openCalendar();
-    } else if (combo(this.addon.configuration().album().openKeys().get(), key)) {
-      Screens.openAlbum();
     } else if (combo(this.addon.configuration().diary().openKeys().get(), key)) {
       Screens.openDiary();
     } else if (this.addon.configuration().vanish().enabled().get()

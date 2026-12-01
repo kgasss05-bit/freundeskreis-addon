@@ -15,9 +15,4 @@ public final class L {
   public static String raw(String fullKey, Object... args) {
     return I18n.translate(fullKey, args);
   }
-
-  /** true, wenn das Spiel auf Deutsch steht (fuer Mob-Namen). */
-  public static boolean german() {
-    return "Notizen".equals(t("notes.title"));
-  }
 }

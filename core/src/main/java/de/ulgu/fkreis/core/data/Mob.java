@@ -8,14 +8,10 @@ import net.labymod.api.client.resources.ResourceLocation;
 public final class Mob {
 
   private final String id;
-  private final String de;
-  private final String en;
   private Icon icon;
 
-  public Mob(String id, String de, String en) {
+  public Mob(String id) {
     this.id = id;
-    this.de = de;
-    this.en = en;
   }
 
   public String id() {
@@ -26,12 +22,12 @@ public final class Mob {
     if (this.id.equals("none")) {
       return L.t("mob.none");
     }
-    return L.german() ? this.de : this.en;
+    return L.raw("fkreis.ui.mob." + this.id);
   }
 
   public boolean matches(String query) {
     String q = query.toLowerCase();
-    return this.de.toLowerCase().contains(q) || this.en.toLowerCase().contains(q) || this.id.contains(q);
+    return this.name().toLowerCase().contains(q) || this.id.contains(q);
   }
 
   /** Offizielle Minecraft-Textur: minecraft:textures/item/<mob>_spawn_egg.png (wird zur Laufzeit aus dem Spiel geladen). */

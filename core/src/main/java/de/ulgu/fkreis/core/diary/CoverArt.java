@@ -197,7 +197,7 @@ public final class CoverArt {
       }
       lines = new String[] {nm.substring(0, cut), nm.substring(cut)};
     }
-    c.text("TAGEBUCH", cx, 42, 1, dark, light);
+    c.text(de.ulgu.fkreis.core.L.t("diary.cover").toUpperCase(), cx, 42, 1, dark, light);
     int ny = sc == 2 || lines.length == 2 ? 58 : 62;
     for (String l : lines) {
       c.text(l, cx, ny, sc, dark, light);

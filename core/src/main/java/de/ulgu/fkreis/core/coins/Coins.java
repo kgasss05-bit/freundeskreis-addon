@@ -10,13 +10,6 @@ public final class Coins {
   public static final int COUNT = 20;
   public static final int MONTHS_PER_STEP = 6;
 
-  private static final String[] DE = {"Holz", "Stein", "Kupfer", "Eisen", "Gold", "Redstone", "Lapis", "Smaragd",
-      "Rosenquarz", "Amethyst", "Prismarin", "Diamant", "Schleim", "Netherit", "Lava", "Echo", "Eis", "Netherstern",
-      "Drachenei", "Legendär"};
-  private static final String[] EN = {"Wood", "Stone", "Copper", "Iron", "Gold", "Redstone", "Lapis", "Emerald",
-      "Rose Quartz", "Amethyst", "Prismarine", "Diamond", "Slime", "Netherite", "Lava", "Echo", "Ice", "Nether Star",
-      "Dragon Egg", "Legendary"};
-
   private static final Icon[] ICONS = new Icon[COUNT];
 
   private Coins() {
@@ -32,7 +25,7 @@ public final class Coins {
 
   public static String name(int index) {
     int i = Math.max(0, Math.min(COUNT - 1, index));
-    return L.german() ? DE[i] : EN[i];
+    return L.raw("fkreis.ui.coin." + i);
   }
 
   /** Muenze fuer eine Freundschaft, die seit sinceMillis besteht. */
@@ -55,7 +48,7 @@ public final class Coins {
     }
     int years = months / 12;
     boolean half = months % 12 != 0;
-    String y = half ? years + (L.german() ? ",5" : ".5") : String.valueOf(years);
+    String y = half ? years + L.t("coins.halfsep") : String.valueOf(years);
     return (years == 1 && !half) ? L.t("coins.year") : L.t("coins.years", y);
   }
 }

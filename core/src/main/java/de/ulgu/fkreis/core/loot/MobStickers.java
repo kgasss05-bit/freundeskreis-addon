@@ -160,7 +160,7 @@ public final class MobStickers {
 
   public static String name(String key) {
     if (id(key).equals("illusioner")) {
-      return de.ulgu.fkreis.core.L.german() ? "Illusionist" : "Illusioner";
+      return de.ulgu.fkreis.core.L.raw("fkreis.ui.mob.illusioner");
     }
     return Mobs.byId(id(key)).name();
   }

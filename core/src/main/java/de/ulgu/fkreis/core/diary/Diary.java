@@ -92,12 +92,9 @@ public class Diary {
 
   public void save() {
     try {
-      Files.createDirectories(FILE.getParent());
-      try (Writer w = Files.newBufferedWriter(FILE, StandardCharsets.UTF_8)) {
-        GSON.toJson(this, w);
-      }
-    } catch (Exception e) {
-      FkreisAddon.log().warn("Tagebuch konnte nicht gespeichert werden: " + e);
+      de.ulgu.fkreis.core.data.Disk.write(FILE, GSON.toJson(this));
+    } catch (RuntimeException e) {
+      de.ulgu.fkreis.core.FkreisAddon.log().warn("Freundeskreis: " + e);
     }
   }
 
@@ -145,7 +142,7 @@ public class Diary {
   }
 
   private static Locale locale() {
-    return L.german() ? Locale.GERMAN : Locale.ENGLISH;
+    return Locale.forLanguageTag(L.t("locale"));
   }
 
   /** "Montag" */
@@ -161,7 +158,7 @@ public class Diary {
   public static String date(String day) {
     try {
       Locale l = locale();
-      return LocalDate.parse(day).format(DateTimeFormatter.ofPattern(l == Locale.GERMAN ? "d. MMMM yyyy" : "MMMM d, yyyy", l));
+      return LocalDate.parse(day).format(DateTimeFormatter.ofPattern(L.t("datefmt"), l));
     } catch (Exception e) {
       return day;
     }
