@@ -914,17 +914,29 @@
         "buy": "Kaufen · %s",
         "poor": "Zu wenig Coins",
         "woods": "Holz-Grotte",
-        "effects": "Farbeffekte"
+        "effects": "Farbeimer",
+        "kind": {
+          "sticker": "Sticker",
+          "holo": "Holo-Sticker",
+          "wood": "Hintergrund",
+          "bucket": "Farbeimer"
+        }
       },
       "nametag": {
-        "colors": "Farben",
-        "effects": "Effekte",
-        "none": "Keine Farbe",
-        "shop": "Effekt-Shop",
+        "colors": "Farbeimer",
+        "effects": "Effekt-Eimer",
+        "none": "Noch keine Farbeimer – im Shop kaufen",
+        "shop": "Zum Farbeimer-Shop",
         "worn": "getragen",
         "take": "Ablegen",
         "wear": "Anlegen",
-        "hint": "Klicke einen Effekt, um ihn zu sehen"
+        "hint": "Klicke einen Effekt, um ihn zu sehen",
+        "bucket": "Farbeimer",
+        "rar0": "Normal",
+        "rar1": "Selten",
+        "rar2": "Sehr selten",
+        "daily": "Heute im Angebot – such dir einen Eimer aus",
+        "noneEffects": "Noch keine Effekt-Eimer"
       },
       "fx": {
         "0": "Rot-Blau-Mix",

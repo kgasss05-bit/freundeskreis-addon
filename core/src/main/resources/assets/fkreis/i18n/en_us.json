@@ -914,17 +914,29 @@
         "buy": "Buy · %s",
         "poor": "Not enough coins",
         "woods": "Wood cave",
-        "effects": "Colour effects"
+        "effects": "Colour buckets",
+        "kind": {
+          "sticker": "Sticker",
+          "holo": "Holo sticker",
+          "wood": "Background",
+          "bucket": "Colour bucket"
+        }
       },
       "nametag": {
-        "colors": "Colours",
-        "effects": "Effects",
-        "none": "No colour",
-        "shop": "Effect shop",
+        "colors": "Colour buckets",
+        "effects": "Effect buckets",
+        "none": "No colour buckets yet – buy some in the shop",
+        "shop": "To the colour bucket shop",
         "worn": "worn",
         "take": "Take off",
         "wear": "Wear",
-        "hint": "Click an effect to see it"
+        "hint": "Click an effect to see it",
+        "bucket": "Colour bucket",
+        "rar0": "Normal",
+        "rar1": "Rare",
+        "rar2": "Very rare",
+        "daily": "On offer today – pick a bucket",
+        "noneEffects": "No effect buckets yet"
       },
       "fx": {
         "0": "Red-Blue Mix",

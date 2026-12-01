@@ -219,6 +219,11 @@ public class LootActivity extends FkActivity {
         MobStickers.draw(s, this.loot.lastHolo + "*", cx + 30, cy - hh / 2F - 4, hw, hh, 0F, false);
         G.centered(s, "+ " + L.t("loot.holo"), cx + 55, cy + 32, 0xFFFFFFFF, 1F, true);
       }
+      if (!this.loot.lastBonus.isEmpty()) { // ganz seltener Zusatzgewinn: Holz oder Farbeimer
+        String key = this.loot.lastBonus;
+        G.rect(s, this.x, cy + 44, this.w, 16, G.alpha(0xFF000000, 0.6F * pop));
+        G.centered(s, "+ " + StickerShopActivity.kind(key) + ": " + StickerShopActivity.name(key), cx, cy + 48, 0xFFFFE27A, 1F, true);
+      }
     } else if (this.spunAt == 0 && !this.wasOpenable) {
       G.rect(s, this.x, cy - 12, this.w, 24, 0x8C000000);
       G.centered(s, L.t("loot.tomorrow"), cx, cy - 4, 0xFFFFFFFF, 1.1F, true);

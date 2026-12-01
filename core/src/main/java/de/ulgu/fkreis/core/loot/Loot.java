@@ -33,6 +33,8 @@ public final class Loot {
   public int lastWin;
   /** Mob des Holo-Stickers aus der letzten Truhe, sonst leer. */
   public transient String lastHolo = "";
+  /** Sehr seltener Zusatzgewinn der letzten Drehung: "wood:<id>" (0,2 %), "col:N" oder "fx:N" (0,1 %), sonst leer. */
+  public transient String lastBonus = "";
   /** So oft glitzert an einem Tag ueberhaupt ein Feld: 5 %. Wer dann genau dieses Feld trifft (1 zu 10), bekommt den Holo-Sticker. */
   public static final double GLITTER_CHANCE = 0.05;
   /** Einmal gewuerfelt und gespeichert; daraus und aus dem Datum ergibt sich das Glitzerfeld des Tages. */
@@ -183,6 +185,24 @@ public final class Loot {
         this.owned.add(MobStickers.HOLO + this.lastHolo);
       }
     }
+    this.lastBonus = "";
+    double r = RANDOM.nextDouble();
+    if (r < 0.002) {
+      List<String> woods = new ArrayList<>();
+      for (String id : de.ulgu.fkreis.core.gfx.Backdrop.IDS) {
+        if (price("wood:" + id) > 0 && !this.owned.contains("wood:" + id)) {
+          woods.add("wood:" + id);
+        }
+      }
+      this.lastBonus = woods.isEmpty() ? "" : woods.get(RANDOM.nextInt(woods.size()));
+    } else if (r < 0.003) {
+      String key = RANDOM.nextFloat() < 0.15F
+          ? "fx:" + RANDOM.nextInt(de.ulgu.fkreis.core.tag.NameFx.COUNT) : "col:" + RANDOM.nextInt(de.ulgu.fkreis.core.tag.NameFx.COLORS.length);
+      this.lastBonus = this.owned.contains(key) ? "" : key;
+    }
+    if (!this.lastBonus.isEmpty()) {
+      this.owned.add(this.lastBonus);
+    }
     this.save();
     return true;
   }
@@ -191,6 +211,12 @@ public final class Loot {
   public static int price(String id) {
     if (id.startsWith(MobStickers.PREFIX)) {
       return MobStickers.price(id.substring(MobStickers.PREFIX.length()));
+    }
+    if (id.startsWith(MobStickers.HOLO)) {
+      return MobStickers.price(id.substring(MobStickers.HOLO.length())) * 2;
+    }
+    if (id.startsWith("col:") || id.startsWith("fx:")) {
+      return de.ulgu.fkreis.core.tag.NameFx.bucketPrice(id);
     }
     if (id.startsWith("fx:")) {
       try {

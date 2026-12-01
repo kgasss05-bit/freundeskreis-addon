@@ -14,7 +14,7 @@ import net.labymod.api.client.gui.screen.activity.AutoActivity;
 import net.labymod.api.client.render.matrix.Stack;
 
 /**
- * Name-Tag-Farbe waehlen: oben die Vorschau mit deinem Namen, darunter 16 freie Farben, danach die Effekte, die du im Shop gekauft hast.
+ * Name-Tag-Farbe waehlen: oben die Vorschau mit deinem Namen, darunter die einfarbigen Eimer und die Effekt-Eimer, die du im Shop gekauft hast.
  * Ein Klick waehlt, ein zweiter Klick auf dasselbe nimmt es wieder weg.
  */
 @AutoActivity
@@ -82,12 +82,20 @@ public class NameTagPickerActivity extends FkActivity {
     G.text(s, L.t("nametag.colors"), this.x + 30, top, 0xFFB8BCC8, 0.9F, false);
     top += 12;
     float sw = this.swatch(), gap = 4F, rowW = 8 * (sw + gap) - gap, x0 = cx - rowW / 2F;
+    int slot = 0;
     for (int i = 0; i < NameFx.COLORS.length; i++) {
-      float px = x0 + (i % 8) * (sw + gap), py = top + (i / 8) * (sw + gap);
+      if (!Loot.get().owned.contains("col:" + i)) {
+        continue;
+      }
+      float px = x0 + (slot % 8) * (sw + gap), py = top + (slot / 8) * (sw + gap);
+      slot++;
       String c = NameFx.solid(NameFx.COLORS[i]);
       boolean over = G.in(mx, my, px, py, sw, sw), on = c.equals(cur);
       G.rect(s, px - 1, py - 1, sw + 2, sw + 2, on ? 0xFFF2C94C : over ? 0xFFFFFFFF : 0xFF000000);
       G.rect(s, px, py, sw, sw, 0xFF000000 | NameFx.COLORS[i]);
+    }
+    if (slot == 0) {
+      G.centered(s, L.t("nametag.none"), cx, top + 4, 0xFF8A90A0, 0.9F, false);
     }
     top += 2 * (sw + gap) + 4;
     // gekaufte Effekte
@@ -99,7 +107,7 @@ public class NameTagPickerActivity extends FkActivity {
     this.maxScroll = Math.max(0, (mine.size() + 2) / 3 - rows);
     this.scroll = Math.max(0, Math.min(this.maxScroll, this.scroll));
     if (mine.isEmpty()) {
-      G.centered(s, L.t("nametag.none"), cx, top + 8, 0xFF8A90A0, 0.9F, false);
+      G.centered(s, L.t("nametag.noneEffects"), cx, top + 8, 0xFF8A90A0, 0.9F, false);
     }
     for (int k = this.scroll * 3; k < mine.size() && k < (this.scroll + rows) * 3; k++) {
       int id = mine.get(k);
@@ -130,8 +138,13 @@ public class NameTagPickerActivity extends FkActivity {
     String cur = choice();
     float cx = this.x + this.w / 2F, top = this.y + 44 + 44 + 12;
     float sw = this.swatch(), gap = 4F, rowW = 8 * (sw + gap) - gap, x0 = cx - rowW / 2F;
+    int slot = 0;
     for (int i = 0; i < NameFx.COLORS.length; i++) {
-      float px = x0 + (i % 8) * (sw + gap), py = top + (i / 8) * (sw + gap);
+      if (!Loot.get().owned.contains("col:" + i)) {
+        continue;
+      }
+      float px = x0 + (slot % 8) * (sw + gap), py = top + (slot / 8) * (sw + gap);
+      slot++;
       if (G.in(mx, my, px, py, sw, sw)) {
         String c = NameFx.solid(NameFx.COLORS[i]);
         set(c.equals(cur) ? "" : c);

@@ -103,6 +103,66 @@ public final class NameFx {
     return PRICES[tier(id)];
   }
 
+  // ------------------------------------------------------------------ Eimer im Shop
+
+  /** Preis eines Eimers: "col:N" = einfarbig (10 bis 25), "fx:N" = Effekt. */
+  public static int bucketPrice(String key) {
+    try {
+      if (key.startsWith("col:")) {
+        return 10 + (Integer.parseInt(key.substring(4)) / 4) * 5;
+      }
+      if (key.startsWith("fx:")) {
+        return price(Integer.parseInt(key.substring(3)));
+      }
+    } catch (NumberFormatException e) {
+      // faellt unten auf "nicht kaufbar"
+    }
+    return Integer.MAX_VALUE;
+  }
+
+  /** Auswahltext zu einem Eimer ("c:RRGGBB" oder "f:N"). */
+  public static String bucketChoice(String key) {
+    if (key.startsWith("col:")) {
+      return solid(COLORS[Math.max(0, Math.min(COLORS.length - 1, Integer.parseInt(key.substring(4))))]);
+    }
+    return effect(Integer.parseInt(key.substring(3)));
+  }
+
+  /** Seltenheit: 0 = einfarbig, 1 = Farbverlauf, 2 = Animation. */
+  public static int rarity(String key) {
+    if (key.startsWith("col:")) {
+      return 0;
+    }
+    return TABLE[Math.max(0, Math.min(COUNT - 1, Integer.parseInt(key.substring(3))))].mode == MODE_GRADIENT ? 1 : 2;
+  }
+
+  /** Die vier Eimer des Tages: drei einfarbige, der vierte mit etwas Glueck ein Verlauf (22 %) oder eine Animation (8 %). */
+  public static String[] dailyBuckets() {
+    java.util.Random rnd = new java.util.Random(java.time.LocalDate.now().toEpochDay() * 0x9E3779B97F4A7C15L + 0xC0105L);
+    java.util.List<Integer> cols = new java.util.ArrayList<>();
+    for (int i = 0; i < COLORS.length; i++) {
+      cols.add(i);
+    }
+    java.util.Collections.shuffle(cols, rnd);
+    String[] out = new String[4];
+    for (int i = 0; i < 3; i++) {
+      out[i] = "col:" + cols.get(i);
+    }
+    float r = rnd.nextFloat();
+    java.util.List<Integer> grad = new java.util.ArrayList<>(), anim = new java.util.ArrayList<>();
+    for (int i = 0; i < COUNT; i++) {
+      (TABLE[i].mode == MODE_GRADIENT ? grad : anim).add(i);
+    }
+    if (r < 0.08F) {
+      out[3] = "fx:" + anim.get(rnd.nextInt(anim.size()));
+    } else if (r < 0.30F) {
+      out[3] = "fx:" + grad.get(rnd.nextInt(grad.size()));
+    } else {
+      out[3] = "col:" + cols.get(3);
+    }
+    return out;
+  }
+
   // ------------------------------------------------------------------ Auswahl als Text
 
   public static String solid(int rgb) {
@@ -135,6 +195,10 @@ public final class NameFx {
       }
     }
     return false;
+  }
+
+  public static int mode(int id) {
+    return TABLE[Math.max(0, Math.min(COUNT - 1, id))].mode;
   }
 
   /** Nummer des Effekts oder -1, wenn die Auswahl eine Farbe oder leer ist. */
