@@ -1,0 +1,8 @@
+Diese Dateien muessen auf GitHub GELOESCHT werden (Fotoalbum entfernt):
+core/src/main/java/de/ulgu/fkreis/core/ui/AlbumActivity.java
+core/src/main/java/de/ulgu/fkreis/core/ui/PhotoDraw.java
+core/src/main/java/de/ulgu/fkreis/core/ui/PhotoPickerActivity.java
+core/src/main/java/de/ulgu/fkreis/core/net/AlbumShare.java
+core/src/main/java/de/ulgu/fkreis/core/config/AlbumSettings.java
+core/src/main/java/de/ulgu/fkreis/core/data/Frame.java
+core/src/main/java/de/ulgu/fkreis/core/data/Photo.java
