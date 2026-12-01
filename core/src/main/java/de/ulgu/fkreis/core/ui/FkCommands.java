@@ -4,7 +4,7 @@ import de.ulgu.fkreis.core.net.Net;
 import net.labymod.api.Laby;
 import net.labymod.api.client.chat.command.Command;
 
-/** /sammelbuch, /notizbuch, /steckbrief, /kalender und /fotoalbum. */
+/** /sammelbuch, /notizbuch, /steckbrief und /kalender. */
 public final class FkCommands {
 
   private FkCommands() {
@@ -66,18 +66,6 @@ public final class FkCommands {
     @Override
     public boolean execute(String prefix, String[] arguments) {
       Screens.openCalendar();
-      return true;
-    }
-  }
-
-  public static class Fotoalbum extends Command {
-    public Fotoalbum() {
-      super("fotoalbum", "album");
-    }
-
-    @Override
-    public boolean execute(String prefix, String[] arguments) {
-      Screens.openAlbum();
       return true;
     }
   }

@@ -22,8 +22,6 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class CalendarActivity extends FkActivity {
 
-  private static final String[] DAYS_DE = {"Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"};
-  private static final String[] DAYS_EN = {"Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"};
 
   private YearMonth month = YearMonth.now();
   private List<Birthdays.Entry> list = new ArrayList<>();
@@ -128,8 +126,7 @@ public class CalendarActivity extends FkActivity {
 
   private void drawMonth(Stack s, float mx, float my) {
     float px = this.rightX + 12, pw = this.pageW - 20;
-    boolean de = L.german();
-    String title = monthName(this.month.getMonthValue(), de) + " " + this.month.getYear();
+    String title = monthName(this.month.getMonthValue()) + " " + this.month.getYear();
     G.centered(s, title, this.rightX + this.pageW / 2F + 2, this.pageY + 9, 0xFF3A2A1A, 1.1F, false);
     for (boolean right : new boolean[] {false, true}) {
       float[] a = this.arrow(right);
@@ -138,9 +135,8 @@ public class CalendarActivity extends FkActivity {
     }
     float cw = pw / 7F;
     float top = this.pageY + 26;
-    String[] dn = de ? DAYS_DE : DAYS_EN;
     for (int i = 0; i < 7; i++) {
-      G.centered(s, dn[i], px + i * cw + cw / 2F, top, 0xFF8A7A5A, 0.75F, false);
+      G.centered(s, L.raw("fkreis.ui.cal.day." + i), px + i * cw + cw / 2F, top, 0xFF8A7A5A, 0.75F, false);
     }
     top += 10;
     int first = this.month.atDay(1).getDayOfWeek().getValue() - 1; // Mo = 0
@@ -183,10 +179,8 @@ public class CalendarActivity extends FkActivity {
     G.text(s, L.t("cal.refresh"), r[0] + 7, r[1] + 3, 0xFF3A2A1A, 0.8F);
   }
 
-  private static String monthName(int m, boolean de) {
-    String[] d = {"Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"};
-    String[] e = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
-    return (de ? d : e)[m - 1];
+  private static String monthName(int m) {
+    return L.raw("fkreis.ui.cal.month." + (m - 1));
   }
 
   @Override

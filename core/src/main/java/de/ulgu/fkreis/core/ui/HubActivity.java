@@ -33,7 +33,6 @@ public class HubActivity extends FkActivity {
     this.items.add(new Item(L.t("hub.sticker"), 0xFF3A6AC8, () -> Screens.now(new StickerBookActivity())));
     this.items.add(new Item(L.t("hub.notebook"), 0xFF7A4A2A, () -> Screens.now(new NotebookActivity())));
     this.items.add(new Item(L.t("hub.calendar"), 0xFFC0392B, () -> Screens.now(new CalendarActivity())));
-    this.items.add(new Item(L.t("hub.album"), 0xFFB8860B, () -> Screens.now(new AlbumActivity())));
     this.items.add(new Item(L.t("hub.profile"), 0xFF4A8A3A,
         () -> Screens.now(new ProfileScrollActivity(Net.self(), Laby.labyAPI().getName()))));
     this.items.add(new Item(L.t("hub.coins"), 0xFF8A5AB8, () -> Screens.now(new CoinGalleryActivity())));

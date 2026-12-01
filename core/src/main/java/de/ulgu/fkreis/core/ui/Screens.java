@@ -68,12 +68,6 @@ public final class Screens {
     }
   }
 
-  public static void openAlbum() {
-    if (FkreisAddon.get().on()) {
-      show(new AlbumActivity());
-    }
-  }
-
   public static void openDiary() {
     if (FkreisAddon.get().on()) {
       show(new de.ulgu.fkreis.core.diary.DiaryActivity(false));

@@ -11,7 +11,7 @@
         "description": "Was andere über dich sehen, wenn sie im Freundeskreis-Kreis auf „Steckbrief“ klicken. Dein Geburtstag steht im Bereich „Kalender“. Befehl: /steckbrief",
         "share": {
           "name": "Steckbrief teilen",
-          "description": "Andere Addon-Nutzer können deinen Steckbrief sehen."
+          "description": "Andere Addon-Nutzer können dein Profil sehen. Standardmäßig aus – es wird nichts gesendet, bis du es einschaltest."
         },
         "inWheel": {
           "name": "Im Kreis anzeigen",
@@ -77,7 +77,7 @@
         },
         "share": {
           "name": "Andere dürfen mein Sammelbuch ansehen",
-          "description": "Wer dir einen Sticker geschenkt hat, kann dein Sammelbuch öffnen und sehen, welche Sticker du hast. Übertragen werden nur Kopf, Name und Datum."
+          "description": "Wer dir einen Sticker gegeben hat, kann dein Stickerbuch öffnen und sehen, welche Sticker du hast. Übertragen werden nur Kopf, Name und Datum. Standardmäßig aus."
         }
       },
       "notebook": {
@@ -141,32 +141,6 @@
           "name": "Kalender öffnen",
           "description": "Nächste Geburtstage und Monatsübersicht.",
           "text": "Öffnen"
-        }
-      },
-      "album": {
-        "name": "Fotoalbum",
-        "description": "Kleb deine schönsten Screenshots mit Rahmen und kleinem Text in ein Album. Befehl: /fotoalbum",
-        "openKeys": {
-          "name": "Tasten: Fotoalbum öffnen",
-          "description": "Frei wählbare Tastenkombination (eine oder mehrere Tasten), nur im Spiel aktiv."
-        },
-        "open": {
-          "name": "Fotoalbum öffnen",
-          "description": "Alle eingeklebten Fotos.",
-          "text": "Öffnen"
-        },
-        "add": {
-          "name": "Foto einkleben",
-          "description": "Deine Screenshots: Rechtsklick auf ein Bild → „Ins Fotoalbum speichern“.",
-          "text": "Screenshots"
-        },
-        "share": {
-          "name": "Fotoalbum teilen",
-          "description": "Andere Addon-Nutzer auf deinem Server können dein Album über das Mausrad ansehen (verkleinerte Bilder)."
-        },
-        "inWheel": {
-          "name": "Im Kreis anzeigen",
-          "description": "Zeigt \"Fotoalbum\" im Freundeskreis-Kreis."
         }
       },
       "vanish": {
@@ -252,7 +226,7 @@
         "description": "100 Fragen zu dir: Ehrlichkeit, Humor, Spielstil und mehr. Danach zeigt dir das Addon, welche Spieler auf dem Server ähnlich ticken wie du. Es geht um Freundschaft; angezeigt wird nur die Übereinstimmung in Prozent.",
         "participate": {
           "name": "Mitmachen",
-          "description": "Wenn an und dein Fragebogen fertig ist: Sucht jemand auf dem Server nach passenden Spielern, werden deine Antworten zum Vergleichen an dessen Addon geschickt. Zu sehen ist dort nur die Prozentzahl."
+          "description": "Wenn an und dein Fragebogen vollständig ist: Sucht jemand auf dem Server passende Spieler, werden alle deine Antworten an sein Addon zum Vergleich gesendet. Dort wird nur die Prozentzahl angezeigt. Standardmäßig aus."
         },
         "open": {
           "name": "Blockmatch öffnen",
@@ -312,6 +286,22 @@
           "name": "Im /fk-Menü anzeigen",
           "description": "Zeigt den Grotten-Shop als Eintrag im /fk-Menü."
         }
+      },
+      "nameTag": {
+        "name": "Name-Tag-Farbe",
+        "description": "Färbe deinen Name-Tag. Andere Addon-Nutzer auf deinem Server sehen ihn so, wenn du das möchtest. Effekte kaufst du im Grotten-Shop (dritte Höhle).",
+        "share": {
+          "name": "Meine Farbe anderen zeigen",
+          "description": "Andere Addon-Nutzer auf deinem Server sehen deinen Name-Tag in deiner Farbe. Standardmäßig aus – es wird nichts gesendet, bis du es einschaltest."
+        },
+        "showOthers": {
+          "name": "Farben anderer sehen",
+          "description": "Zeigt die Name-Tag-Farben, die andere Addon-Nutzer gewählt haben."
+        },
+        "picker": {
+          "name": "Farbe wählen",
+          "description": "Wähle eine Farbe oder einen deiner gekauften Effekte."
+        }
       }
     },
     "ui": {
@@ -321,7 +311,6 @@
         "notes": "Notizbuch",
         "title": "Freundeskreis",
         "empty": "Alle Einträge sind in den Einstellungen ausgeschaltet.",
-        "album": "Fotoalbum",
         "vanishHide": "Ausblenden",
         "vanishShow": "Einblenden",
         "stickerBook": "Sammelbuch ansehen",
@@ -331,7 +320,95 @@
       "mob": {
         "none": "Keine Angabe",
         "search": "Suchen:",
-        "scroll": "Mausrad zum Scrollen"
+        "scroll": "Mausrad zum Scrollen",
+        "allay": "Allay",
+        "armadillo": "Gürteltier",
+        "axolotl": "Axolotl",
+        "bat": "Fledermaus",
+        "bee": "Biene",
+        "blaze": "Lohe",
+        "bogged": "Sumpfskelett",
+        "breeze": "Böe",
+        "camel": "Kamel",
+        "camel_husk": "Wüstenkamel",
+        "cat": "Katze",
+        "cave_spider": "Höhlenspinne",
+        "chicken": "Huhn",
+        "cod": "Kabeljau",
+        "copper_golem": "Kupfergolem",
+        "cow": "Kuh",
+        "creaking": "Knarz",
+        "creeper": "Creeper",
+        "dolphin": "Delfin",
+        "donkey": "Esel",
+        "drowned": "Ertrunkener",
+        "elder_guardian": "Großer Wächter",
+        "ender_dragon": "Enderdrache",
+        "enderman": "Enderman",
+        "endermite": "Endermite",
+        "evoker": "Magier",
+        "fox": "Fuchs",
+        "frog": "Frosch",
+        "ghast": "Ghast",
+        "glow_squid": "Leuchttintenfisch",
+        "goat": "Ziege",
+        "guardian": "Wächter",
+        "happy_ghast": "Glücklicher Ghast",
+        "hoglin": "Hoglin",
+        "horse": "Pferd",
+        "husk": "Wüstenzombie",
+        "iron_golem": "Eisengolem",
+        "llama": "Lama",
+        "magma_cube": "Magmawürfel",
+        "mooshroom": "Pilzkuh",
+        "mule": "Maultier",
+        "nautilus": "Nautilus",
+        "ocelot": "Ozelot",
+        "panda": "Panda",
+        "parched": "Ausgedörrter",
+        "parrot": "Papagei",
+        "phantom": "Phantom",
+        "pig": "Schwein",
+        "piglin": "Piglin",
+        "piglin_brute": "Piglin-Barbar",
+        "pillager": "Plünderer",
+        "polar_bear": "Eisbär",
+        "pufferfish": "Kugelfisch",
+        "rabbit": "Kaninchen",
+        "ravager": "Verwüster",
+        "salmon": "Lachs",
+        "sheep": "Schaf",
+        "shulker": "Shulker",
+        "silverfish": "Silberfischchen",
+        "skeleton": "Skelett",
+        "skeleton_horse": "Skelettpferd",
+        "slime": "Schleim",
+        "sniffer": "Schnüffler",
+        "snow_golem": "Schneegolem",
+        "spider": "Spinne",
+        "squid": "Tintenfisch",
+        "stray": "Eiswanderer",
+        "strider": "Schreiter",
+        "tadpole": "Kaulquappe",
+        "trader_llama": "Händlerlama",
+        "tropical_fish": "Tropenfisch",
+        "turtle": "Schildkröte",
+        "vex": "Plagegeist",
+        "villager": "Dorfbewohner",
+        "vindicator": "Diener",
+        "wandering_trader": "Fahrender Händler",
+        "warden": "Wärter",
+        "witch": "Hexe",
+        "wither": "Wither",
+        "wither_skeleton": "Witherskelett",
+        "wolf": "Wolf",
+        "zoglin": "Zoglin",
+        "zombie": "Zombie",
+        "zombie_horse": "Zombiepferd",
+        "zombie_nautilus": "Zombie-Nautilus",
+        "zombie_villager": "Zombiedorfbewohner",
+        "zombified_piglin": "Zombifizierter Piglin",
+        "illusioner": "Illusionist"
       },
       "profile": {
         "title": "Steckbrief",
@@ -399,7 +476,8 @@
       },
       "notebook": {
         "nofriends": "Keine LabyMod-Freunde gefunden - bist du mit LabyConnect verbunden?",
-        "empty": "Notebook – noch leer: Öffne über den Freundeskreis-Kreis das Notizbuch einer Person"
+        "empty": "Notebook – noch leer: Öffne über den Freundeskreis-Kreis das Notizbuch einer Person",
+        "title": "Notizen"
       },
       "bday": {
         "title": "Geburtstag!",
@@ -428,7 +506,8 @@
         "months": "nach %s Monaten",
         "year": "nach 1 Jahr",
         "years": "nach %s Jahren",
-        "intro": "So lange musst du mit jemandem befreundet sein, um die Münze zu sehen:"
+        "intro": "So lange musst du mit jemandem befreundet sein, um die Münze zu sehen:",
+        "halfsep": ",5"
       },
       "cal": {
         "title": "Kalender",
@@ -439,38 +518,36 @@
         "indays": "in %s Tagen",
         "refresh": "Aktualisieren",
         "refreshing": "Steckbriefe deiner Online-Freunde werden geholt …",
-        "wait": "Bitte warte eine Minute bis zum nächsten Aktualisieren."
+        "wait": "Bitte warte eine Minute bis zum nächsten Aktualisieren.",
+        "day": {
+          "0": "Mo",
+          "1": "Di",
+          "2": "Mi",
+          "3": "Do",
+          "4": "Fr",
+          "5": "Sa",
+          "6": "So"
+        },
+        "month": {
+          "0": "Januar",
+          "1": "Februar",
+          "2": "März",
+          "3": "April",
+          "4": "Mai",
+          "5": "Juni",
+          "6": "Juli",
+          "7": "August",
+          "8": "September",
+          "9": "Oktober",
+          "10": "November",
+          "11": "Dezember"
+        }
       },
       "hud": {
         "label": "Nächster Geburtstag",
         "none": "keiner bekannt",
         "title": "HUD-Widget",
         "where": "Öffne Mods → oben „Edit HUD Widgets“ und zieh „Nächster Geburtstag“ auf den Bildschirm."
-      },
-      "album": {
-        "title": "Fotoalbum",
-        "add": "Foto",
-        "hint": "Klick = groß ansehen  ·  Foto halten und auf den Papierkorb ziehen = löschen",
-        "loading": "lädt …",
-        "picker": "Screenshots",
-        "noshots": "Noch keine Screenshots – drück im Spiel F2.",
-        "pickhint": "Rechtsklick auf ein Bild → „Ins Fotoalbum speichern“  ·  Mausrad = blättern",
-        "save": "Ins Fotoalbum speichern",
-        "insert": "Ins Album einkleben",
-        "frame": "Rahmen",
-        "caption": "Text unter dem Bild",
-        "captionhint": "z. B. Schönster Abend meines Lebens",
-        "glue": "Einkleben",
-        "cancel": "Abbrechen",
-        "failed": "Das Foto konnte nicht gespeichert werden.",
-        "of": "Fotoalbum von %s",
-        "noanswer": "Keine Antwort – hat %s das Addon und ist auf deinem Server?",
-        "private": "%s teilt das Fotoalbum nicht.",
-        "empty": "Noch keine Fotos im Album.",
-        "receiving": "Fotos werden geladen … %s / %s",
-        "viewhint": "Klick = groß ansehen  ·  Mausrad = blättern",
-        "denied": "%s teilt das Fotoalbum nicht.",
-        "hint_view": "Klick = groß ansehen"
       },
       "frame": {
         "gold": "Gold",
@@ -490,7 +567,6 @@
         "sticker": "Sammelbuch",
         "notebook": "Notizbuch",
         "calendar": "Kalender",
-        "album": "Fotoalbum",
         "profile": "Mein Steckbrief",
         "coins": "Münzen",
         "vanish": "Verbannte",
@@ -529,23 +605,7 @@
           "never": "Beim Beenden nicht mehr fragen",
           "later": "Nein, später"
         },
-        "cover": {
-          "title": "Einband gestalten",
-          "leather": "Leder",
-          "hell": "Helles Leder",
-          "mittel": "Mittleres Leder",
-          "dunkel": "Dunkles Leder",
-          "eigen": "Weißes Buch selbst färben",
-          "trim": "Naht aus Metallfaden",
-          "white": "Weiß, noch ungefärbt",
-          "unsaved": "noch nicht gespeichert",
-          "hint": "Farbstoff nehmen und aufs Buch ziehen. Farben mischen sich.",
-          "water": "Wassereimer – macht das Buch wieder weiß",
-          "save": "Speichern",
-          "trimNone": "Ohne",
-          "trimGold": "Gold",
-          "trimSilver": "Silber"
-        },
+        "cover": "Tagebuch",
         "dye": {
           "white": "Weißer Farbstoff",
           "light_gray": "Hellgrauer Farbstoff",
@@ -853,8 +913,115 @@
         "bought": "Gekauft",
         "buy": "Kaufen · %s",
         "poor": "Zu wenig Coins",
-        "woods": "Holz-Grotte"
-      }
+        "woods": "Holz-Grotte",
+        "effects": "Farbeffekte"
+      },
+      "nametag": {
+        "colors": "Farben",
+        "effects": "Effekte",
+        "none": "Keine Farbe",
+        "shop": "Effekt-Shop",
+        "worn": "getragen",
+        "take": "Ablegen",
+        "wear": "Anlegen",
+        "hint": "Klicke einen Effekt, um ihn zu sehen"
+      },
+      "fx": {
+        "0": "Rot-Blau-Mix",
+        "1": "Grün-Gelb",
+        "2": "Lila-Pink",
+        "3": "Orange-Gelb",
+        "4": "Türkis-Blau",
+        "5": "Zuckerwatte",
+        "6": "Frostblau",
+        "7": "Glut",
+        "8": "Minze-Flieder",
+        "9": "Pfirsich",
+        "10": "Ozean",
+        "11": "Wald",
+        "12": "Sonnenuntergang",
+        "13": "Lavendelfeld",
+        "14": "Karamell",
+        "15": "Bonbon",
+        "16": "Beerenmix",
+        "17": "Zitrus",
+        "18": "Frische Minze",
+        "19": "Rosenglut",
+        "20": "Ampelwechsel",
+        "21": "Neonwechsel",
+        "22": "Herzschlag",
+        "23": "Ruhiger Atem",
+        "24": "Bunter Wechsel",
+        "25": "Pastellwechsel",
+        "26": "Eis und Feuer",
+        "27": "Gold und Silber",
+        "28": "Smaragdpuls",
+        "29": "Lila Traum",
+        "30": "Goldglanz",
+        "31": "Silberglanz",
+        "32": "Diamantglanz",
+        "33": "Kupferglanz",
+        "34": "Amethystglanz",
+        "35": "Rubinglanz",
+        "36": "Smaragdglanz",
+        "37": "Saphirglanz",
+        "38": "Roségold",
+        "39": "Obsidian",
+        "40": "Sternenstaub",
+        "41": "Schneefall",
+        "42": "Funkenflug",
+        "43": "Glühwürmchen",
+        "44": "Zauberstaub",
+        "45": "Konfetti",
+        "46": "Glitzerozean",
+        "47": "Feenstaub",
+        "48": "Regenbogen",
+        "49": "Sonnenaufgang",
+        "50": "Polarlicht",
+        "51": "Galaxie",
+        "52": "Lavastrom",
+        "53": "Tiefsee",
+        "54": "Drachenhauch",
+        "55": "Priester-Gala"
+      },
+      "wood": {
+        "oak": "Eiche",
+        "spruce": "Fichte",
+        "birch": "Birke",
+        "jungle": "Tropenholz",
+        "acacia": "Akazie",
+        "dark_oak": "Schwarzeiche",
+        "mangrove": "Mangrove",
+        "cherry": "Kirsche",
+        "pale_oak": "Blasseiche",
+        "bamboo": "Bambus",
+        "crimson": "Karmesin",
+        "warped": "Wirr"
+      },
+      "coin": {
+        "0": "Holz",
+        "1": "Stein",
+        "2": "Kupfer",
+        "3": "Eisen",
+        "4": "Gold",
+        "5": "Redstone",
+        "6": "Lapis",
+        "7": "Smaragd",
+        "8": "Rosenquarz",
+        "9": "Amethyst",
+        "10": "Prismarin",
+        "11": "Diamant",
+        "12": "Schleim",
+        "13": "Netherit",
+        "14": "Lava",
+        "15": "Echo",
+        "16": "Eis",
+        "17": "Netherstern",
+        "18": "Drachenei",
+        "19": "Legendär"
+      },
+      "locale": "de",
+      "datefmt": "d. MMMM yyyy"
     },
     "hudWidget": {
       "fkreis_birthday": {

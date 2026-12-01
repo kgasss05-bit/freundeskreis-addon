@@ -114,7 +114,7 @@ public class NotebookActivity extends FkActivity {
     }
 
     // Titel oben: Buch unter der Maus -> "Name – N Notizen", sonst "Notebook"
-    String title = "Notebook";
+    String title = L.t("notebook.title");
     if (hovered >= 0) {
       String uuid = people.get(hovered);
       int n = store.notesOf(uuid).size();

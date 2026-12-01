@@ -11,7 +11,7 @@
         "description": "What others see when they click \"Profile\" in the Freundeskreis wheel. Your birthday lives in \"Calendar\". Command: /steckbrief",
         "share": {
           "name": "Share profile",
-          "description": "Other addon users can see your profile."
+          "description": "Other addon users can see your profile. Off by default – nothing is sent until you turn it on."
         },
         "inWheel": {
           "name": "Show in wheel",
@@ -77,7 +77,7 @@
         },
         "share": {
           "name": "Others may view my sticker book",
-          "description": "Anyone who gave you a sticker can open your sticker book and see which stickers you have. Only head, name and date are transferred."
+          "description": "Anyone who gave you a sticker can open your sticker book and see which stickers you have. Only head, name and date are transferred. Off by default."
         }
       },
       "notebook": {
@@ -141,32 +141,6 @@
           "name": "Open calendar",
           "description": "Upcoming birthdays and month view.",
           "text": "Open"
-        }
-      },
-      "album": {
-        "name": "Photo album",
-        "description": "Glue your best screenshots into an album, with a frame and a short caption. Command: /fotoalbum",
-        "openKeys": {
-          "name": "Keys: open photo album",
-          "description": "Any key combination (one or more keys), only active in-game."
-        },
-        "open": {
-          "name": "Open photo album",
-          "description": "All your glued-in photos.",
-          "text": "Open"
-        },
-        "add": {
-          "name": "Add a photo",
-          "description": "Your screenshots: right-click a picture → \"Save to photo album\".",
-          "text": "Screenshots"
-        },
-        "share": {
-          "name": "Share photo album",
-          "description": "Other addon users on your server can view your album through the wheel (smaller images)."
-        },
-        "inWheel": {
-          "name": "Show in wheel",
-          "description": "Shows \"Photo album\" in the Freundeskreis wheel."
         }
       },
       "vanish": {
@@ -252,7 +226,7 @@
         "description": "100 questions about you: honesty, humour, play style and more. Afterwards the addon shows which players on the server tick like you. It is about friendship; only the match in percent is shown.",
         "participate": {
           "name": "Take part",
-          "description": "When on and your questionnaire is complete: if someone on the server searches for matching players, your answers are sent to their addon for comparison. Only the percentage is shown there."
+          "description": "When on and your questionnaire is complete: if someone on the server searches for matching players, all your answers are sent to their addon for comparison. Only the percentage is shown there. Off by default."
         },
         "open": {
           "name": "Open Blockmatch",
@@ -312,6 +286,22 @@
           "name": "Show in /fk menu",
           "description": "Shows the Grotto Shop as an entry in the /fk menu."
         }
+      },
+      "nameTag": {
+        "name": "Name tag colour",
+        "description": "Colour your name tag. Other addon users on your server can see it, if you want that. Effects are bought in the Grotto Shop (third cave).",
+        "share": {
+          "name": "Show my colour to others",
+          "description": "Other addon users on your server see your name tag in your colour. Off by default – nothing is sent until you turn it on."
+        },
+        "showOthers": {
+          "name": "See colours of others",
+          "description": "Shows the name tag colours other addon users have chosen."
+        },
+        "picker": {
+          "name": "Choose colour",
+          "description": "Pick a colour or one of your bought effects."
+        }
       }
     },
     "ui": {
@@ -321,7 +311,6 @@
         "notes": "Notebook",
         "title": "Freundeskreis",
         "empty": "All entries are turned off in the settings.",
-        "album": "Photo album",
         "vanishHide": "Hide",
         "vanishShow": "Show again",
         "stickerBook": "View sticker book",
@@ -331,7 +320,95 @@
       "mob": {
         "none": "Not specified",
         "search": "Search:",
-        "scroll": "Mouse wheel to scroll"
+        "scroll": "Mouse wheel to scroll",
+        "allay": "Allay",
+        "armadillo": "Armadillo",
+        "axolotl": "Axolotl",
+        "bat": "Bat",
+        "bee": "Bee",
+        "blaze": "Blaze",
+        "bogged": "Bogged",
+        "breeze": "Breeze",
+        "camel": "Camel",
+        "camel_husk": "Camel Husk",
+        "cat": "Cat",
+        "cave_spider": "Cave Spider",
+        "chicken": "Chicken",
+        "cod": "Cod",
+        "copper_golem": "Copper Golem",
+        "cow": "Cow",
+        "creaking": "Creaking",
+        "creeper": "Creeper",
+        "dolphin": "Dolphin",
+        "donkey": "Donkey",
+        "drowned": "Drowned",
+        "elder_guardian": "Elder Guardian",
+        "ender_dragon": "Ender Dragon",
+        "enderman": "Enderman",
+        "endermite": "Endermite",
+        "evoker": "Evoker",
+        "fox": "Fox",
+        "frog": "Frog",
+        "ghast": "Ghast",
+        "glow_squid": "Glow Squid",
+        "goat": "Goat",
+        "guardian": "Guardian",
+        "happy_ghast": "Happy Ghast",
+        "hoglin": "Hoglin",
+        "horse": "Horse",
+        "husk": "Husk",
+        "iron_golem": "Iron Golem",
+        "llama": "Llama",
+        "magma_cube": "Magma Cube",
+        "mooshroom": "Mooshroom",
+        "mule": "Mule",
+        "nautilus": "Nautilus",
+        "ocelot": "Ocelot",
+        "panda": "Panda",
+        "parched": "Parched",
+        "parrot": "Parrot",
+        "phantom": "Phantom",
+        "pig": "Pig",
+        "piglin": "Piglin",
+        "piglin_brute": "Piglin Brute",
+        "pillager": "Pillager",
+        "polar_bear": "Polar Bear",
+        "pufferfish": "Pufferfish",
+        "rabbit": "Rabbit",
+        "ravager": "Ravager",
+        "salmon": "Salmon",
+        "sheep": "Sheep",
+        "shulker": "Shulker",
+        "silverfish": "Silverfish",
+        "skeleton": "Skeleton",
+        "skeleton_horse": "Skeleton Horse",
+        "slime": "Slime",
+        "sniffer": "Sniffer",
+        "snow_golem": "Snow Golem",
+        "spider": "Spider",
+        "squid": "Squid",
+        "stray": "Stray",
+        "strider": "Strider",
+        "tadpole": "Tadpole",
+        "trader_llama": "Trader Llama",
+        "tropical_fish": "Tropical Fish",
+        "turtle": "Turtle",
+        "vex": "Vex",
+        "villager": "Villager",
+        "vindicator": "Vindicator",
+        "wandering_trader": "Wandering Trader",
+        "warden": "Warden",
+        "witch": "Witch",
+        "wither": "Wither",
+        "wither_skeleton": "Wither Skeleton",
+        "wolf": "Wolf",
+        "zoglin": "Zoglin",
+        "zombie": "Zombie",
+        "zombie_horse": "Zombie Horse",
+        "zombie_nautilus": "Zombie Nautilus",
+        "zombie_villager": "Zombie Villager",
+        "zombified_piglin": "Zombified Piglin",
+        "illusioner": "Illusioner"
       },
       "profile": {
         "title": "Profile",
@@ -399,7 +476,8 @@
       },
       "notebook": {
         "nofriends": "No LabyMod friends found - are you connected to LabyConnect?",
-        "empty": "Notebook – still empty: open someone's notebook via the Freundeskreis ring"
+        "empty": "Notebook – still empty: open someone's notebook via the Freundeskreis ring",
+        "title": "Notebook"
       },
       "bday": {
         "title": "Birthday!",
@@ -428,7 +506,8 @@
         "months": "after %s months",
         "year": "after 1 year",
         "years": "after %s years",
-        "intro": "How long you have to be friends with someone to see the coin:"
+        "intro": "How long you have to be friends with someone to see the coin:",
+        "halfsep": ".5"
       },
       "cal": {
         "title": "Calendar",
@@ -439,38 +518,36 @@
         "indays": "in %s days",
         "refresh": "Refresh",
         "refreshing": "Fetching your online friends' profiles …",
-        "wait": "Please wait a minute before refreshing again."
+        "wait": "Please wait a minute before refreshing again.",
+        "day": {
+          "0": "Mo",
+          "1": "Tu",
+          "2": "We",
+          "3": "Th",
+          "4": "Fr",
+          "5": "Sa",
+          "6": "Su"
+        },
+        "month": {
+          "0": "January",
+          "1": "February",
+          "2": "March",
+          "3": "April",
+          "4": "May",
+          "5": "June",
+          "6": "July",
+          "7": "August",
+          "8": "September",
+          "9": "October",
+          "10": "November",
+          "11": "December"
+        }
       },
       "hud": {
         "label": "Next birthday",
         "none": "none known",
         "title": "HUD widget",
         "where": "Open Mods → \"Edit HUD Widgets\" at the top and drag \"Next birthday\" onto your screen."
-      },
-      "album": {
-        "title": "Photo album",
-        "add": "Photo",
-        "hint": "Click = view large  ·  hold a photo and drag it onto the trash = delete",
-        "loading": "loading …",
-        "picker": "Screenshots",
-        "noshots": "No screenshots yet – press F2 in-game.",
-        "pickhint": "Right-click a picture → \"Save to photo album\"  ·  mouse wheel = turn pages",
-        "save": "Save to photo album",
-        "insert": "Glue into the album",
-        "frame": "Frame",
-        "caption": "Caption",
-        "captionhint": "e.g. Best evening of my life",
-        "glue": "Glue in",
-        "cancel": "Cancel",
-        "failed": "The photo could not be saved.",
-        "of": "%s's photo album",
-        "noanswer": "No answer – does %s have the addon and is on your server?",
-        "private": "%s does not share their photo album.",
-        "empty": "No photos in the album yet.",
-        "receiving": "Loading photos … %s / %s",
-        "viewhint": "Click = view large  ·  mouse wheel = turn pages",
-        "denied": "%s does not share their photo album.",
-        "hint_view": "Click = view large"
       },
       "frame": {
         "gold": "Gold",
@@ -490,7 +567,6 @@
         "sticker": "Sticker book",
         "notebook": "Notebook",
         "calendar": "Calendar",
-        "album": "Photo album",
         "profile": "My profile",
         "coins": "Coins",
         "vanish": "Banished",
@@ -529,23 +605,7 @@
           "never": "Do not ask again when quitting",
           "later": "No, later"
         },
-        "cover": {
-          "title": "Design cover",
-          "leather": "Leather",
-          "hell": "Light leather",
-          "mittel": "Medium leather",
-          "dunkel": "Dark leather",
-          "eigen": "Dye a white book yourself",
-          "trim": "Metal thread seam",
-          "white": "White, not dyed yet",
-          "unsaved": "not saved yet",
-          "hint": "Take a dye and drag it onto the book. Colours mix.",
-          "water": "Water bucket – makes the book white again",
-          "save": "Save",
-          "trimNone": "None",
-          "trimGold": "Gold",
-          "trimSilver": "Silver"
-        },
+        "cover": "Diary",
         "dye": {
           "white": "White Dye",
           "light_gray": "Light Gray Dye",
@@ -853,8 +913,115 @@
         "bought": "Bought",
         "buy": "Buy · %s",
         "poor": "Not enough coins",
-        "woods": "Wood cave"
-      }
+        "woods": "Wood cave",
+        "effects": "Colour effects"
+      },
+      "nametag": {
+        "colors": "Colours",
+        "effects": "Effects",
+        "none": "No colour",
+        "shop": "Effect shop",
+        "worn": "worn",
+        "take": "Take off",
+        "wear": "Wear",
+        "hint": "Click an effect to see it"
+      },
+      "fx": {
+        "0": "Red-Blue Mix",
+        "1": "Green-Yellow",
+        "2": "Purple-Pink",
+        "3": "Orange-Yellow",
+        "4": "Teal-Blue",
+        "5": "Cotton Candy",
+        "6": "Frost Blue",
+        "7": "Embers",
+        "8": "Mint-Lilac",
+        "9": "Peach",
+        "10": "Ocean",
+        "11": "Forest",
+        "12": "Sunset",
+        "13": "Lavender Field",
+        "14": "Caramel",
+        "15": "Candy",
+        "16": "Berry Mix",
+        "17": "Citrus",
+        "18": "Fresh Mint",
+        "19": "Rose Glow",
+        "20": "Traffic Light",
+        "21": "Neon Switch",
+        "22": "Heartbeat",
+        "23": "Calm Breath",
+        "24": "Colorful Switch",
+        "25": "Pastel Switch",
+        "26": "Ice and Fire",
+        "27": "Gold and Silver",
+        "28": "Emerald Pulse",
+        "29": "Purple Dream",
+        "30": "Gold Shine",
+        "31": "Silver Shine",
+        "32": "Diamond Shine",
+        "33": "Copper Shine",
+        "34": "Amethyst Shine",
+        "35": "Ruby Shine",
+        "36": "Emerald Shine",
+        "37": "Sapphire Shine",
+        "38": "Rose Gold",
+        "39": "Obsidian",
+        "40": "Stardust",
+        "41": "Snowfall",
+        "42": "Flying Sparks",
+        "43": "Fireflies",
+        "44": "Magic Dust",
+        "45": "Confetti",
+        "46": "Glitter Ocean",
+        "47": "Fairy Dust",
+        "48": "Rainbow",
+        "49": "Sunrise",
+        "50": "Aurora",
+        "51": "Galaxy",
+        "52": "Lava Flow",
+        "53": "Deep Sea",
+        "54": "Dragon Breath",
+        "55": "Priest Gala"
+      },
+      "wood": {
+        "oak": "Oak",
+        "spruce": "Spruce",
+        "birch": "Birch",
+        "jungle": "Jungle",
+        "acacia": "Acacia",
+        "dark_oak": "Dark Oak",
+        "mangrove": "Mangrove",
+        "cherry": "Cherry",
+        "pale_oak": "Pale Oak",
+        "bamboo": "Bamboo",
+        "crimson": "Crimson",
+        "warped": "Warped"
+      },
+      "coin": {
+        "0": "Wood",
+        "1": "Stone",
+        "2": "Copper",
+        "3": "Iron",
+        "4": "Gold",
+        "5": "Redstone",
+        "6": "Lapis",
+        "7": "Emerald",
+        "8": "Rose Quartz",
+        "9": "Amethyst",
+        "10": "Prismarine",
+        "11": "Diamond",
+        "12": "Slime",
+        "13": "Netherite",
+        "14": "Lava",
+        "15": "Echo",
+        "16": "Ice",
+        "17": "Nether Star",
+        "18": "Dragon Egg",
+        "19": "Legendary"
+      },
+      "locale": "en",
+      "datefmt": "MMMM d, yyyy"
     },
     "hudWidget": {
       "fkreis_birthday": {
