@@ -140,8 +140,8 @@ public class StickerShopActivity extends FkActivity {
       G.rect(s, ox - 2, oy - 2, sz + 4, sz + 4, 0xFF1A1208);
       Backdrop.swatch(s, key.substring(5), ox, oy, sz, sz);
     } else {
-      float u = Math.max(1F, w * 1.1F / 24F);
-      Bucket.draw(s, x + w / 2F - 12 * u, y + h / 2F - 12 * u, u, NameFx.bucketChoice(key), seed, now);
+      float u = Math.max(1F, w * 1.2F / 16F);
+      Bucket.draw(s, x + w / 2F - 8 * u, y + h / 2F - 8 * u, u, NameFx.bucketChoice(key), seed, now);
     }
   }
 

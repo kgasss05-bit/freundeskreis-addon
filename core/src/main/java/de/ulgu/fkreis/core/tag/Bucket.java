@@ -1,62 +1,40 @@
 package de.ulgu.fkreis.core.tag;
 
 import de.ulgu.fkreis.core.gfx.G;
+import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.render.matrix.Stack;
+import net.labymod.api.client.resources.ResourceLocation;
 
-/** Zeichnet einen Farbeimer (wie der Wassereimer, nur mit gefaerbtem Inhalt) aus Pixeln. u = Groesse eines Pixels, das Bild ist 24 x 24 Pixel gross. */
+/**
+ * Zeichnet den ORIGINAL-Wassereimer aus dem Spiel (textures/item/water_bucket.png) und faerbt nur das Wasser darin
+ * in der gewaehlten Farbe um. u = Groesse eines Pixels, der Eimer ist 16 x 16 Pixel gross.
+ */
 public final class Bucket {
+
+  private static Icon icon;
+
+  /** Die blauen Wasserpixel im Original-Eimer: {x, y, Helligkeit 0..2 (dunkel bis hell)}. */
+  private static final int[][] WATER = {
+      {4, 3, 0}, {5, 3, 1}, {6, 3, 2}, {7, 3, 1}, {8, 3, 1}, {9, 3, 1}, {10, 3, 1}, {11, 3, 0},
+      {3, 4, 0}, {4, 4, 2}, {5, 4, 2}, {6, 4, 2}, {7, 4, 2}, {8, 4, 1}, {9, 4, 2}, {10, 4, 1}, {11, 4, 2}, {12, 4, 0},
+      {5, 5, 0}, {6, 5, 1}, {7, 5, 2}, {8, 5, 2}, {9, 5, 1}, {10, 5, 0}};
 
   private Bucket() {
   }
 
-  private static int hash(int a, long b) {
-    long h = a * 374761393L + b * 668265263L;
-    h = (h ^ (h >>> 13)) * 1274126177L;
-    return (int) ((h ^ (h >>> 16)) & 0x7FFFFFFF);
-  }
-
-  private static int mix(int a, int b, float t) {
-    int r = (int) (((a >> 16) & 255) + (((b >> 16) & 255) - ((a >> 16) & 255)) * t);
-    int g = (int) (((a >> 8) & 255) + (((b >> 8) & 255) - ((a >> 8) & 255)) * t);
-    int bl = (int) ((a & 255) + ((b & 255) - (a & 255)) * t);
-    return (r << 16) | (g << 8) | bl;
-  }
-
-  private static void p(Stack s, float x, float y, float u, int px, int py, int w, int h, int argb) {
-    G.rect(s, x + px * u, y + py * u, w * u, h * u, argb);
+  private static int shade(int rgb, float f) {
+    int r = Math.min(255, (int) (((rgb >> 16) & 255) * f)), g = Math.min(255, (int) (((rgb >> 8) & 255) * f)), b = Math.min(255, (int) ((rgb & 255) * f));
+    return (r << 16) | (g << 8) | b;
   }
 
   public static void draw(Stack s, float x, float y, float u, String choice, int seed, long now) {
-    int top = NameFx.colorAt(choice, 1, 8, now), bot = NameFx.colorAt(choice, 6, 8, now);
-    int iron = 0xFF9A9AA2, dark = 0xFF5C5C66, hi = 0xFFD0D0D8;
-    p(s, x, y, u, 6, 3, 12, 1, dark);
-    p(s, x, y, u, 5, 4, 1, 1, dark);
-    p(s, x, y, u, 18, 4, 1, 1, dark);
-    p(s, x, y, u, 4, 5, 1, 2, dark);
-    p(s, x, y, u, 19, 5, 1, 2, dark);
-    p(s, x, y, u, 4, 8, 16, 1, hi);
-    for (int row = 9; row < 20; row++) {
-      int inset = (row - 9) / 5;
-      p(s, x, y, u, 4 + inset, row, 1, 1, iron);
-      p(s, x, y, u, 19 - inset, row, 1, 1, dark);
-      p(s, x, y, u, 5 + inset, row, 14 - 2 * inset, 1, 0xFF000000 | mix(top, bot, (row - 9) / 10F));
+    if (icon == null) {
+      icon = Icon.texture(ResourceLocation.create("minecraft", "textures/item/water_bucket.png"));
     }
-    p(s, x, y, u, 5, 9, 14, 1, 0xFF000000 | mix(top, 0xFFFFFF, 0.35F));
-    p(s, x, y, u, 6, 20, 12, 1, dark);
-    p(s, x, y, u, 6, 10, 1, 8, 0x40FFFFFF);
-    int fx = NameFx.effectId(choice);
-    if (fx >= 0 && NameFx.mode(fx) == NameFx.MODE_SPARKLE) {
-      for (int k = 0; k < 5; k++) {
-        if (hash(k + seed, now / 200) % 3 == 0) {
-          p(s, x, y, u, 6 + hash(k, seed) % 12, 10 + hash(seed, k) % 9, 1, 1, 0xFFFFFFFF);
-        }
-      }
-    }
-    if (fx >= 0 && NameFx.mode(fx) == NameFx.MODE_SHINE) {
-      int sx = (int) ((now / 90) % 30) - 6;
-      if (sx >= 5 && sx <= 17) {
-        p(s, x, y, u, sx, 10, 2, 9, 0x8CFFFFFF);
-      }
+    G.icon(s, icon, x, y, 16 * u, 16 * u);
+    for (int[] p : WATER) {
+      int rgb = NameFx.colorAt(choice, p[0] - 3, 10, now);
+      G.rect(s, x + p[0] * u, y + p[1] * u, u, u, 0xFF000000 | shade(rgb, 0.75F + 0.2F * p[2]));
     }
   }
 }
