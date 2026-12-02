@@ -180,7 +180,7 @@ public final class CoverArt {
 
     int cx = Math.round((x0 + x1) / 2F);
     int dark = mul(leather, 0.42F), light = mul(leather, 1.42F);
-    String nm = name == null || name.isEmpty() ? "TAGEBUCH" : name.length() > 16 ? name.substring(0, 16) : name;
+    String nm = name == null || name.isEmpty() ? de.ulgu.fkreis.core.L.t("diary.title").toUpperCase() : name.length() > 16 ? name.substring(0, 16) : name;
     String[] lines = {nm};
     int sc = nm.length() <= 5 ? 2 : 1;
     if (nm.length() > 10) {

@@ -1,3 +1,5 @@
+import net.labymod.labygradle.common.internal.labymod.addon.model.AddonPermission
+
 plugins {
     id("net.labymod.labygradle")
     id("net.labymod.labygradle.addon")
@@ -6,7 +8,7 @@ plugins {
 val versions = providers.gradleProperty("net.labymod.minecraft-versions").get().split(";")
 
 group = "de.ulgu.fkreis"
-version = providers.environmentVariable("VERSION").getOrElse("2.0.0")
+version = providers.environmentVariable("VERSION").getOrElse("3.0.0")
 
 labyMod {
     defaultPackageName = "de.ulgu.fkreis"
@@ -30,6 +32,14 @@ labyMod {
         // deshalb laeuft es auf allen LabyMod-Versionen von 1.21 bis 26.3.
         minecraftVersion = "1.21<*"
         version = rootProject.version.toString()
+        // Eigene Dateien (Spielstand, Tagebuch, Statistik), Kopieren/Einfuegen im Tagebuch, Songtexte von lrclib.net,
+        // Hintergrund-Threads (Speichern, Songtext laden, Song erkennen)
+        permission(
+            AddonPermission.FILE_SYSTEM,
+            AddonPermission.CLIPBOARD,
+            AddonPermission.EXTERNAL_SERVERS_GET,
+            AddonPermission.BACKGROUND
+        )
     }
 }
 
