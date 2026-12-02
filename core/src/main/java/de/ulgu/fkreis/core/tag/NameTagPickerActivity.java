@@ -207,8 +207,15 @@ public class NameTagPickerActivity extends FkActivity {
    */
   private static void face(Stack s, net.labymod.api.client.gui.icon.Icon icon, float[] o, float[] ex, float[] ey, int shade) {
     float m00 = ex[0] - o[0], m10 = ex[1] - o[1], m01 = ey[0] - o[0], m11 = ey[1] - o[1];
-    if (Math.abs(m00 * m11 - m01 * m10) < 0.5F) {
+    float det = m00 * m11 - m01 * m10;
+    if (Math.abs(det) < 0.5F) {
       return; // steht genau seitlich, nichts zu sehen
+    }
+    if (det < 0) {
+      // Gespiegelte Flaechen wuerden vom Spiel weggelassen (Rueckseite). Deshalb die Textur waagerecht spiegeln:
+      // Holz und das mittige Schloss sehen gespiegelt genauso aus.
+      face(s, icon, ex, o, new float[] {ey[0] + m00, ey[1] + m10}, shade);
+      return;
     }
     float e = (m00 + m11) / 2F, f = (m00 - m11) / 2F, g = (m10 + m01) / 2F, h = (m10 - m01) / 2F;
     float q = (float) Math.sqrt(e * e + h * h), r = (float) Math.sqrt(f * f + g * g);
