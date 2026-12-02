@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics.stats;
 
+import de.ulgu.fkreis.core.L;
 import de.ulgu.fkreis.core.lyrics.LyricsModule;
 import de.ulgu.fkreis.core.lyrics.render.ScreenText;
 import net.labymod.api.client.gui.hud.hudwidget.HudWidgetConfig;
@@ -33,11 +34,11 @@ public class StatsWidget extends SimpleHudWidget<StatsWidget.Config> {
   public void render(RenderPhase phase, ScreenContext context, boolean isEditorContext, HudSize size) {
     Stats.Summary s = Stats.summary();
     String[][] rows = {
-        {"Songs gehört", String.valueOf(s.plays())},
-        {"Hördauer", Stats.duration(s.totalMs())},
-        {"Meistgehört", s.topPlays() > 0 ? s.topSong() + " (" + s.topPlays() + "x)" : "–"},
-        {"Lieblingssong", s.favoriteSong()},
-        {"Lieblingskünstler", s.favoriteArtist()},
+        {L.t("lyrics.msg.wPlays"), String.valueOf(s.plays())},
+        {L.t("lyrics.msg.wTime"), Stats.duration(s.totalMs())},
+        {L.t("lyrics.msg.wTop"), s.topPlays() > 0 ? s.topSong() + " (" + s.topPlays() + "x)" : "–"},
+        {L.t("lyrics.msg.wFavSong"), s.favoriteSong()},
+        {L.t("lyrics.msg.wFavArtist"), s.favoriteArtist()},
     };
     float sc = this.config.size().get();
     float labelW = 0;

@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics.render;
 
+import de.ulgu.fkreis.core.L;
 import de.ulgu.fkreis.core.lyrics.LyricsModule;
 import de.ulgu.fkreis.core.lyrics.lrc.LyricLine;
 import de.ulgu.fkreis.core.lyrics.lrc.LyricsEngine;
@@ -52,8 +53,8 @@ public record LyricsView(
 
   /** Vorschau fuer den HUD-Editor, wenn gerade nichts laeuft. */
   public static LyricsView preview() {
-    String a = "Hier erscheinen deine Lyrics";
-    String b = "Das gesungene Wort leuchtet auf";
+    String a = L.t("lyrics.msg.demo1");
+    String b = L.t("lyrics.msg.demo2");
     // eine Fake-Zeile, damit man die Wort-Markierung in der Vorschau sieht
     int[] colors = LineStyle.colors(a, null, 0);
     long t = System.currentTimeMillis() % 4000L;

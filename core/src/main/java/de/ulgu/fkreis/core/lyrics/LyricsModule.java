@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics;
 
+import de.ulgu.fkreis.core.L;
 import de.ulgu.fkreis.core.FkreisAddon;
 import de.ulgu.fkreis.core.lyrics.cinematic.Cinematic;
 import de.ulgu.fkreis.core.lyrics.fx.Particles;
@@ -83,6 +84,8 @@ public final class LyricsModule {
       if (this.cinematic.isActive()) {
         this.cinematic.stop();
       }
+      World3D.tick(); // blendet den 3D-Text aus (shouldShow ist jetzt false)
+      Particles.tick();
       return;
     }
     this.media.start();
@@ -118,7 +121,7 @@ public final class LyricsModule {
     } else if (this.matches(this.configuration().toggleKeys().get(), pressed)) {
       this.lastToggleAt = now;
       this.visible = !this.visible;
-      Toasts.show("Lyrics", this.visible ? "Lyrics eingeblendet" : "Lyrics ausgeblendet");
+      Toasts.show("Lyrics", this.visible ? L.t("lyrics.msg.shown") : L.t("lyrics.msg.hidden"));
     }
   }
 

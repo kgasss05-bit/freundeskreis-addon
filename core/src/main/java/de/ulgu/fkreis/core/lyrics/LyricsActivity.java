@@ -7,6 +7,7 @@ import de.ulgu.fkreis.core.lyrics.media.NowPlaying;
 import de.ulgu.fkreis.core.lyrics.render.LyricsView;
 import de.ulgu.fkreis.core.ui.FkActivity;
 import de.ulgu.fkreis.core.ui.Screens;
+import net.labymod.api.client.gui.screen.activity.AutoActivity;
 import net.labymod.api.client.gui.screen.key.Key;
 import net.labymod.api.client.render.matrix.Stack;
 
@@ -14,6 +15,7 @@ import net.labymod.api.client.render.matrix.Stack;
  * /fk &gt; Lyrics: was gerade laeuft, der grosse An/Aus-Knopf und vier Kacheln
  * (Lyrics-Widget, Statistik-Widget, 3D-Text, Cinematic starten). Alles Feine steht in den Einstellungen.
  */
+@AutoActivity
 public class LyricsActivity extends FkActivity {
 
   private static final int GOLD = 0xFFF2C94C;

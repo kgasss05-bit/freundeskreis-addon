@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics.stats;
 
+import de.ulgu.fkreis.core.L;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import de.ulgu.fkreis.core.lyrics.LyricsModule;
@@ -108,8 +109,8 @@ public final class Stats {
     lastSave = System.currentTimeMillis();
     dirty = false;
     try {
-      Files.createDirectories(FILE.getParent());
-      Files.writeString(FILE, GSON.toJson(data), StandardCharsets.UTF_8);
+      // im Hintergrund schreiben, nie im Spiel-Thread (Laby-Richtlinie 1.1)
+      de.ulgu.fkreis.core.data.Disk.write(FILE, GSON.toJson(data));
     } catch (Exception e) {
       LyricsModule.log().warn("Statistik konnte nicht gespeichert werden: {}", e.getMessage());
     }
@@ -143,6 +144,6 @@ public final class Stats {
   public static String duration(long ms) {
     long min = ms / 60_000;
     long h = min / 60;
-    return h > 0 ? h + " Std. " + (min % 60) + " Min." : min + " Min.";
+    return h > 0 ? L.t("lyrics.msg.hoursMin", h, min % 60) : L.t("lyrics.msg.minutes", min);
   }
 }

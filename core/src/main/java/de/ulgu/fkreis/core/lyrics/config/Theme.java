@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics.config;
 
+import de.ulgu.fkreis.core.L;
 import de.ulgu.fkreis.core.lyrics.LyricsSettings;
 import de.ulgu.fkreis.core.lyrics.Toasts;
 import net.labymod.api.util.Color;
@@ -57,7 +58,7 @@ public enum Theme {
         c.animation().set(Animation.AUFPOPPEN);
       }
     }
-    Toasts.show("Lyrics", "Theme „" + name(theme) + "“ angewendet");
+    Toasts.show("Lyrics", L.t("lyrics.msg.themeApplied", name(theme)));
   }
 
   /** Alles auf Auslieferungszustand, auch Unterseiten. */
@@ -86,7 +87,7 @@ public enum Theme {
     ci.introCard().reset();
     ci.notes().reset();
     ci.goldShimmer().reset();
-    Toasts.show("Lyrics", "Alle Einstellungen zurückgesetzt (Tasten bleiben)");
+    Toasts.show("Lyrics", L.t("lyrics.msg.resetDone"));
   }
 
   private static void colors(LyricsSettings c, int text, int highlight) {
@@ -96,14 +97,7 @@ public enum Theme {
 
 
   private static String name(Theme t) {
-    return switch (t) {
-      case KATI -> "Kati";
-      case HORST -> "Horst";
-      case AXOLOTL -> "Axolotl";
-      case REGENBOGEN -> "Regenbogen";
-      case WEIHNACHTEN -> "Weihnachten";
-      case HALLOWEEN -> "Halloween";
-      default -> "Standard";
-    };
+    String id = t.name().toLowerCase();
+    return de.ulgu.fkreis.core.L.raw("fkreis.settings.lyrics.theme.entries." + id);
   }
 }

@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics;
 
+import de.ulgu.fkreis.core.L;
 import de.ulgu.fkreis.core.lyrics.lrc.LyricsEngine;
 import de.ulgu.fkreis.core.lyrics.media.NowPlaying;
 import java.util.List;
@@ -24,30 +25,30 @@ public class LyricsCommand extends Command {
   public boolean execute(String prefix, String[] args) {
     if (args.length > 0 && args[0].equalsIgnoreCase("stats")) {
       de.ulgu.fkreis.core.lyrics.stats.Stats.Summary st = de.ulgu.fkreis.core.lyrics.stats.Stats.summary();
-      this.displayMessage("§6Lyrics §7» §fDeine Statistik");
-      this.displayMessage("§7Songs gehört: §f" + st.plays() + " §7(verschiedene: §f" + st.uniqueSongs() + "§7)");
-      this.displayMessage("§7Hördauer: §f" + de.ulgu.fkreis.core.lyrics.stats.Stats.duration(st.totalMs()));
-      this.displayMessage("§7Meistgehört: §f" + st.topSong() + (st.topPlays() > 0 ? " §7(" + st.topPlays() + "x)" : ""));
-      this.displayMessage("§7Lieblingssong: §f" + st.favoriteSong());
-      this.displayMessage("§7Lieblingskünstler: §f" + st.favoriteArtist());
+      this.displayMessage("§6Lyrics §7» §f" + L.t("lyrics.msg.yourStats"));
+      this.displayMessage("§7" + L.t("lyrics.msg.plays", st.plays(), st.uniqueSongs()));
+      this.displayMessage("§7" + L.t("lyrics.msg.listenTime") + " §f" + de.ulgu.fkreis.core.lyrics.stats.Stats.duration(st.totalMs()));
+      this.displayMessage("§7" + L.t("lyrics.msg.mostPlayed") + " §f" + st.topSong() + (st.topPlays() > 0 ? " §7(" + st.topPlays() + "x)" : ""));
+      this.displayMessage("§7" + L.t("lyrics.msg.favSong") + " §f" + st.favoriteSong());
+      this.displayMessage("§7" + L.t("lyrics.msg.favArtist") + " §f" + st.favoriteArtist());
       return true;
     }
     if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
       this.addon.engine().reload();
-      this.displayMessage("§6Lyrics §7» §fLade die Lyrics neu …");
+      this.displayMessage("§6Lyrics §7» §f" + L.t("lyrics.msg.reloading"));
       return true;
     }
     if (args.length > 0 && args[0].equalsIgnoreCase("offset")) {
       if (args.length < 2) {
-        this.displayMessage("§6Lyrics §7» §fBeispiel: /lyrics offset 500");
+        this.displayMessage("§6Lyrics §7» §f" + L.t("lyrics.msg.offsetExample"));
         return true;
       }
       try {
         int ms = Math.max(-2000, Math.min(2000, Integer.parseInt(args[1])));
         this.addon.configuration().offsetMs().set(ms);
-        this.displayMessage("§6Lyrics §7» §fZeitversatz: " + ms + " ms");
+        this.displayMessage("§6Lyrics §7» §f" + L.t("lyrics.msg.offsetSet", ms));
       } catch (NumberFormatException e) {
-        this.displayMessage("§6Lyrics §7» §cBitte eine Zahl angeben, z. B. /lyrics offset 500");
+        this.displayMessage("§6Lyrics §7» §c" + L.t("lyrics.msg.offsetNumber"));
       }
       return true;
     }
@@ -59,21 +60,21 @@ public class LyricsCommand extends Command {
     String problem = this.addon.media().problem();
     if (!np.hasTrack()) {
       this.displayMessage("§6Lyrics §7» §f" + (problem != null ? problem
-          : "Kein Song erkannt. Starte Musik in der Spotify-App."));
+          : L.t("lyrics.msg.noSong")));
       return true;
     }
     String status = switch (this.addon.engine().status()) {
-      case LOADING -> "Lyrics werden geladen …";
-      case READY -> "Lyrics laufen";
-      case INSTRUMENTAL -> "Instrumental";
-      case NOT_FOUND -> "Keine zeitgenauen Lyrics gefunden";
-      case ERROR -> "Lyrics konnten nicht geladen werden";
+      case LOADING -> L.t("lyrics.status.loading");
+      case READY -> L.t("lyrics.status.ready");
+      case INSTRUMENTAL -> L.t("lyrics.status.instrumental");
+      case NOT_FOUND -> L.t("lyrics.msg.notFound");
+      case ERROR -> L.t("lyrics.msg.loadFailed");
       default -> "–";
     };
     this.displayMessage("§6Lyrics §7» §f" + LyricsEngine.label(np)
         + (np.isSpotify() ? " §a(Spotify)" : " §7(" + np.app() + ")"));
     this.displayMessage("§7Status: §f" + status);
-    this.displayMessage("§7Befehle: /lyrics stats, /lyrics reload, /lyrics offset <ms>, /cinematic");
+    this.displayMessage("§7" + L.t("lyrics.msg.commands"));
     return true;
   }
 
@@ -111,20 +112,20 @@ public class LyricsCommand extends Command {
         if (addon.cinematic().isActive()) {
           addon.cinematic().stop();
         } else {
-          out.accept("§6Lyrics §7» §fCinematic läuft gerade nicht.");
+          out.accept("§6Lyrics §7» §f" + L.t("lyrics.msg.cineNotRunning"));
         }
         return true;
       }
       if (addon.cinematic().isActive()) {
-        out.accept("§6Lyrics §7» §fCinematic läuft schon. Beenden mit §e/cinematic stop");
+        out.accept("§6Lyrics §7» §f" + L.t("lyrics.msg.cineRunning"));
         return true;
       }
       if (!addon.active()) {
-        out.accept("§6Lyrics §7» §cLyrics sind ausgeschaltet (/fk → Lyrics).");
+        out.accept("§6Lyrics §7» §c" + L.t("lyrics.msg.off"));
         return true;
       }
       addon.cinematic().start();
-      out.accept("§6Lyrics §7» §fCinematic gestartet. Beenden mit §e/cinematic stop §foder deiner Cinematic-Taste");
+      out.accept("§6Lyrics §7» §f" + L.t("lyrics.msg.cineStarted"));
       return true;
     }
   }

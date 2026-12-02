@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics.lrc;
 
+import de.ulgu.fkreis.core.L;
 import de.ulgu.fkreis.core.lyrics.LyricsModule;
 import de.ulgu.fkreis.core.lyrics.Toasts;
 import de.ulgu.fkreis.core.lyrics.media.MediaWatcher;
@@ -64,7 +65,7 @@ public final class LyricsEngine {
     }
     this.status = Status.LOADING;
     if (LyricsModule.get().configuration().songToast().get()) {
-      Toasts.show("♪ " + label(now), "Lyrics werden geladen …");
+      Toasts.show("♪ " + label(now), L.t("lyrics.status.loading"));
     }
     this.fetcher.submit(() -> this.fetch(key, now));
   }
@@ -85,7 +86,7 @@ public final class LyricsEngine {
       LyricsModule.log().warn("Lyrics laden fehlgeschlagen: {}", e.getMessage());
       if (key.equals(this.songKey)) {
         this.status = Status.ERROR;
-        Toasts.showIf("♪ " + label(now), "Lyrics konnten nicht geladen werden");
+        Toasts.showIf("♪ " + label(now), L.t("lyrics.msg.loadFailed"));
       }
     }
   }
@@ -105,9 +106,9 @@ public final class LyricsEngine {
     }
     if (toast) {
       String msg = switch (this.status) {
-        case READY -> "Lyrics bereit – los geht's";
-        case INSTRUMENTAL -> "Instrumental, keine Lyrics";
-        default -> "Keine zeitgenauen Lyrics gefunden";
+        case READY -> L.t("lyrics.msg.readyGo");
+        case INSTRUMENTAL -> L.t("lyrics.msg.instrumental");
+        default -> L.t("lyrics.msg.notFound");
       };
       Toasts.showIf("♪ " + label(now), msg);
     }

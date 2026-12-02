@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics.media;
 
+import de.ulgu.fkreis.core.L;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -38,25 +39,33 @@ public final class MediaWatcher {
       return;
     }
     if (!System.getProperty("os.name", "").toLowerCase().contains("win")) {
-      this.problem = "Nur unter Windows verfügbar (Windows-Mediensteuerung).";
+      this.problem = L.t("lyrics.msg.windowsOnly");
       return;
     }
     this.running = true;
-    Thread thread = new Thread(this::loop, "Freundeskreis-Lyrics-Media");
+    final int gen = ++this.generation;
+    Thread thread = new Thread(() -> this.loop(gen), "Freundeskreis-Lyrics-Media");
     thread.setDaemon(true);
     thread.start();
   }
 
+  private volatile int generation;
+
   public void stop() {
+    if (!this.running) {
+      return;
+    }
     this.running = false;
+    this.generation++;
     Process p = this.process;
     if (p != null) {
       p.destroy();
     }
   }
 
-  private void loop() {
-    while (this.running) {
+  private void loop(int gen) {
+    // Nach stop() und erneutem start() laeuft nur der neue Thread weiter
+    while (this.running && gen == this.generation) {
       try {
         Path script = extractScript();
         ProcessBuilder builder = new ProcessBuilder(
@@ -68,12 +77,12 @@ public final class MediaWatcher {
         try (BufferedReader reader = new BufferedReader(
             new InputStreamReader(this.process.getInputStream(), StandardCharsets.UTF_8))) {
           String line;
-          while (this.running && (line = reader.readLine()) != null) {
+          while (this.running && gen == this.generation && (line = reader.readLine()) != null) {
             this.handle(line.trim());
           }
         }
       } catch (Exception e) {
-        this.problem = "Mediensteuerung nicht erreichbar: " + e.getMessage();
+        this.problem = L.t("lyrics.msg.mediaError", e.getMessage());
         LyricsModule.log().warn("Mediensteuerung: {}", e.getMessage());
       }
       this.current = NowPlaying.NONE;
@@ -95,7 +104,7 @@ public final class MediaWatcher {
       }
       JsonObject o = element.getAsJsonObject();
       if (o.has("err")) {
-        this.problem = "Windows-Mediensteuerung nicht verfügbar.";
+        this.problem = L.t("lyrics.msg.windowsOnly");
         return;
       }
       if (!o.has("t")) {

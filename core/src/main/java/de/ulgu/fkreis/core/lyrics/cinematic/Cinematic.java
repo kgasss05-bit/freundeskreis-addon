@@ -1,5 +1,6 @@
 package de.ulgu.fkreis.core.lyrics.cinematic;
 
+import de.ulgu.fkreis.core.L;
 import de.ulgu.fkreis.core.lyrics.LyricsModule;
 import de.ulgu.fkreis.core.lyrics.LyricsSettings;
 import de.ulgu.fkreis.core.lyrics.Toasts;
@@ -66,7 +67,7 @@ public final class Cinematic {
   public void toggle() {
     if (this.active && !this.stopping) {
       this.stop();
-      Toasts.show("Cinematic", "Wird beendet");
+      Toasts.show("Cinematic", L.t("lyrics.msg.cineStopping"));
     } else if (!this.active) {
       this.start();
     }
