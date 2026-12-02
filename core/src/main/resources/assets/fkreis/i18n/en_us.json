@@ -575,7 +575,8 @@
         "mixtape": "Mixtapes",
         "match": "Blockmatch",
         "loot": "Wheel of fortune",
-        "shop": "Grotto Shop"
+        "shop": "Grotto Shop",
+        "nametag": "Name colour"
       },
       "vanish": {
         "wheel": {
@@ -936,7 +937,13 @@
         "rar1": "Rare",
         "rar2": "Very rare",
         "daily": "On offer today – pick a bucket",
-        "noneEffects": "No effect buckets yet"
+        "noneEffects": "No effect buckets yet",
+        "starter": {
+          "title": "Surprise chest",
+          "text": "To get you started, the chest gives you 2 random colours!",
+          "open": "Open",
+          "done": "Great!"
+        }
       },
       "fx": {
         "0": "Red-Blue Mix",

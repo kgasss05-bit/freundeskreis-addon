@@ -10,9 +10,21 @@ import net.labymod.api.client.component.format.TextColor;
  */
 public final class NameFx {
 
-  /** Die freien Grundfarben (zwei Reihen zu acht). */
+  /** Alle einfarbigen Eimer. Neue Farben immer hinten anhaengen, die Nummern sind gespeichert. */
   public static final int[] COLORS = {0xE53935, 0xFB8C00, 0xFDD835, 0x7CB342, 0x2E7D32, 0x00ACC1, 0x1E88E5, 0x3949AB, 0x8E24AA, 0xD81B60, 0xF48FB1,
-      0xFFFFFF, 0xB0BEC5, 0x6D4C41, 0x80DEEA, 0xCE93D8};
+      0xFFFFFF, 0xB0BEC5, 0x6D4C41, 0x80DEEA, 0xCE93D8, 0x1E1E1E};
+
+  /** Von Anfang an freigeschaltet: Rot, Blau, Gruen, Gelb, Schwarz, Weiss. */
+  public static final int[] BASE = {0, 6, 3, 2, 16, 11};
+
+  public static boolean isBase(int colorIndex) {
+    for (int b : BASE) {
+      if (b == colorIndex) {
+        return true;
+      }
+    }
+    return false;
+  }
 
   public static final int MODE_GRADIENT = 0, MODE_FLOW = 1, MODE_SWITCH = 2, MODE_SHINE = 3, MODE_SPARKLE = 4, MODE_RAINBOW = 5;
   /** Preise in Holy-Coins pro Stufe (Stufe 0 bis 5). */
@@ -109,7 +121,8 @@ public final class NameFx {
   public static int bucketPrice(String key) {
     try {
       if (key.startsWith("col:")) {
-        return 10 + (Integer.parseInt(key.substring(4)) / 4) * 5;
+        int i = Integer.parseInt(key.substring(4));
+        return isBase(i) ? 0 : 10 + (i / 4) * 5;
       }
       if (key.startsWith("fx:")) {
         return price(Integer.parseInt(key.substring(3)));
@@ -141,7 +154,9 @@ public final class NameFx {
     java.util.Random rnd = new java.util.Random(java.time.LocalDate.now().toEpochDay() * 0x9E3779B97F4A7C15L + 0xC0105L);
     java.util.List<Integer> cols = new java.util.ArrayList<>();
     for (int i = 0; i < COLORS.length; i++) {
-      cols.add(i);
+      if (!isBase(i)) { // die Grundfarben hat jeder schon
+        cols.add(i);
+      }
     }
     java.util.Collections.shuffle(cols, rnd);
     String[] out = new String[4];

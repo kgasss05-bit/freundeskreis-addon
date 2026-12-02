@@ -575,7 +575,8 @@
         "mixtape": "Mixtapes",
         "match": "Blockmatch",
         "loot": "Glücksrad",
-        "shop": "Grotten-Shop"
+        "shop": "Grotten-Shop",
+        "nametag": "Name-Farbe"
       },
       "vanish": {
         "wheel": {
@@ -936,7 +937,13 @@
         "rar1": "Selten",
         "rar2": "Sehr selten",
         "daily": "Heute im Angebot – such dir einen Eimer aus",
-        "noneEffects": "Noch keine Effekt-Eimer"
+        "noneEffects": "Noch keine Effekt-Eimer",
+        "starter": {
+          "title": "Überraschungstruhe",
+          "text": "Zum Start schenkt dir die Truhe 2 zufällige Farben!",
+          "open": "Öffnen",
+          "done": "Super!"
+        }
       },
       "fx": {
         "0": "Rot-Blau-Mix",

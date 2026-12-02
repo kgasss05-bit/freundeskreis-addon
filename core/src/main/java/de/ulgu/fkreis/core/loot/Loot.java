@@ -46,6 +46,8 @@ public final class Loot {
   public int spinCount;
   /** Freigeschaltete Dinge, z. B. "wood:cherry". */
   public List<String> owned = new ArrayList<>();
+  /** Die einmalige Start-Truhe auf der Farbseite (2 zufaellige Farben) wurde schon geoeffnet. */
+  public boolean starterDone;
   /** Holz hinter dem Gluecksrad (wie bei den anderen Menues waehlbar und freischaltbar). */
   public String background = "oak";
   /** NUR ZUM VERGLEICHEN: Sticker zeigen statt der Koepfe die Spawn-Eier mit einer Aura in der Farbe ihrer Stufe. */
@@ -198,13 +200,46 @@ public final class Loot {
     } else if (r < 0.003) {
       String key = RANDOM.nextFloat() < 0.15F
           ? "fx:" + RANDOM.nextInt(de.ulgu.fkreis.core.tag.NameFx.COUNT) : "col:" + RANDOM.nextInt(de.ulgu.fkreis.core.tag.NameFx.COLORS.length);
-      this.lastBonus = this.owned.contains(key) ? "" : key;
+      this.lastBonus = this.owns(key) ? "" : key;
     }
     if (!this.lastBonus.isEmpty()) {
       this.owned.add(this.lastBonus);
     }
     this.save();
     return true;
+  }
+
+  /**
+   * Einmalige Start-Truhe auf der Farbseite: 2 zufaellige Farben, die man noch nicht hat. Meistens ein einfarbiger
+   * Eimer, ganz selten (8 %) ein animierter Effekt. Liefert die beiden Gewinne, oder null, wenn schon geoeffnet.
+   */
+  public String[] openStarter() {
+    if (this.starterDone) {
+      return null;
+    }
+    List<String> cols = new ArrayList<>(), anims = new ArrayList<>();
+    for (int i = 0; i < de.ulgu.fkreis.core.tag.NameFx.COLORS.length; i++) {
+      if (!this.owns("col:" + i)) {
+        cols.add("col:" + i);
+      }
+    }
+    for (int i = 0; i < de.ulgu.fkreis.core.tag.NameFx.COUNT; i++) {
+      if (de.ulgu.fkreis.core.tag.NameFx.mode(i) != de.ulgu.fkreis.core.tag.NameFx.MODE_GRADIENT && !this.owns("fx:" + i)) {
+        anims.add("fx:" + i);
+      }
+    }
+    String[] out = new String[2];
+    for (int k = 0; k < 2; k++) {
+      boolean rare = RANDOM.nextFloat() < 0.08F && !anims.isEmpty();
+      List<String> pool = rare || cols.isEmpty() ? anims : cols;
+      out[k] = pool.isEmpty() ? "" : pool.remove(RANDOM.nextInt(pool.size()));
+      if (!out[k].isEmpty()) {
+        this.owned.add(out[k]);
+      }
+    }
+    this.starterDone = true;
+    this.save();
+    return out;
   }
 
   /** Preis in Muenzen; 0 = von Anfang an frei. */
