@@ -149,7 +149,7 @@ public class NameTagPickerActivity extends FkActivity {
 
   // ------------------------------------------------------------------ Start-Truhe (einmalig)
 
-  private static final long SHAKE_MS = 1100L, LID_MS = 350L, RISE_MS = 900L;
+  private static final long SHAKE_MS = 1100L, LID_MS = 550L, RISE_MS = 900L;
   /** Wann die Truhe geoeffnet wurde (0 = noch zu). */
   private long starterAt;
   /** Die beiden Gewinne, solange die Truhe angezeigt wird. */
@@ -174,26 +174,105 @@ public class NameTagPickerActivity extends FkActivity {
     return this.starterAt > 0 && now - this.starterAt > SHAKE_MS + LID_MS + RISE_MS;
   }
 
-  /** Kleine Pixel-Truhe; lid = 0 (zu) bis 1 (ganz offen). */
-  private static void chest(Stack s, float cx, float bottom, float u, float lid) {
-    float w = 14 * u, bh = 9 * u, lh = 5 * u, x = cx - w / 2F, by = bottom - bh;
-    // Korpus
-    G.rect(s, x, by, w, bh, 0xFF2A1A0C);
-    G.rect(s, x + u, by + u, w - 2 * u, bh - 2 * u, 0xFF9C6A35);
-    G.rect(s, x + u, by + 4 * u, w - 2 * u, u, 0xFF7A4F24);
-    G.rect(s, x + u, by + bh - 2 * u, w - 2 * u, u, 0xFF7A4F24);
-    // Deckel, klappt nach hinten auf
-    G.push(s);
-    G.rotate(s, -105F * lid, x + w, by);
-    G.rect(s, x, by - lh, w, lh, 0xFF2A1A0C);
-    G.rect(s, x + u, by - lh + u, w - 2 * u, lh - u, 0xFFB07A40);
-    G.rect(s, x + u, by - 2 * u, w - 2 * u, u, 0xFF7A4F24);
-    G.pop(s);
-    // Schloss
-    if (lid < 0.2F) {
-      G.rect(s, cx - u, by - 2 * u, 2 * u, 3 * u, 0xFF3A3A3A);
-      G.rect(s, cx - u / 2F, by - 1.5F * u, u, 2 * u, 0xFFF2C94C);
+  // ------------------------------------------------------------------ Original-Minecraft-Truhe in 3D
+
+  private static final net.labymod.api.client.resources.ResourceLocation CHEST_TEX =
+      net.labymod.api.client.resources.ResourceLocation.create("minecraft", "textures/entity/chest/normal.png");
+  private static final java.util.Map<Integer, net.labymod.api.client.gui.icon.Icon> CHEST_ICONS = new java.util.HashMap<>();
+  /** Blickwinkel: leicht von rechts und von oben, wie im Inventar. */
+  private static final float YAW = (float) Math.toRadians(32), PITCH = (float) Math.toRadians(24);
+
+  private static net.labymod.api.client.gui.icon.Icon chestPart(int x, int y, int w, int h) {
+    return CHEST_ICONS.computeIfAbsent((x << 24) | (y << 16) | (w << 8) | h, k -> G.sprite(CHEST_TEX, x, y, w, h, 64, 64));
+  }
+
+  /** Bildpunkt eines Modellpunkts (x, y, z in Truhen-Pixeln, y nach oben, z zum Betrachter). */
+  private static float[] project(float x, float y, float z, float cx, float bottom, float u) {
+    float x1 = x * (float) Math.cos(YAW) - z * (float) Math.sin(YAW);
+    float z1 = x * (float) Math.sin(YAW) + z * (float) Math.cos(YAW);
+    float up = y * (float) Math.cos(PITCH) - z1 * (float) Math.sin(PITCH);
+    return new float[] {cx + x1 * u, bottom - up * u};
+  }
+
+  /** Wie weit eine Richtung zum Betrachter zeigt (> 0 = Seite ist sichtbar). */
+  private static float facing(float nx, float ny, float nz) {
+    float z1 = nx * (float) Math.sin(YAW) + nz * (float) Math.cos(YAW);
+    return z1 * (float) Math.cos(PITCH) + ny * (float) Math.sin(PITCH);
+  }
+
+  /**
+   * Zeichnet ein Stueck der Truhen-Textur als Parallelogramm: o = Ecke, die zur linken oberen Ecke der Textur gehoert,
+   * ex = Ende der oberen Kante, ey = Ende der linken Kante (alles schon auf dem Bildschirm). Dafuer wird die
+   * Abbildung in Drehung, Streckung und Drehung zerlegt, damit es mit dem normalen 2D-Zeichnen geht.
+   */
+  private static void face(Stack s, net.labymod.api.client.gui.icon.Icon icon, float[] o, float[] ex, float[] ey, int shade) {
+    float m00 = ex[0] - o[0], m10 = ex[1] - o[1], m01 = ey[0] - o[0], m11 = ey[1] - o[1];
+    if (Math.abs(m00 * m11 - m01 * m10) < 0.5F) {
+      return; // steht genau seitlich, nichts zu sehen
     }
+    float e = (m00 + m11) / 2F, f = (m00 - m11) / 2F, g = (m10 + m01) / 2F, h = (m10 - m01) / 2F;
+    float q = (float) Math.sqrt(e * e + h * h), r = (float) Math.sqrt(f * f + g * g);
+    float sx = q + r, sy = q - r;
+    float a1 = (float) Math.atan2(g, f), a2 = (float) Math.atan2(h, e);
+    float theta = (a2 - a1) / 2F, phi = (a2 + a1) / 2F;
+    s.push();
+    s.translate(o[0], o[1], 0F);
+    s.rotate((float) Math.toDegrees(phi), 0F, 0F, 1F);
+    s.scale(sx, sy, 1F);
+    s.rotate((float) Math.toDegrees(theta), 0F, 0F, 1F);
+    G.icon(s, icon, 0, 0, 1, 1);
+    if (shade != 0) {
+      G.rect(s, 0, 0, 1, 1, shade);
+    }
+    s.pop();
+  }
+
+  /** Punkt am Deckel: um die hintere Kante (y = 10, z = -7) um den Winkel a aufgeklappt. */
+  private static float[] lidPoint(float x, float y, float z, float a, float cx, float bottom, float u) {
+    float dy = y - 10F, dz = z + 7F;
+    float ry = dz * (float) Math.sin(a) + dy * (float) Math.cos(a);
+    float rz = dz * (float) Math.cos(a) - dy * (float) Math.sin(a);
+    return project(x, 10F + ry, rz - 7F, cx, bottom, u);
+  }
+
+  /**
+   * Die echte Minecraft-Truhe (Textur aus dem Spiel) schraeg von oben; der Deckel klappt wie im Spiel nach hinten auf.
+   * Die Truhen-Textur liegt im Spiel kopfueber, deshalb gehoert ihre obere Kante bei den Seiten nach unten.
+   * lid = 0 (zu) bis 1 (ganz offen, 90 Grad).
+   */
+  private static void chest(Stack s, float cx, float bottom, float u, float lid) {
+    float a = (float) Math.toRadians(90F * lid);
+    final int TOP = 0, FRONT = 0x30000000, SIDE = 0x58000000;
+    // Innenraum (nur sichtbar, wenn offen; der Deckel deckt ihn sonst zu)
+    face(s, chestPart(28, 19, 14, 14), project(-7, 10, -7, cx, bottom, u), project(7, 10, -7, cx, bottom, u),
+        project(-7, 10, 7, cx, bottom, u), 0);
+    // Deckel
+    float topFacing = facing(0, (float) Math.cos(a), -(float) Math.sin(a));
+    if (topFacing > 0) { // Oberseite
+      face(s, chestPart(28, 0, 14, 14), lidPoint(-7, 15, -7, a, cx, bottom, u), lidPoint(7, 15, -7, a, cx, bottom, u),
+          lidPoint(-7, 15, 7, a, cx, bottom, u), TOP);
+    } else { // Unterseite (innen dunkel)
+      face(s, chestPart(14, 0, 14, 14), lidPoint(-7, 10, -7, a, cx, bottom, u), lidPoint(7, 10, -7, a, cx, bottom, u),
+          lidPoint(-7, 10, 7, a, cx, bottom, u), 0);
+    }
+    // rechte Seite des Deckels
+    face(s, chestPart(28, 14, 14, 5), lidPoint(7, 10, 7, a, cx, bottom, u), lidPoint(7, 10, -7, a, cx, bottom, u),
+        lidPoint(7, 15, 7, a, cx, bottom, u), SIDE);
+    // Vorderseite des Deckels (sieht man, solange sie zum Betrachter zeigt)
+    if (facing(0, (float) Math.sin(a), (float) Math.cos(a)) > 0) {
+      face(s, chestPart(42, 14, 14, 5), lidPoint(-7, 10, 7, a, cx, bottom, u), lidPoint(7, 10, 7, a, cx, bottom, u),
+          lidPoint(-7, 15, 7, a, cx, bottom, u), FRONT);
+    }
+    // Korpus: rechte Seite und Vorderseite
+    face(s, chestPart(28, 33, 14, 10), project(7, 0, 7, cx, bottom, u), project(7, 0, -7, cx, bottom, u),
+        project(7, 10, 7, cx, bottom, u), SIDE);
+    face(s, chestPart(42, 33, 14, 10), project(-7, 0, 7, cx, bottom, u), project(7, 0, 7, cx, bottom, u),
+        project(-7, 10, 7, cx, bottom, u), FRONT);
+    // Schloss (haengt am Deckel)
+    face(s, chestPart(0, 1, 1, 4), lidPoint(1, 8, 8, a, cx, bottom, u), lidPoint(1, 8, 7, a, cx, bottom, u),
+        lidPoint(1, 12, 8, a, cx, bottom, u), SIDE);
+    face(s, chestPart(1, 1, 2, 4), lidPoint(-1, 8, 8, a, cx, bottom, u), lidPoint(1, 8, 8, a, cx, bottom, u),
+        lidPoint(-1, 12, 8, a, cx, bottom, u), FRONT);
   }
 
   private void drawStarter(Stack s, float mx, float my, long now) {
@@ -205,7 +284,7 @@ public class NameTagPickerActivity extends FkActivity {
     G.rect(s, p[0], p[1], p[2], 2, 0xFFF2C94C);
     float cx = p[0] + p[2] / 2F;
     G.centered(s, L.t("nametag.starter.title"), cx, p[1] + 10, 0xFFF2C94C, 1.3F, true);
-    float u = 5F, chestBottom = p[1] + 130F;
+    float u = 4.6F, chestBottom = p[1] + 132F;
     long t = this.starterAt == 0 ? 0 : now - this.starterAt;
 
     if (this.starterAt == 0) {
@@ -214,8 +293,9 @@ public class NameTagPickerActivity extends FkActivity {
       chest(s, cx, chestBottom + bob, u, 0F);
       G.centered(s, L.t("nametag.starter.text"), cx, p[1] + 145, 0xFFD8DCE6, 0.9F, false);
     } else {
-      float shake = t < SHAKE_MS ? (float) Math.sin(t / 28.0) * 3F * (t / (float) SHAKE_MS) : 0F;
-      float lid = t < SHAKE_MS ? 0F : G.easeOut(Math.min(1F, (t - SHAKE_MS) / (float) LID_MS));
+      float shake = t < SHAKE_MS ? (float) Math.sin(t / 28.0) * 2.5F * (t / (float) SHAKE_MS) : 0F;
+      float lk = t < SHAKE_MS ? 0F : Math.min(1F, (t - SHAKE_MS) / (float) LID_MS);
+      float lid = 1F - (1F - lk) * (1F - lk) * (1F - lk); // wie im Spiel: schnell auf, sanft auslaufen
       if (t >= SHAKE_MS && !this.soundOpen) {
         this.soundOpen = true;
         G.sound("block.chest.open", 1.0F);
@@ -225,7 +305,7 @@ public class NameTagPickerActivity extends FkActivity {
         float glow = Math.min(1F, lid * 1.2F);
         for (int k = 0; k < 6; k++) {
           float gw = 14 * u * (1F + k * 0.25F), gh = 60F + k * 12F;
-          G.rect(s, cx - gw / 2F, chestBottom - 9 * u - gh, gw, gh, G.alpha(0x14FFE9A0, glow));
+          G.rect(s, cx - gw / 2F, chestBottom - 10 * u - gh, gw, gh, G.alpha(0x14FFE9A0, glow));
         }
       }
       chest(s, cx + shake, chestBottom, u, lid);
