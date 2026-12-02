@@ -63,6 +63,7 @@ public final class Tutorial {
       case "loot.daily" -> c.loot().daily();
       case "calendar.reminders" -> c.calendar().reminders();
       case "calendar.cake" -> c.calendar().cake();
+      case "nameTag.share" -> c.nameTag().share();
       case "nameTag.showOthers" -> c.nameTag().showOthers();
       case "coins.enabled" -> c.coins().enabled();
       default -> null;

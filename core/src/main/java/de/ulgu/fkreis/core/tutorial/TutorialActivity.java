@@ -443,12 +443,12 @@ public class TutorialActivity extends FkActivity {
   protected boolean onClick(float mx, float my, boolean left) {
     if (hit(this.yes, mx, my) || hit(this.no, mx, my)) {
       var prop = Tutorial.setting(Pages.SETTING[this.page]);
+      boolean v = hit(this.yes, mx, my);
       if (prop != null) {
-        boolean v = hit(this.yes, mx, my);
         prop.set(v);
-        this.answered.add(this.page);
-        G.sound(v ? "block.note_block.pling" : "block.note_block.bass", v ? 1.4F : 0.8F);
       }
+      this.answered.add(this.page);
+      G.sound(v ? "block.note_block.pling" : "block.note_block.bass", v ? 1.4F : 0.8F);
       return true;
     }
     if (hit(this.next, mx, my)) {
