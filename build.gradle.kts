@@ -25,7 +25,7 @@ labyMod {
         namespace = "fkreis"
         displayName = "Freundeskreis"
         author = "Priester_Horst"
-        description = "ULGU Software: profile cards, a sticker book, a notebook shelf with notes for every friend, friendship coins, a birthday calendar with HUD widget, name tag colours with a colour-effect shop, Vanish (hide any player just for yourself) and a private diary with a leather cover you can dye."
+        description = "ULGU Software: profile cards, a sticker book, a notebook shelf with notes for every friend, friendship coins, a birthday calendar with HUD widget, name tag colours with a colour-effect shop, Vanish (hide any player just for yourself), a private diary with a leather cover you can dye, Blockmatch, a daily wheel of fortune and live song lyrics (widget, 3D text and cinematic)."
         // Das Addon nutzt nur die LabyMod-API (kein versionsspezifischer Code),
         // deshalb laeuft es auf allen LabyMod-Versionen von 1.21 bis 26.3.
         minecraftVersion = "1.21<*"

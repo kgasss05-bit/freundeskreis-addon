@@ -48,6 +48,10 @@ public final class Loot {
   public List<String> owned = new ArrayList<>();
   /** Die einmalige Start-Truhe auf der Farbseite (2 zufaellige Farben) wurde schon geoeffnet. */
   public boolean starterDone;
+  /** Tutorial schon einmal geschlossen (danach gibt es dafuer keine Holy-Coins mehr). */
+  public boolean tutorialDone;
+  /** Welche der 5 Tutorial-Belohnungen (je 2 Holy-Coins) schon ausgezahlt wurden, als Bits. */
+  public int tutorialPaid;
   /** Holz hinter dem Gluecksrad (wie bei den anderen Menues waehlbar und freischaltbar). */
   public String background = "oak";
   /** NUR ZUM VERGLEICHEN: Sticker zeigen statt der Koepfe die Spawn-Eier mit einer Aura in der Farbe ihrer Stufe. */

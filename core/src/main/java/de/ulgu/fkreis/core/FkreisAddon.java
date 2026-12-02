@@ -60,7 +60,6 @@ public class FkreisAddon extends LabyAddon<FkreisConfig> {
     // HUD-Widget "Naechster Geburtstag"
     try {
       this.labyAPI().hudWidgetRegistry().register(new BirthdayWidget(this));
-      this.labyAPI().hudWidgetRegistry().register(new de.ulgu.fkreis.core.hud.MixtapeWidget());
     } catch (Throwable t) {
       this.logger().info("HUD-Widget konnte nicht registriert werden: " + t);
     }
@@ -79,6 +78,17 @@ public class FkreisAddon extends LabyAddon<FkreisConfig> {
     de.ulgu.fkreis.core.vanish.Vanish vanish = de.ulgu.fkreis.core.vanish.Vanish.init(this);
     this.registerListener(new de.ulgu.fkreis.core.vanish.listener.TickListener(vanish));
     this.registerListener(new de.ulgu.fkreis.core.vanish.listener.RenderListener(vanish));
+
+    // Lyrics (frueher eigenes Addon "ULGU Lyrics"): Songtexte live als Widget, 3D-Text und Cinematic
+    de.ulgu.fkreis.core.lyrics.LyricsModule lyrics = de.ulgu.fkreis.core.lyrics.LyricsModule.get();
+    this.registerListener(lyrics);
+    this.registerListener(lyrics.cinematic());
+    this.registerCommand(new de.ulgu.fkreis.core.lyrics.LyricsCommand(lyrics));
+    this.registerCommand(new de.ulgu.fkreis.core.lyrics.LyricsCommand.CinematicCommand(lyrics));
+    de.ulgu.fkreis.core.lyrics.LyricsModule.init();
+
+    // Tutorial: beim ersten Start automatisch, sonst ueber den Knopf in den Einstellungen
+    this.registerListener(new de.ulgu.fkreis.core.tutorial.Tutorial());
 
     this.logger().info("Freundeskreis (ULGU Software) geladen.");
   }

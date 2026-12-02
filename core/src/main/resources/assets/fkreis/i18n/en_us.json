@@ -6,6 +6,11 @@
         "name": "Enabled",
         "description": "Turns the whole addon on or off."
       },
+      "tutorial": {
+        "name": "Tutorial",
+        "description": "Priest Horst explains everything in Freundeskreis again. The 10 Holy-Coins are only given the first time.",
+        "text": "Start tutorial"
+      },
       "profile": {
         "name": "Profile",
         "description": "What others see when they click \"Profile\" in the Freundeskreis wheel. Your birthday lives in \"Calendar\". Command: /steckbrief",
@@ -199,26 +204,164 @@
           "text": "Open"
         }
       },
-      "mixtape": {
-        "name": "Mixtapes",
-        "description": "Your box of tapes: collect songs with your own label and a YouTube or Spotify link, put them into the recorder and give them to friends. The song is started through the link in your browser.",
-        "inWheel": {
-          "name": "Show in the ring",
-          "description": "Shows \"Give mixtape\" in the Freundeskreis ring."
-        },
-        "acceptGifts": {
-          "name": "Accept tapes",
-          "description": "Other addon users may offer you tapes. You decide each time whether to accept."
+      "lyrics": {
+        "name": "Lyrics",
+        "description": "Lyrics of the song you're playing (e.g. Spotify) live in game: as a widget, stats, 3D text in the world and as a cinematic. Switch it and the widgets on/off under /fk → Lyrics.",
+        "enabled": {
+          "name": "Lyrics enabled",
+          "description": "Off = no lyrics and no background process reading the song."
         },
         "open": {
-          "name": "Open mixtapes",
-          "description": "Opens your box of tapes.",
+          "name": "Open Lyrics menu",
+          "description": "Now playing, lyrics on/off, widgets, 3D text and cinematic.",
           "text": "Open"
         },
-        "background": {
-          "name": "Background",
-          "description": "Pick the wood shown behind this menu.",
-          "text": "Pick"
+        "header": {
+          "general": {
+            "name": "General"
+          },
+          "themes": {
+            "name": "Themes"
+          },
+          "colors": {
+            "name": "Colors & animation"
+          },
+          "modes": {
+            "name": "Displays"
+          }
+        },
+        "songToast": {
+          "name": "Song change popup",
+          "description": "Shows “Now playing …” and whether lyrics are ready."
+        },
+        "hideInMenus": {
+          "name": "Hide in menus",
+          "description": "Hides the lyrics while inventory, chat or a menu is open."
+        },
+        "offsetMs": {
+          "name": "Timing offset (ms)",
+          "description": "Positive = lyrics earlier, negative = later. Also /lyrics offset 500."
+        },
+        "toggleKeys": {
+          "name": "Key: show/hide lyrics",
+          "description": "Hides and shows all lyrics (combinations like Ctrl + L work too)."
+        },
+        "theme": {
+          "name": "Theme",
+          "description": "Ready-made looks: pick one, then press “Apply theme”. Changes colours and animation.",
+          "entries": {
+            "standard": "Standard",
+            "kati": "Kati",
+            "horst": "Horst",
+            "axolotl": "Axolotl",
+            "regenbogen": "Rainbow",
+            "weihnachten": "Christmas",
+            "halloween": "Halloween"
+          }
+        },
+        "applyTheme": {
+          "name": "Apply theme",
+          "text": "Apply"
+        },
+        "resetAll": {
+          "name": "Reset everything",
+          "description": "Resets all settings to default (keys stay).",
+          "text": "Reset"
+        },
+        "textColor": {
+          "name": "Text color",
+          "description": "Pick any color, also by color code."
+        },
+        "highlightWord": {
+          "name": "Highlight the sung word",
+          "description": "The word being sung lights up in the highlight color."
+        },
+        "highlightColor": {
+          "name": "Highlight color",
+          "description": "Color of the word being sung."
+        },
+        "animation": {
+          "name": "Animation",
+          "description": "How a new line appears.",
+          "entries": {
+            "einblenden": "Fade in",
+            "vonUnten": "Slide up",
+            "vonOben": "Slide down",
+            "aufpoppen": "Pop",
+            "zoom": "Zoom",
+            "schreibmaschine": "Typewriter",
+            "welle": "Wave",
+            "regen": "Letter rain",
+            "zufall": "Random",
+            "huepfen": "Bounce",
+            "keine": "None"
+          }
+        },
+        "world3d": {
+          "name": "3D text in the world",
+          "description": "The lyrics as chunky pixel letters in the world.",
+          "enabled": {
+            "name": "Enabled"
+          },
+          "style": {
+            "name": "3D style",
+            "description": "Classic = the old 3D text. Outlined = the new one with a dark rim.",
+            "entries": {
+              "klassisch": "Classic",
+              "mitUmriss": "Outlined"
+            }
+          },
+          "placement": {
+            "name": "Placement",
+            "entries": {
+              "vorDir": "In front of you",
+              "flachAmBoden": "Flat on the ground",
+              "wortFuerWort": "Word by word",
+              "verteilt": "Scattered around you",
+              "ueberDemKopf": "Above your head",
+              "imKreis": "Circling around you"
+            }
+          },
+          "size": {
+            "name": "Size"
+          },
+          "distance": {
+            "name": "Distance (blocks)"
+          },
+          "height": {
+            "name": "Height (blocks)",
+            "description": "Moves the text up or down."
+          },
+          "thickness": {
+            "name": "Thickness",
+            "description": "How thick the letters are (0 = flat)."
+          }
+        },
+        "cinematic": {
+          "name": "Cinematic",
+          "description": "Camera moves around you, black bars and lyrics at the bottom. On/off with your key or /cinematic and /cinematic stop.",
+          "toggleKeys": {
+            "name": "Key: cinematic on/off",
+            "description": "Press once to start, again to stop."
+          },
+          "cameraSpeed": {
+            "name": "Camera speed",
+            "description": "Base speed; also adapts to the song."
+          },
+          "textSize": {
+            "name": "Text size"
+          },
+          "introCard": {
+            "name": "Title card",
+            "description": "Big song title like movie opening credits, at the start and with every new song."
+          },
+          "notes": {
+            "name": "Music note particles"
+          },
+          "goldShimmer": {
+            "name": "Gold shimmer",
+            "description": "Warm golden light and sparkles around you."
+          }
         }
       },
       "match": {
@@ -314,7 +457,6 @@
         "vanishHide": "Hide",
         "vanishShow": "Show again",
         "stickerBook": "View sticker book",
-        "mixtape": "Give mixtape",
         "match": "Blockmatch"
       },
       "mob": {
@@ -572,7 +714,7 @@
         "vanish": "Banished",
         "diary": "Diary",
         "diaryCover": "Diary cover",
-        "mixtape": "Mixtapes",
+        "lyrics": "Lyrics",
         "match": "Blockmatch",
         "loot": "Wheel of fortune",
         "shop": "Grotto Shop",
@@ -655,44 +797,6 @@
           "noCode": "Enter the code you were given first (12 characters)."
         }
       },
-      "mixtape": {
-        "title": "Mixtapes",
-        "search": "Search a song: just type",
-        "tabOwn": "Mine %s/%s",
-        "tabGifts": "Friends %s/%s",
-        "new": "+ New",
-        "edit": "Edit",
-        "nowPlaying": "Now playing: %s",
-        "ownFull": "The box holds no more than %s songs of your own.",
-        "giftsFull": "All %s slots for songs from friends are taken.",
-        "offerNote": "%s wants to give you a tape. Open /fk → Mixtapes.",
-        "offerTitle": "%s gives you a tape",
-        "offerText": "Do you want to accept the tape?",
-        "accept": "Accept",
-        "decline": "Decline",
-        "editNew": "New tape",
-        "editOld": "Edit tape",
-        "label": "Label",
-        "fieldTitle": "Label (song name, type it yourself)",
-        "fieldLink": "Link (YouTube or Spotify)",
-        "fieldColor": "Tape colour",
-        "pasteHint": "Paste the link with Ctrl+V",
-        "errTitle": "Please enter a song name.",
-        "errLink": "That is not a YouTube or Spotify link (https://…).",
-        "save": "Save",
-        "cancel": "Cancel",
-        "giveTitle": "Mixtape for %s",
-        "giveHint": "Which tape do you want to give?",
-        "giveEmpty": "You have no tape of your own yet.",
-        "giveSent": "Request sent to %s. The tape arrives once it is accepted.",
-        "giveFailed": "The request to %s could not be sent.",
-        "give": "Give away",
-        "pickTitle": "Give a tape",
-        "pickHint": "Who should be offered the tape? You have to be on the same server.",
-        "pickEmpty": "You have no LabyMod friends yet.",
-        "pickOnline": "online",
-        "pickOffline": "offline"
-      },
       "backdrop": {
         "oak": "Oak",
         "spruce": "Spruce",
@@ -702,7 +806,6 @@
         "acacia": "Acacia",
         "mangrove": "Mangrove",
         "cherry": "Cherry",
-        "titleMixtape": "Mixtapes background",
         "titleMatch": "Blockmatch background",
         "bamboo": "Bamboo",
         "crimson": "Crimson",
@@ -1040,7 +1143,243 @@
         "19": "Legendary"
       },
       "locale": "en",
-      "datefmt": "MMMM d, yyyy"
+      "datefmt": "MMMM d, yyyy",
+      "tutorial": {
+        "prev": "‹ Back",
+        "next": "Next ›",
+        "done": "Done ✓",
+        "skip": "Skip tutorial",
+        "page": "Page %s of %s",
+        "reward": "Holy-Coins · %s of 10",
+        "coins": "Holy-Coins",
+        "ch": {
+          "0": "Start",
+          "1": "Menu & circle",
+          "2": "Profile",
+          "3": "Sticker book",
+          "4": "Notebook",
+          "5": "Coins",
+          "6": "Calendar",
+          "7": "Vanish",
+          "8": "Diary",
+          "9": "Blockmatch",
+          "10": "Wheel",
+          "11": "Grotto Shop",
+          "12": "Name colour",
+          "13": "Lyrics",
+          "14": "End"
+        },
+        "p1": {
+          "title": "Hi, I'm Priest Horst!",
+          "text": "Welcome to the Freundeskreis addon. I'll walk you through everything it can do, step by step – from profile cards and the sticker book to the wheel of fortune.\nPress Next to turn the page and Back to go back. Use the bar at the top to jump to a chapter.\n> Reward: on pages 10, 20, 30 and 40 you get 2 Holy-Coins each, and 2 more at the end – 10 Holy-Coins in total. You only get them once."
+        },
+        "p2": {
+          "title": "What is Freundeskreis?",
+          "text": "Freundeskreis makes Minecraft more personal. It's about your friends and about you:\n• Profile card, sticker book, notebook and coins for your friends\n• A calendar with birthdays and a diary just for you\n• Vanish to hide annoying players, only for you\n• Blockmatch, wheel of fortune, Grotto Shop, name colour and Lyrics"
+        },
+        "p3": {
+          "title": "The /fk menu",
+          "text": "Type /fk in chat and the main menu opens. Every feature is a tile here – just click it.\nThis menu is your starting point: diary, wheel, shop, name colour and Lyrics are quickest to reach from here.\n> You can hide the Grotto Shop tile in the settings if you don't need it."
+        },
+        "p4": {
+          "title": "The friend circle",
+          "text": "Look at a player and open the LabyMod mouse-wheel menu (middle mouse button by default). There you'll find the Freundeskreis section.\nIt holds everything about that exact player: view their profile, give a sticker, open their notebook, hide them, or compare with Blockmatch.\n> You can remove each entry from the circle in the settings (“Show in circle”)."
+        },
+        "p5": {
+          "title": "Your own keys",
+          "text": "You can set your own key combos for the most important pages – one key or several together, e.g. Ctrl + P.\nThis works for profile card, sticker book, notebook, calendar, diary and the scroll of the banished. Keys only work in game, not in chat."
+        },
+        "p6": {
+          "title": "Settings & privacy",
+          "text": "All settings live in LabyMod under Addons → Freundeskreis. You can switch every feature on or off on its own.\nImportant: everything others could see about you is off by default. Nothing is sent until you switch it on yourself – profile card, sticker book, name colour and Blockmatch."
+        },
+        "p7": {
+          "title": "Your profile card",
+          "text": "The profile card is your little friend-book page. It shows:\n• name, age, birthday\n• country and state\n• your mob identity – which Minecraft mob are you?\nAt the bottom you get small badges, like how long you've been friends or whether you swapped stickers."
+        },
+        "p8": {
+          "title": "Filling in your card",
+          "text": "Everything is filled in under Settings → Profile. It's all optional – leave a field empty if you don't want to show it.\n• Mob identity: start typing, e.g. “axo”, and pick the mob from the list\n• State: all 16 German states to click, or type your own\n• Wood frame: choose the wood for the border\n> Your birthday isn't set here but in the “Calendar” section."
+        },
+        "p9": {
+          "title": "Viewing profile cards",
+          "text": "Look at a player, open the friend circle and click Profile. If they have the addon and share their card, you'll see it.\nSee your own with /steckbrief or in the /fk menu – exactly as others see it.\n> For others to see yours, switch on “Share profile”."
+        },
+        "p10": {
+          "title": "Giving stickers",
+          "text": "Every player has their own sticker: their head. Look at someone, open the circle and choose Give sticker.\n• Each person can give you only one sticker – and you can give them one\n• You both need the addon and must be on the same server\n• They get a “New sticker!” message"
+        },
+        "p11": {
+          "title": "Your sticker book",
+          "text": "All stickers you receive go into your sticker book. Open it from the /fk menu, with your key, or from the circle (“View sticker book”).\nUnder each head you see the name and when it was given. The book also counts how many you have.\n> “Accept stickers” in the settings decides whether others can give you stickers at all."
+        },
+        "p12": {
+          "title": "Mob & holo stickers",
+          "text": "Besides player heads there are mob stickers. You don't get them as gifts – you buy them in the Grotto Shop. The rarer the mob, the pricier: 25, 50, 75 or 100 Holy-Coins.\nHolo stickers are extra special: they shimmer in every colour and cost double. With luck you can also win one on the wheel.\n> “Others may view my sticker book” shows your album to everyone who gave you a sticker."
+        },
+        "p13": {
+          "title": "The notebook shelf",
+          "text": "The notebook is a bookshelf: every friend gets their own book. As soon as you open someone's notebook from the circle, their book appears on the shelf.\nOpen the shelf with /notizbuch, from the /fk menu or with your key. Pick the shelf's wood in the settings."
+        },
+        "p14": {
+          "title": "Writing notes",
+          "text": "In each book you can keep private notes about that person – favourite mob, birthday, inside jokes, anything.\n• + Note at the bottom adds one\n• Click a note = edit\n• Hold a note and drag it to the bin = delete\n• ESC = back to the shelf\n> Only you can see notes – they are never sent."
+        },
+        "p15": {
+          "title": "Friendship coins",
+          "text": "Next to the names of your LabyMod friends you'll see a small coin. It shows how long you've been friends.\nThe first coin comes right away, then a new one every 6 months. No coin is shown above yourself."
+        },
+        "p16": {
+          "title": "All 20 coins",
+          "text": "There are 20 coins – from copper through silver, gold and diamond up to the legendary 20th, which arrives after 9.5 years of friendship.\nThe coin gallery (/fk → Coins) shows all of them and when you get each.\n> These coins aren't Holy-Coins – you can't spend them, they just show your friendship."
+        },
+        "p17": {
+          "title": "Entering your birthday",
+          "text": "In the settings under Calendar → Your birthday enter it as DD.MM., e.g. 14.03. – no year.\nAfter saving you have 10 minutes to fix mistakes. After that it can only be changed every 30 days – so nobody has a birthday every day."
+        },
+        "p18": {
+          "title": "The calendar",
+          "text": "Open the calendar with /kalender, from the /fk menu or with your key. You'll see your friends' upcoming birthdays and a month view.\nBirthdays get a little cake in their day, and your friend's head shows who it is."
+        },
+        "p19": {
+          "title": "Birthday reminders & widget",
+          "text": "• Reminder: when a friend has a birthday – or you do – you get a message\n• Cake next to the name: the birthday person wears a cake by their name all day\n• HUD widget “Next birthday”: always shows who's next\nYou'll find the widget in LabyMod's widget editor. Just drag it wherever you want it on screen."
+        },
+        "p20": {
+          "title": "Vanish – hide players",
+          "text": "Someone annoying? Look at them, open the circle and click Hide. They vanish in a little puff of smoke – only for you.\nThey stay invisible even if Minecraft shows all players. Nothing changes for anyone else, and they won't know.\n> Vanish works on every Minecraft version."
+        },
+        "p21": {
+          "title": "The scroll of the banished",
+          "text": "Every hidden player is listed on the scroll of the banished (/fk → Banished, or your key).\nTo bring someone back, click the red seal next to their name – they're visible again.\n> Turn off “Vanish enabled” and everyone is visible at once. The list stays saved."
+        },
+        "p22": {
+          "title": "Your diary",
+          "text": "The diary belongs only to you. It has a leather cover, and the first page says whose it is and since when.\nOpen it via /fk → Diary or with your key. It always opens on today's page."
+        },
+        "p23": {
+          "title": "Writing entries",
+          "text": "Every day has its own page with date and time. Just start writing – “Dear diary …”.\n• There's a daily limit; long entries span several pages (“Page 1 of 2”)\n• Copy works on any page, paste only on today's\n• Past days can be read but no longer changed"
+        },
+        "p24": {
+          "title": "Designing the cover",
+          "text": "Under /fk → Diary cover make the book your own:\n• different kinds of leather\n• a stitch of gold or silver thread\n• or a white book you dye yourself with the 16 Minecraft dyes"
+        },
+        "p25": {
+          "title": "Reminders",
+          "text": "So you don't miss a day there are two helpers (both can be turned off):\n• Reminder on server join: “You haven't written in your diary today.”\n• Ask when quitting: asks once whether you want to write – on 1.21.11 right when closing the game, otherwise after leaving the server\nChoose “Never” and it won't ask again."
+        },
+        "p26": {
+          "title": "Sharing your diary",
+          "text": "Your diary is private by default. To show it to someone, create a share code (12 characters) in the diary and give it to them.\n• They enter the code in their settings and open “Shared diary”\n• They can only read, not change anything\n• You both must be on the same server at the same time\n• Stop sharing or New code locks the old code instantly"
+        },
+        "p27": {
+          "title": "Blockmatch – the quiz",
+          "text": "Blockmatch is a friendship quiz with 100 questions about you: honesty, loyalty, talking and listening, arguing and making up, humour, play style and some fun Minecraft questions.\nTake your time. Until you submit you can change everything – and reset it all once a week."
+        },
+        "p28": {
+          "title": "Who thinks like you?",
+          "text": "Once your quiz is done, Blockmatch searches the server for players who think like you. You only see a percentage – never the individual answers.\nFrom the circle you can also look at one player and see how well you match.\n> To be found by others, switch on “Take part”. It's about friendship, not dating."
+        },
+        "p29": {
+          "title": "Styling Blockmatch",
+          "text": "Blockmatch has its own colour themes: pink, light blue, mint, lilac – or the dark Classic design with a wood background.\nSoft background music plays while Blockmatch is open. Set music and volume in the settings."
+        },
+        "p30": {
+          "title": "Holy-Coins",
+          "text": "Holy-Coins are the Freundeskreis currency. You get them every day from the wheel of fortune and spend them in the Grotto Shop.\nHoly-Coins exist only in this addon. They can't be bought and aren't real money – just spin every day and collect."
+        },
+        "p31": {
+          "title": "The wheel of fortune",
+          "text": "You can spin once a day: /fk → Wheel → Spin. The wheel has 10 fields and you win 1 to 10 Holy-Coins.\nAfterwards it says: “Spin again tomorrow.” The new day starts at midnight."
+        },
+        "p32": {
+          "title": "The glitter field",
+          "text": "On some days one field glitters. Land exactly on it and you get a holo sticker of a random mob on top of your coins!\nAnd very, very rarely you get a new wood or a colour bucket as a bonus.\n> Which field glitters is fixed for the day – reopening changes nothing."
+        },
+        "p33": {
+          "title": "Reminder & background",
+          "text": "If you like, the addon reminds you once a day shortly after joining a server: “Your wheel is ready!”\nChoose the wood background behind the wheel in the settings – any wood you've unlocked works."
+        },
+        "p34": {
+          "title": "The Grotto Shop",
+          "text": "The grotto has 6 offers every day, the same for every player:\n• 2 mob stickers (the second is sometimes a holo sticker)\n• 2 woods for backgrounds and frames\n• 2 colour buckets for your name colour\nNew items arrive at midnight – the top shows how long to go. The brighter something glows, the rarer it is."
+        },
+        "p35": {
+          "title": "What costs what?",
+          "text": "Click an offer, then Buy. If you're short, it says “Not enough coins”. Purchases go straight to the right place: stickers into the sticker book, woods to the backgrounds, buckets to the name colour.\n> Save up for rare items – effect buckets and holo stickers don't show up every day."
+        },
+        "p36": {
+          "title": "Woods & backgrounds",
+          "text": "Many menus have a wood background: profile frame, notebook shelf, wheel and Blockmatch (“Classic”).\nOak and birch are free from the start. All others – from dark oak to pale oak – are unlocked in the Grotto Shop. Once bought, you can use a wood everywhere."
+        },
+        "p37": {
+          "title": "Your name colour",
+          "text": "Under /fk → Name colour you colour the name above your head. Six colours are yours right away: red, blue, green, yellow, black and white.\nMore colour buckets and effects are in the Grotto Shop."
+        },
+        "p38": {
+          "title": "The surprise chest",
+          "text": "The first time you open the colour page, a real Minecraft chest is waiting. Click Open!\nIt gives you 2 random colours you don't have yet. With a bit of luck there's even an animated effect.\n> The chest only appears once."
+        },
+        "p39": {
+          "title": "Wearing effects",
+          "text": "Besides single colours there are effect buckets: rainbow, pulse, blink and more – in three rarities (normal, rare, very rare).\nClick an effect to see a preview. Wear puts it on, Take off makes your name normal again."
+        },
+        "p40": {
+          "title": "Who sees your colour?",
+          "text": "You always see your own colour. Others only see it if you switch on “Show my colour to others” – and if they have the addon and are on your server.\n“See others' colours” decides whether you see everyone else's colours."
+        },
+        "p41": {
+          "title": "Lyrics – live song text",
+          "text": "When you play music on your PC, e.g. with Spotify, Freundeskreis shows the lyrics live in game – line by line, in time with the music.\nUnder /fk → Lyrics you see what's playing and switch it all on or off with the big button. Below are four tiles for widgets, 3D text and cinematic."
+        },
+        "p42": {
+          "title": "Widgets & 3D text",
+          "text": "• Lyrics widget: the lyrics at the bottom of your screen\n• Stats widget: how long you listened today and your top artists\n• 3D text: the lyrics float big as block letters in the world\nSwitch each one on or off in the Lyrics menu. Move the widgets in LabyMod's widget editor."
+        },
+        "p43": {
+          "title": "Cinematic",
+          "text": "Press Cinematic in the Lyrics menu: the menu closes, black movie bars slide in, and the camera slowly moves around you while the lyrics play.\nPerfect for videos and screenshots. Stop it with your cinematic key."
+        },
+        "p44": {
+          "title": "Lyrics settings",
+          "text": "All the details are in Settings → Freundeskreis → Lyrics:\n• text colour and colour of the current word\n• animations like pop, wave or rain\n• 3D style (classic or outlined) and height\n• keys, e.g. for cinematic"
+        },
+        "p45": {
+          "title": "Commands to remember",
+          "text": "• /fk – the main menu with everything\n• /steckbrief – your own profile card\n• /notizbuch – the bookshelf\n• /kalender – the birthday calendar\nAnd for anything about one specific player: look at them + LabyMod mouse wheel."
+        },
+        "p46": {
+          "title": "That's it!",
+          "text": "Now you know everything in Freundeskreis. A good start: fill in your profile, spin the wheel and open the surprise chest on the name colour page.\nAs a thank-you here are the last 2 Holy-Coins – that makes 10 Holy-Coins, enough to browse the Grotto Shop right away.\n> You can restart the tutorial from the settings – but the coins are only given the first time."
+        }
+      },
+      "lyrics": {
+        "now": "Now playing",
+        "offNote": "Lyrics are off",
+        "nothing": "No song is playing",
+        "bigOn": "Lyrics: ON",
+        "bigOff": "Lyrics: OFF",
+        "tileHud": "Lyrics widget",
+        "tileStats": "Stats",
+        "tile3d": "3D text",
+        "tileCine": "Cinematic",
+        "start": "Start",
+        "stateOn": "ON",
+        "stateOff": "OFF",
+        "preview": "Preview",
+        "previewEmpty": "The lyrics will show up here",
+        "hint": "Colours, animations, size and everything else: Settings → Freundeskreis → Lyrics",
+        "placeHint": "Drag the widget onto your screen once in the LabyMod widget editor.",
+        "status": {
+          "no_song": "no song",
+          "loading": "loading lyrics …",
+          "ready": "lyrics running",
+          "not_found": "no lyrics found",
+          "instrumental": "instrumental",
+          "error": "lyrics error"
+        }
+      }
     },
     "hudWidget": {
       "fkreis_birthday": {
@@ -1049,8 +1388,27 @@
       "birthday": {
         "name": "Next birthday"
       },
-      "fkreis_mixtape": {
-        "name": "Cassette recorder"
+      "fkreis_lyrics": {
+        "name": "Lyrics",
+        "description": "The current line with the sung word highlighted.",
+        "size": {
+          "name": "Size"
+        },
+        "bold": {
+          "name": "Bold",
+          "description": "Thicker text."
+        },
+        "showNext": {
+          "name": "Show next line",
+          "description": "Shows the next line smaller below."
+        }
+      },
+      "fkreis_lyrics_stats": {
+        "name": "Lyrics stats",
+        "description": "Songs, listening time, most played song, favorite song and artist.",
+        "size": {
+          "name": "Size"
+        }
       }
     }
   }

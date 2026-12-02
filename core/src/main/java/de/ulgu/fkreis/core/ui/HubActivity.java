@@ -38,7 +38,7 @@ public class HubActivity extends FkActivity {
     this.items.add(new Item(L.t("hub.nametag"), 0xFFE53935, () -> Screens.now(new de.ulgu.fkreis.core.tag.NameTagPickerActivity())));
     this.items.add(new Item(L.t("hub.coins"), 0xFF8A5AB8, () -> Screens.now(new CoinGalleryActivity())));
     this.items.add(new Item(L.t("hub.diary"), 0xFF8A5630, () -> Screens.now(new de.ulgu.fkreis.core.diary.DiaryActivity(false))));
-    this.items.add(new Item(L.t("hub.mixtape"), 0xFF3A8FD8, () -> Screens.now(new de.ulgu.fkreis.core.mixtape.MixtapeActivity())));
+    this.items.add(new Item(L.t("hub.lyrics"), 0xFFB58CFF, () -> Screens.now(new de.ulgu.fkreis.core.lyrics.LyricsActivity())));
     this.items.add(new Item(L.t("hub.match"), 0xFF2E9A8F, () -> Screens.now(new de.ulgu.fkreis.core.match.MatchActivity())));
     this.items.add(new Item(L.t("hub.loot"), 0xFFF2C94C, () -> Screens.now(new de.ulgu.fkreis.core.loot.LootActivity())));
     if (de.ulgu.fkreis.core.FkreisAddon.get().configuration().shop().inHub().get()) {

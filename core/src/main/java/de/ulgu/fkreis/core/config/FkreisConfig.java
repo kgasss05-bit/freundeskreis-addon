@@ -38,8 +38,9 @@ public class FkreisConfig extends AddonConfig {
   @IntroducedIn(namespace = "fkreis", value = "2.0.0")
   private final DiarySettings diary = new DiarySettings();
 
-  @IntroducedIn(namespace = "fkreis", value = "2.0.0")
-  private final MixtapeSettings mixtape = new MixtapeSettings();
+  @IntroducedIn(namespace = "fkreis", value = "2.1.0")
+  private final de.ulgu.fkreis.core.lyrics.LyricsSettings lyrics = new de.ulgu.fkreis.core.lyrics.LyricsSettings();
+
 
   @IntroducedIn(namespace = "fkreis", value = "2.0.0")
   private final MatchSettings match = new MatchSettings();
@@ -56,6 +57,14 @@ public class FkreisConfig extends AddonConfig {
   @ButtonSetting
   public void hudWidget(Setting setting) {
     Ui.openHudEditor();
+  }
+
+  /** Tutorial noch einmal ansehen (Holy-Coins gibt es nur beim ersten Mal). */
+  @MethodOrder(after = "hudWidget")
+  @IntroducedIn(namespace = "fkreis", value = "2.1.0")
+  @ButtonSetting
+  public void tutorial(Setting setting) {
+    de.ulgu.fkreis.core.tutorial.Tutorial.openLater();
   }
 
   @Override
@@ -91,8 +100,8 @@ public class FkreisConfig extends AddonConfig {
     return this.calendar;
   }
 
-  public MixtapeSettings mixtape() {
-    return this.mixtape;
+  public de.ulgu.fkreis.core.lyrics.LyricsSettings lyrics() {
+    return this.lyrics;
   }
 
   public MatchSettings match() {

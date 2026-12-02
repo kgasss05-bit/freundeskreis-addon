@@ -46,7 +46,7 @@ public class MatchSettings extends Config {
   @MethodOrder(after = "open")
   @ButtonSetting
   public void background(Setting setting) {
-    Screens.open(new de.ulgu.fkreis.core.gfx.BackdropPickerActivity(false));
+    Screens.open(new de.ulgu.fkreis.core.gfx.BackdropPickerActivity());
   }
 
   public ConfigProperty<Boolean> inWheel() {

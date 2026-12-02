@@ -306,11 +306,6 @@ public class Net {
     }
   }
 
-  /** Bietet einem Spieler eine Kassette an (er muss sie erst annehmen). */
-  public boolean offerTape(UUID to, String payload) {
-    return this.broadcast(to, "MTO", payload);
-  }
-
   private void reply(UUID to, String type, String payload) {
     this.broadcast(to, type, payload);
   }
@@ -406,7 +401,7 @@ public class Net {
         break;
       }
       case "MTO": {
-        de.ulgu.fkreis.core.mixtape.Gifts.onOffer(from, fromName, payload);
+        // frueher Mixtape-Angebote; Mixtapes gibt es nicht mehr, aeltere Versionen koennen sie noch schicken
         break;
       }
       case "SBQ": {

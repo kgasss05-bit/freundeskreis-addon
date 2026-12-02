@@ -6,6 +6,11 @@
         "name": "Aktiviert",
         "description": "Schaltet das ganze Addon an oder aus."
       },
+      "tutorial": {
+        "name": "Tutorial",
+        "description": "Priester Horst erklärt dir alles im Freundeskreis noch einmal. Die 10 Holy-Coins gibt es nur beim ersten Mal.",
+        "text": "Tutorial starten"
+      },
       "profile": {
         "name": "Steckbrief",
         "description": "Was andere über dich sehen, wenn sie im Freundeskreis-Kreis auf „Steckbrief“ klicken. Dein Geburtstag steht im Bereich „Kalender“. Befehl: /steckbrief",
@@ -199,26 +204,164 @@
           "text": "Öffnen"
         }
       },
-      "mixtape": {
-        "name": "Mixtapes",
-        "description": "Deine Kassettenkiste: Songs mit eigenem Aufdruck und Link zu YouTube oder Spotify sammeln, in den Rekorder legen und an Freunde verschenken. Der Song wird über den Link im Browser gestartet.",
-        "inWheel": {
-          "name": "Im Kreis anzeigen",
-          "description": "Zeigt „Mixtape schenken“ im Freundeskreis-Kreis."
-        },
-        "acceptGifts": {
-          "name": "Kassetten annehmen",
-          "description": "Andere Addon-Nutzer dürfen dir Kassetten anbieten. Du entscheidest jedes Mal selbst, ob du sie annimmst."
+      "lyrics": {
+        "name": "Lyrics",
+        "description": "Songtexte des laufenden Songs (z. B. Spotify) live im Spiel: als Widget, Statistik, 3D-Text in der Welt und als Cinematic. Ein/aus und die Widgets schaltest du unter /fk → Lyrics.",
+        "enabled": {
+          "name": "Lyrics aktiviert",
+          "description": "Aus = keine Lyrics und kein Hintergrund-Prozess, der den Song ausliest."
         },
         "open": {
-          "name": "Mixtapes öffnen",
-          "description": "Öffnet deine Kassettenkiste.",
+          "name": "Lyrics-Menü öffnen",
+          "description": "Jetzt läuft, Lyrics an/aus, Widgets, 3D-Text und Cinematic.",
           "text": "Öffnen"
         },
-        "background": {
-          "name": "Hintergrund",
-          "description": "Such das Holz aus, das hinter diesem Menü zu sehen ist.",
-          "text": "Aussuchen"
+        "header": {
+          "general": {
+            "name": "Allgemein"
+          },
+          "themes": {
+            "name": "Themes"
+          },
+          "colors": {
+            "name": "Farben & Animation"
+          },
+          "modes": {
+            "name": "Anzeigen"
+          }
+        },
+        "songToast": {
+          "name": "Einblendung beim Songwechsel",
+          "description": "Zeigt „Jetzt läuft …“ und ob die Lyrics bereit sind."
+        },
+        "hideInMenus": {
+          "name": "In Menüs ausblenden",
+          "description": "Blendet die Lyrics aus, solange Inventar, Chat oder ein Menü offen ist."
+        },
+        "offsetMs": {
+          "name": "Zeitversatz (ms)",
+          "description": "Positiv = Lyrics kommen früher, negativ = später. Auch per /lyrics offset 500."
+        },
+        "toggleKeys": {
+          "name": "Taste: Lyrics ein/aus",
+          "description": "Blendet alle Lyrics aus und wieder ein (auch Kombinationen wie Strg + L)."
+        },
+        "theme": {
+          "name": "Theme",
+          "description": "Fertige Looks: wählen und dann „Theme anwenden“ drücken. Ändert Farben und Animation.",
+          "entries": {
+            "standard": "Standard",
+            "kati": "Kati",
+            "horst": "Horst",
+            "axolotl": "Axolotl",
+            "regenbogen": "Regenbogen",
+            "weihnachten": "Weihnachten",
+            "halloween": "Halloween"
+          }
+        },
+        "applyTheme": {
+          "name": "Theme anwenden",
+          "text": "Anwenden"
+        },
+        "resetAll": {
+          "name": "Alles zurücksetzen",
+          "description": "Setzt alle Einstellungen auf Standard zurück (Tasten bleiben).",
+          "text": "Zurücksetzen"
+        },
+        "textColor": {
+          "name": "Textfarbe",
+          "description": "Wähle jede beliebige Farbe, auch per Farbcode."
+        },
+        "highlightWord": {
+          "name": "Gesungenes Wort markieren",
+          "description": "Das Wort, das gerade gesungen wird, leuchtet in der Markierungsfarbe."
+        },
+        "highlightColor": {
+          "name": "Markierungsfarbe",
+          "description": "Farbe des gerade gesungenen Worts."
+        },
+        "animation": {
+          "name": "Animation",
+          "description": "Wie eine neue Zeile erscheint.",
+          "entries": {
+            "einblenden": "Einblenden",
+            "vonUnten": "Von unten",
+            "vonOben": "Von oben",
+            "aufpoppen": "Aufpoppen",
+            "zoom": "Zoom",
+            "schreibmaschine": "Schreibmaschine",
+            "welle": "Welle",
+            "regen": "Buchstabenregen",
+            "zufall": "Zufällig",
+            "huepfen": "Hüpfen",
+            "keine": "Keine"
+          }
+        },
+        "world3d": {
+          "name": "3D-Text in der Welt",
+          "description": "Die Lyrics als dicke Pixel-Schrift in der Welt.",
+          "enabled": {
+            "name": "Aktiviert"
+          },
+          "style": {
+            "name": "3D-Stil",
+            "description": "Klassisch = der alte 3D-Text. Mit Umriss = der neue mit dunklem Rand.",
+            "entries": {
+              "klassisch": "Klassisch",
+              "mitUmriss": "Mit Umriss"
+            }
+          },
+          "placement": {
+            "name": "Platzierung",
+            "entries": {
+              "vorDir": "Vor dir",
+              "flachAmBoden": "Flach am Boden",
+              "wortFuerWort": "Wort für Wort",
+              "verteilt": "Verteilt um dich",
+              "ueberDemKopf": "Über dem Kopf",
+              "imKreis": "Im Kreis um dich"
+            }
+          },
+          "size": {
+            "name": "Größe"
+          },
+          "distance": {
+            "name": "Abstand (Blöcke)"
+          },
+          "height": {
+            "name": "Höhe (Blöcke)",
+            "description": "Wie weit der Text nach oben oder unten verschoben wird."
+          },
+          "thickness": {
+            "name": "Dicke",
+            "description": "Wie dick die Buchstaben sind (0 = flach)."
+          }
+        },
+        "cinematic": {
+          "name": "Cinematic",
+          "description": "Kamerafahrten um dich, schwarze Balken und Lyrics unten. An/aus mit deiner Taste oder /cinematic und /cinematic stop.",
+          "toggleKeys": {
+            "name": "Taste: Cinematic an/aus",
+            "description": "Einmal drücken startet, nochmal drücken beendet."
+          },
+          "cameraSpeed": {
+            "name": "Kamera-Tempo",
+            "description": "Grundtempo; passt sich zusätzlich dem Song an."
+          },
+          "textSize": {
+            "name": "Textgröße"
+          },
+          "introCard": {
+            "name": "Titelkarte",
+            "description": "Songtitel groß wie ein Filmvorspann, beim Start und bei jedem neuen Song."
+          },
+          "notes": {
+            "name": "Notenpartikel"
+          },
+          "goldShimmer": {
+            "name": "Goldschimmer",
+            "description": "Warmes, goldenes Licht und funkelnde Goldfunken um dich."
+          }
         }
       },
       "match": {
@@ -314,7 +457,6 @@
         "vanishHide": "Ausblenden",
         "vanishShow": "Einblenden",
         "stickerBook": "Sammelbuch ansehen",
-        "mixtape": "Mixtape schenken",
         "match": "Blockmatch"
       },
       "mob": {
@@ -572,7 +714,7 @@
         "vanish": "Verbannte",
         "diary": "Tagebuch",
         "diaryCover": "Tagebuch-Einband",
-        "mixtape": "Mixtapes",
+        "lyrics": "Lyrics",
         "match": "Blockmatch",
         "loot": "Glücksrad",
         "shop": "Grotten-Shop",
@@ -655,44 +797,6 @@
           "noCode": "Trag zuerst den Code ein, den du bekommen hast (12 Zeichen)."
         }
       },
-      "mixtape": {
-        "title": "Mixtapes",
-        "search": "Song suchen: einfach tippen",
-        "tabOwn": "Meine %s/%s",
-        "tabGifts": "Freunde %s/%s",
-        "new": "+ Neu",
-        "edit": "Bearbeiten",
-        "nowPlaying": "Jetzt spielt: %s",
-        "ownFull": "Mehr als %s eigene Songs passen nicht in die Kiste.",
-        "giftsFull": "Die %s Plätze für Songs von Freunden sind voll.",
-        "offerNote": "%s möchte dir eine Kassette schenken. Öffne /fk → Mixtapes.",
-        "offerTitle": "%s schenkt dir ein Tape",
-        "offerText": "Möchtest du die Kassette annehmen?",
-        "accept": "Annehmen",
-        "decline": "Ablehnen",
-        "editNew": "Neue Kassette",
-        "editOld": "Kassette bearbeiten",
-        "label": "Aufdruck",
-        "fieldTitle": "Aufdruck (Songname, selbst eingeben)",
-        "fieldLink": "Link (YouTube oder Spotify)",
-        "fieldColor": "Farbe der Kassette",
-        "pasteHint": "Link einfügen mit Strg+V",
-        "errTitle": "Bitte einen Songnamen eingeben.",
-        "errLink": "Das ist kein Link zu YouTube oder Spotify (https://…).",
-        "save": "Speichern",
-        "cancel": "Abbrechen",
-        "giveTitle": "Mixtape für %s",
-        "giveHint": "Welche Kassette möchtest du schenken?",
-        "giveEmpty": "Du hast noch keine eigene Kassette.",
-        "giveSent": "Anfrage an %s gesendet. Die Kassette kommt an, wenn sie angenommen wird.",
-        "giveFailed": "Die Anfrage an %s konnte nicht gesendet werden.",
-        "give": "Verschenken",
-        "pickTitle": "Kassette verschenken",
-        "pickHint": "Wem möchtest du die Kassette anbieten? Ihr müsst auf demselben Server sein.",
-        "pickEmpty": "Du hast noch keine LabyMod-Freunde.",
-        "pickOnline": "online",
-        "pickOffline": "offline"
-      },
       "backdrop": {
         "oak": "Eiche",
         "spruce": "Fichte",
@@ -702,7 +806,6 @@
         "acacia": "Akazie",
         "mangrove": "Mangrove",
         "cherry": "Kirsche",
-        "titleMixtape": "Hintergrund der Mixtapes",
         "titleMatch": "Hintergrund von Blockmatch",
         "bamboo": "Bambus",
         "crimson": "Karmesin",
@@ -1040,7 +1143,243 @@
         "19": "Legendär"
       },
       "locale": "de",
-      "datefmt": "d. MMMM yyyy"
+      "datefmt": "d. MMMM yyyy",
+      "tutorial": {
+        "prev": "‹ Zurück",
+        "next": "Weiter ›",
+        "done": "Fertig ✓",
+        "skip": "Tutorial überspringen",
+        "page": "Seite %s von %s",
+        "reward": "Holy-Coins · %s von 10",
+        "coins": "Holy-Coins",
+        "ch": {
+          "0": "Start",
+          "1": "Menü & Kreis",
+          "2": "Steckbrief",
+          "3": "Sammelbuch",
+          "4": "Notizbuch",
+          "5": "Münzen",
+          "6": "Kalender",
+          "7": "Vanish",
+          "8": "Tagebuch",
+          "9": "Blockmatch",
+          "10": "Glücksrad",
+          "11": "Grotten-Shop",
+          "12": "Name-Farbe",
+          "13": "Lyrics",
+          "14": "Ende"
+        },
+        "p1": {
+          "title": "Hallo, ich bin Priester Horst!",
+          "text": "Willkommen im Freundeskreis-Addon. Ich zeige dir jetzt Schritt für Schritt alles, was das Addon kann – vom Steckbrief über das Sammelbuch bis zum Glücksrad.\nMit Weiter blätterst du um, mit Zurück gehst du eine Seite zurück. Oben kannst du direkt in ein Kapitel springen.\n> Belohnung: Auf Seite 10, 20, 30 und 40 bekommst du je 2 Holy-Coins, am Ende noch mal 2 – insgesamt 10 Holy-Coins. Die gibt es nur einmal."
+        },
+        "p2": {
+          "title": "Was ist Freundeskreis?",
+          "text": "Freundeskreis macht Minecraft persönlicher. Es geht um deine Freunde und um dich:\n• Steckbrief, Sammelbuch, Notizbuch und Münzen für deine Freunde\n• Kalender mit Geburtstagen, Tagebuch nur für dich\n• Vanish, um nervige Spieler nur für dich auszublenden\n• Blockmatch, Glücksrad, Grotten-Shop, Name-Farbe und Lyrics"
+        },
+        "p3": {
+          "title": "Das /fk-Menü",
+          "text": "Tipp im Chat /fk und das Hauptmenü öffnet sich. Hier findest du jede Funktion als Kachel – einfach anklicken.\nDas Menü ist dein Startpunkt: Tagebuch, Glücksrad, Shop, Name-Farbe und Lyrics erreichst du am schnellsten von hier.\n> Den Grotten-Shop kannst du in den Einstellungen aus dem Menü ausblenden, wenn du ihn nicht brauchst."
+        },
+        "p4": {
+          "title": "Der Freundeskreis-Kreis",
+          "text": "Schau einen Spieler an und öffne das LabyMod-Mausrad-Menü (standardmäßig mittlere Maustaste). Dort gibt es den Bereich Freundeskreis.\nDarin findest du alles, was mit genau diesem Spieler zu tun hat: seinen Steckbrief ansehen, einen Sticker schenken, sein Notizbuch öffnen, ihn ausblenden oder mit Blockmatch vergleichen.\n> Jeden Eintrag kannst du in den Einstellungen einzeln aus dem Kreis entfernen („Im Kreis anzeigen“)."
+        },
+        "p5": {
+          "title": "Eigene Tasten",
+          "text": "Für die wichtigsten Seiten kannst du dir eigene Tastenkombinationen festlegen – eine Taste oder mehrere zusammen, z. B. Strg + P.\nDas geht für Steckbrief, Sammelbuch, Notizbuch, Kalender, Tagebuch und die Schriftrolle der Verbannten. Die Tasten wirken nur im Spiel, nicht im Chat."
+        },
+        "p6": {
+          "title": "Einstellungen & Privatsphäre",
+          "text": "Alle Einstellungen findest du in LabyMod unter Addons → Freundeskreis. Dort kannst du jede Funktion einzeln an- und ausschalten.\nWichtig: Alles, was andere von dir sehen könnten, ist standardmäßig aus. Es wird nichts gesendet, bis du es selbst einschaltest – Steckbrief, Sammelbuch, Name-Farbe und Blockmatch."
+        },
+        "p7": {
+          "title": "Dein Steckbrief",
+          "text": "Der Steckbrief ist deine kleine Profilkarte wie in einem Freundebuch. Darauf stehen:\n• Name, Alter, Geburtstag\n• Land und Bundesland\n• deine Mob-Identität – welcher Minecraft-Mob bist du?\nUnten zeigt die Karte kleine Abzeichen, z. B. wie lange ihr befreundet seid oder ob ihr Sticker getauscht habt."
+        },
+        "p8": {
+          "title": "Steckbrief ausfüllen",
+          "text": "Ausgefüllt wird alles in den Einstellungen → Steckbrief. Alles ist freiwillig – lass ein Feld einfach leer, wenn du es nicht zeigen willst.\n• Mob-Identifizierung: tipp los, z. B. „axo“, und wähl den Mob aus der Liste\n• Bundesland: alle 16 deutschen zum Anklicken, oder selbst eintippen\n• Holzrahmen: such dir die Holzart für den Rand aus\n> Dein Geburtstag steht nicht hier, sondern im Bereich „Kalender“."
+        },
+        "p9": {
+          "title": "Steckbriefe ansehen",
+          "text": "Schau einen Spieler an, öffne den Freundeskreis-Kreis und klick auf Steckbrief. Hat er das Addon und teilt seinen Steckbrief, siehst du seine Karte.\nDeinen eigenen siehst du mit /steckbrief oder im /fk-Menü – genau so, wie andere ihn sehen.\n> Damit andere deinen sehen, schalte „Steckbrief teilen“ ein."
+        },
+        "p10": {
+          "title": "Sticker schenken",
+          "text": "Jeder Spieler hat einen eigenen Sticker: seinen Kopf. Schau jemanden an, öffne den Kreis und wähl Sticker schenken.\n• Jeder kann dir nur einen Sticker schenken – und du ihm auch nur einen\n• Ihr braucht beide das Addon und müsst auf demselben Server sein\n• Der Beschenkte bekommt die Meldung „Neuer Sticker!“"
+        },
+        "p11": {
+          "title": "Dein Sammelbuch",
+          "text": "Alle geschenkten Sticker landen in deinem Sammelbuch. Öffne es im /fk-Menü, mit deiner Taste oder über den Kreis („Sammelbuch ansehen“).\nUnter jedem Kopf steht der Name und wann er dir geschenkt wurde. Oben zählt das Buch mit, wie viele Sticker du schon hast.\n> „Sticker annehmen“ in den Einstellungen bestimmt, ob andere dir überhaupt Sticker schenken können."
+        },
+        "p12": {
+          "title": "Mob-Sticker & Holo-Sticker",
+          "text": "Neben Spielerköpfen gibt es Mob-Sticker. Die bekommst du nicht geschenkt, sondern kaufst sie im Grotten-Shop. Je seltener der Mob, desto teurer: 25, 50, 75 oder 100 Holy-Coins.\nGanz besonders sind Holo-Sticker: sie schimmern in allen Farben und kosten das Doppelte. Mit Glück gewinnst du einen auch am Glücksrad.\n> Mit „Andere dürfen mein Sammelbuch ansehen“ zeigst du dein Album allen, die dir einen Sticker gegeben haben."
+        },
+        "p13": {
+          "title": "Das Notizbuch-Regal",
+          "text": "Das Notizbuch ist ein Bücherregal: jeder Freund bekommt sein eigenes Buch. Sobald du über den Kreis das Notizbuch einer Person öffnest, steht ihr Buch im Regal.\nÖffne das Regal mit /notizbuch, im /fk-Menü oder mit deiner Taste. Die Holzart des Regals stellst du in den Einstellungen ein."
+        },
+        "p14": {
+          "title": "Notizen schreiben",
+          "text": "In jedem Buch kannst du private Notizen zu dieser Person machen – Lieblingsmob, Geburtstag, Insider, was du willst.\n• + Notiz unten legt eine neue an\n• Klick auf eine Notiz = bearbeiten\n• Notiz gedrückt halten und auf den Papierkorb ziehen = löschen\n• ESC = zurück zum Regal\n> Notizen sieht nur du – sie werden nie verschickt."
+        },
+        "p15": {
+          "title": "Freundschafts-Münzen",
+          "text": "Neben dem Namen deiner LabyMod-Freunde siehst du eine kleine Münze. Sie zeigt, wie lange ihr schon befreundet seid.\nDie erste Münze gibt es sofort, danach alle 6 Monate die nächste. Bei dir selbst wird keine Münze angezeigt."
+        },
+        "p16": {
+          "title": "Alle 20 Münzen",
+          "text": "Es gibt 20 Münzen – von Kupfer über Silber, Gold und Diamant bis zur legendären 20., die nach 9,5 Jahren Freundschaft kommt.\nIn der Münz-Galerie (/fk → Münzen) siehst du alle und ab wann man sie bekommt.\n> Münzen sind keine Holy-Coins – man kann sie nicht ausgeben, sie zeigen nur eure Freundschaft."
+        },
+        "p17": {
+          "title": "Deinen Geburtstag eintragen",
+          "text": "In den Einstellungen unter Kalender → Dein Geburtstag trägst du ihn so ein: TT.MM., also z. B. 14.03. – ohne Jahr.\nNach dem Speichern hast du 10 Minuten, um dich zu verbessern. Danach kannst du ihn nur noch alle 30 Tage ändern – damit niemand jeden Tag Geburtstag hat."
+        },
+        "p18": {
+          "title": "Der Kalender",
+          "text": "Öffne den Kalender mit /kalender, im /fk-Menü oder mit deiner Taste. Du siehst die nächsten Geburtstage deiner Freunde und eine Monatsübersicht.\nAn Geburtstagen steht ein kleiner Kuchen im Feld, und der Kopf deines Freundes zeigt, wer es ist."
+        },
+        "p19": {
+          "title": "Geburtstags-Hinweise & Widget",
+          "text": "• Hinweis: Hat ein Freund Geburtstag – oder du selbst – bekommst du eine Nachricht\n• Kuchen neben dem Namen: Wer Geburtstag hat, trägt den ganzen Tag einen Kuchen am Namen\n• HUD-Widget „Nächster Geburtstag“: zeigt immer, wer als Nächstes dran ist\nDas Widget findest du in LabyMods Widget-Editor. Zieh es einfach dorthin auf den Bildschirm, wo du es haben willst."
+        },
+        "p20": {
+          "title": "Vanish – Spieler ausblenden",
+          "text": "Jemand nervt? Schau ihn an, öffne den Kreis und klick Ausblenden. Er verschwindet in einer kleinen Rauchwolke – nur für dich.\nEr bleibt unsichtbar, selbst wenn du in Minecraft alle Spieler anzeigen lässt. Für alle anderen ändert sich nichts, und er erfährt nichts davon.\n> Vanish läuft auf allen Minecraft-Versionen."
+        },
+        "p21": {
+          "title": "Die Schriftrolle der Verbannten",
+          "text": "Alle ausgeblendeten Spieler stehen auf der Schriftrolle der Verbannten (/fk → Verbannte, oder deine Taste).\nWillst du jemanden zurückholen, klick auf das rote Siegel neben seinem Namen – schon ist er wieder sichtbar.\n> Schaltest du „Vanish aktiviert“ aus, sind sofort alle wieder sichtbar. Die Liste bleibt aber gespeichert."
+        },
+        "p22": {
+          "title": "Dein Tagebuch",
+          "text": "Das Tagebuch gehört nur dir. Es hat einen Ledereinband, und auf der ersten Seite steht, wem es gehört und seit wann.\nÖffne es über /fk → Tagebuch oder mit deiner Taste. Es schlägt sich automatisch auf der heutigen Seite auf."
+        },
+        "p23": {
+          "title": "Einträge schreiben",
+          "text": "Jeder Tag hat seine eigene Seite mit Datum und Uhrzeit. Schreib einfach los – „Liebes Tagebuch …“.\n• Es gibt ein Tageslimit; lange Einträge laufen über mehrere Seiten („Seite 1 von 2“)\n• Kopieren geht auf jeder Seite, Einfügen nur auf der heutigen\n• Alte Tage kannst du lesen, aber nicht mehr ändern"
+        },
+        "p24": {
+          "title": "Den Einband gestalten",
+          "text": "Unter /fk → Tagebuch-Einband machst du das Buch zu deinem:\n• verschiedene Lederarten\n• eine Naht aus Gold- oder Silberfaden\n• oder ein weißes Buch, das du mit den 16 Minecraft-Farbstoffen selbst färbst"
+        },
+        "p25": {
+          "title": "Erinnerungen",
+          "text": "Damit du keinen Tag vergisst, gibt es zwei Helfer (beide abschaltbar):\n• Erinnerung beim Server-Join: „Du hast heute noch kein Tagebuch geschrieben.“\n• Beim Beenden nachfragen: einmal fragen, ob du noch schreiben willst – auf 1.21.11 direkt beim Schließen des Spiels, sonst nach dem Verlassen des Servers\nMit „Nie“ fragt es nie wieder."
+        },
+        "p26": {
+          "title": "Tagebuch teilen",
+          "text": "Normalerweise ist dein Tagebuch privat. Willst du es jemandem zeigen, erzeuge im Tagebuch einen Teilen-Code (12 Zeichen) und gib ihn der Person.\n• Sie trägt den Code in ihren Einstellungen ein und öffnet „Geteiltes Tagebuch“\n• Sie kann nur lesen, nichts ändern\n• Ihr müsst beide gleichzeitig auf demselben Server sein\n• Teilen beenden oder Neuer Code sperrt den alten Code sofort"
+        },
+        "p27": {
+          "title": "Blockmatch – der Fragebogen",
+          "text": "Blockmatch ist ein Freundschafts-Quiz mit 100 Fragen über dich: Ehrlichkeit, Loyalität, Reden und Zuhören, Streit und Versöhnung, Humor, Spielstil und ein paar lustige Minecraft-Fragen.\nBeantworte sie in Ruhe. Bis du absendest, kannst du alles ändern – und einmal pro Woche alles zurücksetzen."
+        },
+        "p28": {
+          "title": "Wer tickt wie du?",
+          "text": "Ist dein Fragebogen fertig, sucht Blockmatch auf dem Server nach Spielern, die ähnlich ticken wie du. Du siehst nur die Prozentzahl – nie die einzelnen Antworten.\nÜber den Kreis kannst du auch direkt einen Spieler anschauen und sehen, wie gut ihr zusammenpasst.\n> Damit andere dich finden, schalte „Mitmachen“ ein. Es geht um Freundschaft, nicht um Dating."
+        },
+        "p29": {
+          "title": "Blockmatch gestalten",
+          "text": "Blockmatch hat eigene Farbwelten: Rosa, Hellblau, Mint, Flieder – oder das dunkle Design Klassisch mit Holz-Hintergrund.\nAußerdem läuft leise Hintergrundmusik, solange Blockmatch offen ist. Musik und Lautstärke stellst du in den Einstellungen ein."
+        },
+        "p30": {
+          "title": "Holy-Coins",
+          "text": "Holy-Coins sind die Währung im Freundeskreis. Du bekommst sie jeden Tag am Glücksrad und gibst sie im Grotten-Shop aus.\nHoly-Coins gibt es nur in diesem Addon. Man kann sie nicht kaufen und sie sind kein echtes Geld – einfach jeden Tag drehen und sammeln."
+        },
+        "p31": {
+          "title": "Das Glücksrad",
+          "text": "Einmal am Tag darfst du drehen: /fk → Glücksrad → Drehen. Das Rad hat 10 Felder, du gewinnst 1 bis 10 Holy-Coins.\nDanach heißt es: „Morgen darfst du wieder drehen.“ Der neue Tag beginnt um Mitternacht."
+        },
+        "p32": {
+          "title": "Das Glitzerfeld",
+          "text": "An manchen Tagen glitzert eines der Felder. Landest du genau darauf, bekommst du zu den Coins noch einen Holo-Sticker eines zufälligen Mobs!\nUnd ganz, ganz selten gibt es als Bonus ein neues Holz oder einen Farbeimer geschenkt.\n> Welches Feld glitzert, steht für den Tag fest – neu öffnen ändert nichts."
+        },
+        "p33": {
+          "title": "Erinnerung & Hintergrund",
+          "text": "Wenn du willst, erinnert dich das Addon einmal am Tag kurz nach dem Server-Join: „Dein Glücksrad ist bereit!“\nDen Holz-Hintergrund hinter dem Glücksrad suchst du in den Einstellungen aus – dafür kannst du alle Hölzer nehmen, die du freigeschaltet hast."
+        },
+        "p34": {
+          "title": "Der Grotten-Shop",
+          "text": "In der Grotte gibt es jeden Tag 6 Angebote, für alle Spieler gleich:\n• 2 Mob-Sticker (der zweite ist manchmal ein Holo-Sticker)\n• 2 Hölzer für Hintergründe und Rahmen\n• 2 Farbeimer für deine Name-Farbe\nUm Mitternacht kommen neue Sachen – oben steht, wie lange es noch dauert. Je stärker ein Ding leuchtet, desto seltener ist es."
+        },
+        "p35": {
+          "title": "Was kostet was?",
+          "text": "Klick auf ein Angebot und dann auf Kaufen. Hast du zu wenig Coins, steht dort „Zu wenig Coins“. Gekauftes landet sofort an der richtigen Stelle: Sticker im Sammelbuch, Hölzer bei den Hintergründen, Eimer bei der Name-Farbe.\n> Spar ruhig für die seltenen Sachen – Effekt-Eimer und Holo-Sticker tauchen nicht jeden Tag auf."
+        },
+        "p36": {
+          "title": "Hölzer & Hintergründe",
+          "text": "Viele Menüs haben einen Holz-Hintergrund: Steckbrief-Rahmen, Notizbuch-Regal, Glücksrad und Blockmatch („Klassisch“).\nEiche und Birke sind von Anfang an frei. Alle anderen – von Schwarzeiche bis Blasseiche – schaltest du im Grotten-Shop frei. Einmal gekauft, kannst du ein Holz überall verwenden."
+        },
+        "p37": {
+          "title": "Deine Name-Farbe",
+          "text": "Unter /fk → Name-Farbe färbst du den Namen über deinem Kopf. Sechs Farben hast du sofort: Rot, Blau, Grün, Gelb, Schwarz und Weiß.\nWeitere Farbeimer und Effekte gibt es im Grotten-Shop."
+        },
+        "p38": {
+          "title": "Die Überraschungstruhe",
+          "text": "Wenn du die Farbseite zum ersten Mal öffnest, wartet eine echte Minecraft-Truhe auf dich. Klick auf Öffnen!\nSie schenkt dir 2 zufällige Farben, die du noch nicht hast. Mit ein bisschen Glück ist sogar ein animierter Effekt dabei.\n> Die Truhe gibt es nur ein einziges Mal."
+        },
+        "p39": {
+          "title": "Effekte tragen",
+          "text": "Neben einfarbigen Eimern gibt es Effekt-Eimer: Regenbogen, Pulsieren, Blinken und mehr – in drei Seltenheiten (normal, selten, sehr selten).\nKlick einen Effekt an, um die Vorschau zu sehen. Mit Anlegen trägst du ihn, mit Ablegen ist dein Name wieder normal."
+        },
+        "p40": {
+          "title": "Wer sieht deine Farbe?",
+          "text": "Deine Farbe siehst du immer. Andere sehen sie nur, wenn du „Meine Farbe anderen zeigen“ einschaltest – und wenn sie selbst das Addon haben und auf deinem Server sind.\nMit „Farben anderer sehen“ bestimmst du, ob du die Farben der anderen siehst."
+        },
+        "p41": {
+          "title": "Lyrics – Songtexte live",
+          "text": "Hörst du am PC Musik, z. B. mit Spotify, zeigt Freundeskreis den Songtext live im Spiel – Zeile für Zeile, passend zur Musik.\nUnter /fk → Lyrics siehst du, was gerade läuft, und schaltest alles mit dem großen Knopf an oder aus. Darunter gibt es vier Kacheln für Widgets, 3D-Text und Cinematic."
+        },
+        "p42": {
+          "title": "Widgets & 3D-Text",
+          "text": "• Lyrics-Widget: der Songtext unten auf dem Bildschirm\n• Statistik-Widget: wie lange du heute Musik gehört hast und deine Top-Künstler\n• 3D-Text: der Songtext schwebt groß als Blockschrift in der Welt\nAlle drei schaltest du im Lyrics-Menü einzeln an oder aus. Die Widgets verschiebst du im LabyMod-Widget-Editor."
+        },
+        "p43": {
+          "title": "Cinematic",
+          "text": "Drück im Lyrics-Menü auf Cinematic: Das Menü schließt sich, schwarze Kino-Balken fahren ein, und die Kamera fährt langsam um dich herum, während der Songtext läuft.\nPerfekt für Videos und Screenshots. Beenden kannst du es mit deiner Cinematic-Taste."
+        },
+        "p44": {
+          "title": "Lyrics einstellen",
+          "text": "Alles Feine steht in den Einstellungen → Freundeskreis → Lyrics:\n• Textfarbe und Farbe des aktuellen Worts\n• Animationen wie Pop, Welle oder Regen\n• 3D-Stil (Klassisch oder mit Umriss) und Höhe\n• Tasten, z. B. für Cinematic"
+        },
+        "p45": {
+          "title": "Befehle zum Merken",
+          "text": "• /fk – das Hauptmenü mit allem\n• /steckbrief – dein eigener Steckbrief\n• /notizbuch – das Bücherregal\n• /kalender – der Geburtstagskalender\nUnd für alles, was mit einem bestimmten Spieler zu tun hat: anschauen + LabyMod-Mausrad."
+        },
+        "p46": {
+          "title": "Das war's!",
+          "text": "Jetzt kennst du alles im Freundeskreis. Ein guter Start: Steckbrief ausfüllen, Glücksrad drehen und die Überraschungstruhe bei der Name-Farbe öffnen.\nAls Dankeschön gibt es die letzten 2 Holy-Coins – damit hast du jetzt 10 Holy-Coins und kannst direkt im Grotten-Shop stöbern.\n> Du kannst das Tutorial in den Einstellungen wieder starten – die Coins gibt es aber nur beim ersten Mal."
+        }
+      },
+      "lyrics": {
+        "now": "Jetzt läuft",
+        "offNote": "Lyrics sind aus",
+        "nothing": "Gerade läuft kein Song",
+        "bigOn": "Lyrics: AN",
+        "bigOff": "Lyrics: AUS",
+        "tileHud": "Lyrics-Widget",
+        "tileStats": "Statistik",
+        "tile3d": "3D-Text",
+        "tileCine": "Cinematic",
+        "start": "Start",
+        "stateOn": "AN",
+        "stateOff": "AUS",
+        "preview": "Vorschau",
+        "previewEmpty": "Hier erscheint der Songtext",
+        "hint": "Farben, Animationen, Größe und alles andere: Einstellungen → Freundeskreis → Lyrics",
+        "placeHint": "Zieh das Widget einmal im LabyMod-Widget-Editor auf den Bildschirm.",
+        "status": {
+          "no_song": "kein Song",
+          "loading": "Lyrics werden geladen …",
+          "ready": "Lyrics laufen",
+          "not_found": "keine Lyrics gefunden",
+          "instrumental": "Instrumental",
+          "error": "Lyrics-Fehler"
+        }
+      }
     },
     "hudWidget": {
       "fkreis_birthday": {
@@ -1049,8 +1388,27 @@
       "birthday": {
         "name": "Nächster Geburtstag"
       },
-      "fkreis_mixtape": {
-        "name": "Kassettenrekorder"
+      "fkreis_lyrics": {
+        "name": "Lyrics",
+        "description": "Die aktuelle Zeile, das gesungene Wort farbig markiert.",
+        "size": {
+          "name": "Größe"
+        },
+        "bold": {
+          "name": "Fett",
+          "description": "Dickere Schrift."
+        },
+        "showNext": {
+          "name": "Nächste Zeile anzeigen",
+          "description": "Zeigt die nächste Zeile kleiner darunter."
+        }
+      },
+      "fkreis_lyrics_stats": {
+        "name": "Lyrics-Statistik",
+        "description": "Songs, Hördauer, meistgehörter Song, Lieblingssong und -künstler.",
+        "size": {
+          "name": "Größe"
+        }
       }
     }
   }
