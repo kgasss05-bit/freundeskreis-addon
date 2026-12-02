@@ -8,7 +8,7 @@
       },
       "tutorial": {
         "name": "Tutorial",
-        "description": "Priester Horst erklärt dir alles im Freundeskreis noch einmal. Die 10 Holy-Coins gibt es nur beim ersten Mal.",
+        "description": "Das Tutorial erklärt dir alles im Freundeskreis noch einmal. Die 10 Holy-Coins gibt es nur beim ersten Mal.",
         "text": "Tutorial starten"
       },
       "profile": {
@@ -1148,7 +1148,7 @@
         "prev": "‹ Zurück",
         "next": "Weiter ›",
         "done": "Fertig ✓",
-        "skip": "Tutorial überspringen",
+        "skip": "Zu den Fragen springen",
         "page": "Seite %s von %s",
         "reward": "Holy-Coins · %s von 10",
         "coins": "Holy-Coins",
@@ -1167,11 +1167,12 @@
           "11": "Grotten-Shop",
           "12": "Name-Farbe",
           "13": "Lyrics",
-          "14": "Ende"
+          "14": "Ende",
+          "15": "Einrichten"
         },
         "p1": {
-          "title": "Hallo, ich bin Priester Horst!",
-          "text": "Willkommen im Freundeskreis-Addon. Ich zeige dir jetzt Schritt für Schritt alles, was das Addon kann – vom Steckbrief über das Sammelbuch bis zum Glücksrad.\nMit Weiter blätterst du um, mit Zurück gehst du eine Seite zurück. Oben kannst du direkt in ein Kapitel springen.\n> Belohnung: Auf Seite 10, 20, 30 und 40 bekommst du je 2 Holy-Coins, am Ende noch mal 2 – insgesamt 10 Holy-Coins. Die gibt es nur einmal."
+          "title": "Willkommen im Freundeskreis!",
+          "text": "Willkommen im Freundeskreis-Addon. Ich zeige dir jetzt Schritt für Schritt alles, was das Addon kann – vom Steckbrief über das Sammelbuch bis zum Glücksrad.\nMit Weiter blätterst du um, mit Zurück gehst du eine Seite zurück.\n> Belohnung: Auf Seite 10, 20, 30 und 40 bekommst du je 2 Holy-Coins, am Ende noch mal 2 – insgesamt 10 Holy-Coins. Die gibt es nur einmal."
         },
         "p2": {
           "title": "Was ist Freundeskreis?",
@@ -1279,7 +1280,7 @@
         },
         "p28": {
           "title": "Wer tickt wie du?",
-          "text": "Ist dein Fragebogen fertig, sucht Blockmatch auf dem Server nach Spielern, die ähnlich ticken wie du. Du siehst nur die Prozentzahl – nie die einzelnen Antworten.\nÜber den Kreis kannst du auch direkt einen Spieler anschauen und sehen, wie gut ihr zusammenpasst.\n> Damit andere dich finden, schalte „Mitmachen“ ein. Es geht um Freundschaft, nicht um Dating."
+          "text": "Ist dein Fragebogen fertig, sucht Blockmatch auf dem Server nach Spielern, die ähnlich ticken wie du. Angezeigt wird nur die Prozentzahl – die Antworten werden dafür an das Addon des anderen geschickt und dort verglichen.\nÜber den Kreis kannst du auch direkt einen Spieler anschauen und sehen, wie gut ihr zusammenpasst.\n> Damit andere dich finden, schalte „Mitmachen“ ein. Es geht um Freundschaft, nicht um Dating."
         },
         "p29": {
           "title": "Blockmatch gestalten",
@@ -1352,7 +1353,58 @@
         "p46": {
           "title": "Das war's!",
           "text": "Jetzt kennst du alles im Freundeskreis. Ein guter Start: Steckbrief ausfüllen, Glücksrad drehen und die Überraschungstruhe bei der Name-Farbe öffnen.\nAls Dankeschön gibt es die letzten 2 Holy-Coins – damit hast du jetzt 10 Holy-Coins und kannst direkt im Grotten-Shop stöbern.\n> Du kannst das Tutorial in den Einstellungen wieder starten – die Coins gibt es aber nur beim ersten Mal."
-        }
+        },
+        "yes": "Ja",
+        "no": "Nein",
+        "q1": {
+          "title": "Sollen andere deinen Steckbrief sehen können?",
+          "text": "Dann sehen Spieler mit dem Addon deinen Steckbrief, wenn sie dich über den Freundeskreis-Kreis anschauen. Sonst bleibt er nur für dich.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q2": {
+          "title": "Dürfen andere dein Sammelbuch ansehen?",
+          "text": "Gemeint sind alle, die dir einen Sticker geschenkt haben.\n> Sehr empfehlenswert: So sehen deine Freunde, dass ihr Sticker bei dir angekommen ist.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q3": {
+          "title": "Bei Blockmatch mitmachen?",
+          "text": "Blockmatch ist das Matching im Freundeskreis: Wer seinen Fragebogen ausfüllt und mitmacht, kann von anderen auf dem Server gefunden werden, die ähnlich ticken. Dafür werden deine Antworten an das Addon des anderen geschickt und dort verglichen – angezeigt wird nur die Prozentzahl.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q4": {
+          "title": "Möchtest du Sticker von anderen annehmen?",
+          "text": "Dann können dir andere Spieler ihren Sticker schenken, und er landet in deinem Sammelbuch.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q5": {
+          "title": "Beim Beenden ans Tagebuch erinnern?",
+          "text": "Wenn du LabyMod schließt und heute noch nichts ins Tagebuch geschrieben hast, fragt das Addon einmal nach, ob du noch schreiben möchtest.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q6": {
+          "title": "Beim Server-Join ans Tagebuch erinnern?",
+          "text": "Kommst du auf einen Server und hast heute noch kein Tagebuch geschrieben, bekommst du einen kurzen Hinweis.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q7": {
+          "title": "Erinnern, wenn dein Glücksrad bereit ist?",
+          "text": "Einmal am Tag kommt kurz nach dem Server-Join ein Hinweis, dass du wieder drehen kannst.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q8": {
+          "title": "Bei Geburtstagen benachrichtigen?",
+          "text": "Hat ein Freund Geburtstag – oder du selbst –, bekommst du eine Nachricht.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q9": {
+          "title": "Farbige Namen von anderen sehen?",
+          "text": "Dann siehst du die Name-Farben und Effekte, die sich andere Spieler ausgesucht haben.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q10": {
+          "title": "Freundschafts-Münzen anzeigen?",
+          "text": "Neben den Namen deiner LabyMod-Freunde erscheint die Münze, die zeigt, wie lange ihr befreundet seid.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q11": {
+          "title": "Kuchen neben dem Namen von Geburtstagskindern?",
+          "text": "Wer Geburtstag hat, trägt den ganzen Tag einen kleinen Kuchen neben dem Namen.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "q12": {
+          "title": "Sollen andere deine Name-Farbe sehen?",
+          "text": "Dann sehen Spieler mit dem Addon auf deinem Server die Farbe oder den Effekt, den du für deinen Namen ausgesucht hast. Sonst siehst nur du sie.\n> Ändern kannst du das jederzeit in den Einstellungen."
+        },
+        "required": "Bitte wähle Ja oder Nein."
       },
       "lyrics": {
         "now": "Jetzt läuft",
@@ -1378,6 +1430,44 @@
           "not_found": "keine Lyrics gefunden",
           "instrumental": "Instrumental",
           "error": "Lyrics-Fehler"
+        },
+        "msg": {
+          "yourStats": "Deine Statistik",
+          "plays": "Songs gehört: §f%s §7(verschiedene: §f%s§7)",
+          "listenTime": "Hördauer:",
+          "mostPlayed": "Meistgehört:",
+          "favSong": "Lieblingssong:",
+          "favArtist": "Lieblingskünstler:",
+          "reloading": "Lade die Lyrics neu …",
+          "offsetExample": "Beispiel: /lyrics offset 500",
+          "offsetSet": "Zeitversatz: %s ms",
+          "offsetNumber": "Bitte eine Zahl angeben, z. B. /lyrics offset 500",
+          "noSong": "Kein Song erkannt. Starte Musik in der Spotify-App.",
+          "notFound": "Keine zeitgenauen Lyrics gefunden",
+          "loadFailed": "Lyrics konnten nicht geladen werden",
+          "commands": "Befehle: /lyrics stats, /lyrics reload, /lyrics offset <ms>, /cinematic",
+          "cineNotRunning": "Cinematic läuft gerade nicht.",
+          "cineRunning": "Cinematic läuft schon. Beenden mit §e/cinematic stop",
+          "off": "Lyrics sind ausgeschaltet (/fk → Lyrics).",
+          "cineStarted": "Cinematic gestartet. Beenden mit §e/cinematic stop §foder deiner Cinematic-Taste",
+          "shown": "Lyrics eingeblendet",
+          "hidden": "Lyrics ausgeblendet",
+          "wPlays": "Songs gehört",
+          "wTime": "Hördauer",
+          "wTop": "Meistgehört",
+          "wFavSong": "Lieblingssong",
+          "wFavArtist": "Lieblingskünstler",
+          "hoursMin": "%s Std. %s Min.",
+          "minutes": "%s Min.",
+          "cineStopping": "Wird beendet",
+          "readyGo": "Lyrics bereit – los geht's",
+          "instrumental": "Instrumental, keine Lyrics",
+          "demo1": "Hier erscheinen deine Lyrics",
+          "demo2": "Das gesungene Wort leuchtet auf",
+          "windowsOnly": "Nur unter Windows verfügbar (Windows-Mediensteuerung).",
+          "mediaError": "Mediensteuerung nicht erreichbar: %s",
+          "themeApplied": "Theme „%s“ angewendet",
+          "resetDone": "Alle Lyrics-Einstellungen zurückgesetzt (Tasten bleiben)"
         }
       }
     },
