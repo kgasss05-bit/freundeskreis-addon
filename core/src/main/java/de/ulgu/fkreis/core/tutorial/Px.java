@@ -267,7 +267,18 @@ final class Px {
   // ---------------------------------------------------------------- Bilder
 
   void skin(int sx, int sy, int w, int h, float x, float y, float dw, float dh) {
-    Icon icon = G.sprite(SKIN, sx, sy, w, h, 64, 64);
-    G.icon(this.s, icon, x, y, dw, dh);
+    this.sprite(SKIN, sx, sy, w, h, 64, 64, x, y, dw, dh);
+  }
+
+  /** Ausschnitt aus einer Textur (z. B. ein Minecraft-Skin). */
+  void sprite(ResourceLocation loc, int sx, int sy, int w, int h, int texW, int texH, float x, float y, float dw, float dh) {
+    G.icon(this.s, G.sprite(loc, sx, sy, w, h, texW, texH), x, y, dw, dh);
+  }
+
+  /** Ganze Textur (Spawn-Ei, Block, Muenze, ...). */
+  void icon(Icon icon, float x, float y, float w, float h) {
+    if (icon != null && w > 0 && h > 0) {
+      G.icon(this.s, icon, x, y, w, h);
+    }
   }
 }

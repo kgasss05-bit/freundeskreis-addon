@@ -1,6 +1,15 @@
 package de.ulgu.fkreis.core.tutorial;
 
+import de.ulgu.fkreis.core.coins.Coins;
+import de.ulgu.fkreis.core.data.Mobs;
+import de.ulgu.fkreis.core.gfx.G;
+import de.ulgu.fkreis.core.gfx.Grotto;
+import de.ulgu.fkreis.core.loot.MobStickers;
+import de.ulgu.fkreis.core.tag.Bucket;
+import de.ulgu.fkreis.core.tag.NameFx;
 import java.util.Map;
+import net.labymod.api.client.gui.icon.Icon;
+import net.labymod.api.client.resources.ResourceLocation;
 
 /**
  * Die animierten Pixel-Szenen des Tutorials (eine pro Seite), 1:1 nach der Testseite.
@@ -33,6 +42,23 @@ final class Scenes {
       Map.entry("pale_oak", new String[] {"#e6dcd6", "#d6cbc4", "#c4b8b0"}));
   private static final String[] WOOD_IDS = {"oak", "birch", "spruce", "dark_oak", "jungle", "acacia", "mangrove", "cherry",
       "bamboo", "crimson", "warped", "pale_oak"};
+
+  // Echte Texturen: Minecraft (Bretter, Erde, Spawn-Eier, Skins, Truhe, Eimer) und unsere eigenen (Muenzen, Kuchen, Schriftrolle)
+  private static final String[] SKINS = {"steve", "alex", "ari", "efe", "kai", "makena", "noor", "sunny", "zuri"};
+  private static final ResourceLocation[] SKIN_TEX = new ResourceLocation[SKINS.length];
+  private static final ResourceLocation CHEST = ResourceLocation.create("minecraft", "textures/entity/chest/normal.png");
+  private static final Icon HOLY = G.tex("ui/holy_coin.png");
+  private static final Icon CAKE = G.tex("ui/cake.png");
+  private static final Icon SEAL = G.tex("vanish/seal.png");
+  private static final Icon ROW = G.tex("vanish/paper.png");
+  private static final Icon ROLL = G.tex("vanish/roll.png");
+  private static final Icon BOOK = Icon.texture(ResourceLocation.create("minecraft", "textures/item/writable_book.png"));
+
+  static {
+    for (int i = 0; i < SKINS.length; i++) {
+      SKIN_TEX[i] = ResourceLocation.create("minecraft", "textures/entity/player/wide/" + SKINS[i] + ".png");
+    }
+  }
 
   void draw(String scene, net.labymod.api.client.render.matrix.Stack s, float x, float y, float scale, boolean de,
       double tm) {
@@ -151,13 +177,12 @@ final class Scenes {
   }
 
   private void ground() {
-    // 4er-Raster statt 2er: sieht gleich aus, aber nur ein Viertel der Rechtecke
-    for (int x = 0; x < 320; x += 4) {
-      for (int k = 0; k < 13; k++) {
-        float r = hash(x * 31 + k * 17);
-        this.g.r(x, 130 + k * 4, 4, 4, k == 0 ? (r < 0.4F ? "#5d9b2f" : "#6cb33a")
-            : (r < 0.3F ? "#6b4a2e" : r < 0.7F ? "#7d5638" : "#8e6443"));
-      }
+    // Grasblock-Seite oben, darunter Erde – die echten Block-Texturen
+    Icon grass = Grotto.block("grass_block_side"), dirt = Grotto.block("dirt");
+    for (int x = 0; x < 320; x += 16) {
+      this.g.icon(grass, x, 130, 16.5F, 16.5F);
+      this.g.icon(dirt, x, 146, 16.5F, 16.5F);
+      this.g.icon(dirt, x, 162, 16.5F, 18F);
     }
   }
 
@@ -169,14 +194,13 @@ final class Scenes {
   }
 
   private void planks(String w) {
-    String[] c = WOOD.getOrDefault(w, WOOD.get("oak"));
-    for (int y = 0; y < 180; y += 12) {
-      for (int x = -((y / 12) % 2) * 16; x < 320; x += 32) {
-        this.g.r(x, y, 32, 12, c[(int) (hash(x + y * 7) * 2)]);
-        this.g.r(x, y + 11, 32, 1, c[2]);
-        this.g.r(x + 31, y, 1, 12, c[2]);
+    Icon tex = Grotto.block(w + "_planks");
+    for (int y = 0; y < 180; y += 30) {
+      for (int x = 0; x < 320; x += 30) {
+        this.g.icon(tex, x, y, Math.min(30.5F, 320 - x), Math.min(30.5F, 180 - y));
       }
     }
+    this.g.r(0, 0, 320, 180, "#00000030");
   }
 
   private void fill(String css) {
@@ -203,49 +227,51 @@ final class Scenes {
   }
 
   private void horst(float x, float feet, float u, boolean wave) {
+    this.body(null, x, feet, u, wave);
+  }
+
+  /** Spielerfigur aus einem Skin (null = Priester Horst). */
+  private void body(ResourceLocation skin, float x, float feet, float u, boolean wave) {
     this.g.r(x - 7 * u, feet - u * 0.6F, 14 * u, u * 1.2F, "#0004");
-    this.g.skin(4, 20, 4, 12, x - 4 * u, feet - 12 * u, 4 * u, 12 * u);
-    this.g.skin(20, 52, 4, 12, x, feet - 12 * u, 4 * u, 12 * u);
+    this.skinPart(skin, 4, 20, 4, 12, x - 4 * u, feet - 12 * u, 4 * u, 12 * u);
+    this.skinPart(skin, 20, 52, 4, 12, x, feet - 12 * u, 4 * u, 12 * u);
     if (wave) {
       this.g.push();
       this.g.translate(x - 6 * u, feet - 22 * u);
       this.g.rot((float) (Math.PI + Math.sin(this.tm / 180) * 0.4), 0, 0);
-      this.g.skin(44, 20, 4, 12, -2 * u, -2 * u, 4 * u, 12 * u);
+      this.skinPart(skin, 44, 20, 4, 12, -2 * u, -2 * u, 4 * u, 12 * u);
       this.g.pop();
     } else {
-      this.g.skin(44, 20, 4, 12, x - 8 * u, feet - 24 * u, 4 * u, 12 * u);
+      this.skinPart(skin, 44, 20, 4, 12, x - 8 * u, feet - 24 * u, 4 * u, 12 * u);
     }
-    this.g.skin(36, 52, 4, 12, x + 4 * u, feet - 24 * u, 4 * u, 12 * u);
-    this.g.skin(20, 20, 8, 12, x - 4 * u, feet - 24 * u, 8 * u, 12 * u);
-    this.g.skin(8, 8, 8, 8, x - 4 * u, feet - 32 * u, 8 * u, 8 * u);
-    this.g.skin(40, 8, 8, 8, x - 4 * u, feet - 32 * u, 8 * u, 8 * u);
+    this.skinPart(skin, 36, 52, 4, 12, x + 4 * u, feet - 24 * u, 4 * u, 12 * u);
+    this.skinPart(skin, 20, 20, 8, 12, x - 4 * u, feet - 24 * u, 8 * u, 12 * u);
+    this.skinPart(skin, 8, 8, 8, 8, x - 4 * u, feet - 32 * u, 8 * u, 8 * u);
+    this.skinPart(skin, 40, 8, 8, 8, x - 4 * u, feet - 32 * u, 8 * u, 8 * u);
+  }
+
+  private void skinPart(ResourceLocation skin, int sx, int sy, int w, int h, float x, float y, float dw, float dh) {
+    if (skin == null) {
+      this.g.skin(sx, sy, w, h, x, y, dw, dh);
+    } else {
+      this.g.sprite(skin, sx, sy, w, h, 64, 64, x, y, dw, dh);
+    }
   }
 
   private void phead(float x, float y, float s, int seed) {
-    String h = HAIR[seed % 6], k = SKIN[(seed >> 1) % 4];
-    this.g.r(x, y, 8 * s, 8 * s, k);
-    this.g.r(x, y, 8 * s, 2 * s, h);
-    this.g.r(x, y + 2 * s, s, 2 * s, h);
-    this.g.r(x + 7 * s, y + 2 * s, s, 2 * s, h);
-    this.g.r(x + s, y + 4 * s, 2 * s, s, "#fff");
-    this.g.r(x + 5 * s, y + 4 * s, 2 * s, s, "#fff");
-    this.g.r(x + 2 * s, y + 4 * s, s, s, "#2a3a8a");
-    this.g.r(x + 5 * s, y + 4 * s, s, s, "#2a3a8a");
-    this.g.r(x + 3 * s, y + 6 * s, 2 * s, s, "#7a3a2a");
+    ResourceLocation sk = SKIN_TEX[seed % SKIN_TEX.length];
+    this.g.sprite(sk, 8, 8, 8, 8, 64, 64, x, y, 8 * s, 8 * s);
+    this.g.sprite(sk, 40, 8, 8, 8, 64, 64, x, y, 8 * s, 8 * s);
   }
 
+
   private void player(float x, float feet, float u, int seed, float alpha) {
-    float old = this.g.alpha;
-    this.g.alpha = alpha;
-    String sk = SKIN[(seed >> 1) % 4];
-    this.g.r(x - 4 * u, feet - 12 * u, 4 * u, 12 * u, "#2a3a7a");
-    this.g.r(x, feet - 12 * u, 4 * u, 12 * u, "#24326b");
-    this.g.r(x - 4 * u, feet - 24 * u, 8 * u, 12 * u, SHIRT[seed % 6]);
-    this.g.r(x - 8 * u, feet - 24 * u, 4 * u, 12 * u, sk);
-    this.g.r(x + 4 * u, feet - 24 * u, 4 * u, 12 * u, sk);
-    this.phead(x - 4 * u, feet - 32 * u, u, seed);
-    this.g.alpha = old;
+    if (alpha < 0.5F) {
+      return; // Texturen lassen sich nicht halb durchsichtig zeichnen: ab der Haelfte ist die Figur weg (Rauch uebernimmt)
+    }
+    this.body(SKIN_TEX[seed % SKIN_TEX.length], x, feet, u, false);
   }
+
 
   private interface ColorAt {
     int at(int i);
@@ -278,68 +304,26 @@ final class Scenes {
     this.tag(x, y, name, Px.c(css), null, null);
   }
 
-  // Mob-Koepfe 8 x 8
-  private static final String[][] MOB_MAPS = {
-      {"gGgdggGg", "ggGggdgg", "gkkggkkg", "gkkggkkg", "gdgkkgGg", "ggkkkkgg", "gGkkkkgg", "ggkgdkgg"},
-      {"pppppppp", "pPpppppP", "pppppppp", "wkppppkw", "ppnNNnpp", "ppnnnnpp", "pPppppPp", "pppppppp"},
-      {"ssssssss", "sSssssSs", "ssssssss", "skksskks", "sssSSsss", "ssssssss", "skkkkkks", "ssssssss"},
-      {"hhhhhhhh", "hzzhhzzh", "zzzzzzzz", "zkkzzkkz", "zzzZZzzz", "zzZzzZzz", "zzzzzzzz", "zZzzzzZz"},
-      {"eeeeeeee", "eEeeeeEe", "eeeeeeee", "eeeeeeee", "MmmeeMmm", "eeeeeeee", "eeEeeEee", "eeeeeeee"},
-      {"oOooooOo", "oooooooo", "okoooook", "oooooooo", "wwwkkwww", "wwwwwwww", "oooooooo", "OooooooO"},
-      {"rAaaaaAr", "raaaaaar", "aaaaaaaa", "akaaaaka", "aaaaaaaa", "aaakkaaa", "aAaaaaAa", "aaaaaaaa"}};
-  private static final String[] MOB_IDS = {"creeper", "pig", "skeleton", "zombie", "enderman", "fox", "axolotl"};
-  private static final Map<Character, String>[] MOB_PAL = palettes();
-
-  @SuppressWarnings("unchecked")
-  private static Map<Character, String>[] palettes() {
-    return new Map[] {
-        Map.of('g', "#4caf50", 'G', "#7bd67f", 'd', "#2e7d32", 'k', "#111111"),
-        Map.of('p', "#f0a5a2", 'P', "#e08f8c", 'n', "#c76a70", 'N', "#9e4e54", 'k', "#111111", 'w', "#ffffff"),
-        Map.of('s', "#cfcfcf", 'S', "#a9a9a9", 'k', "#222222"),
-        Map.of('z', "#4a8f4a", 'Z', "#3a7a3a", 'k', "#111111", 'h', "#2f5f2f"),
-        Map.of('e', "#161616", 'E', "#222222", 'm', "#e07bff", 'M', "#b84ce0"),
-        Map.of('o', "#e3822f", 'O', "#c56b21", 'w', "#f4efe6", 'k', "#111111"),
-        Map.of('a', "#f5a6c8", 'A', "#e48ab0", 'k', "#222222", 'r', "#d8417e")};
-  }
 
   private void mob(String name, float x, float y, float s, boolean holo) {
-    int idx = java.util.Arrays.asList(MOB_IDS).indexOf(name);
-    String[] m = MOB_MAPS[idx];
-    for (int r = 0; r < 8; r++) {
-      for (int c = 0; c < 8; c++) {
-        this.g.r(x + c * s, y + r * s, s, s, MOB_PAL[idx].get(m[r].charAt(c)));
-        if (holo) {
-          this.g.r(x + c * s, y + r * s, s, s, Px.hsl((float) (c * 25 + r * 25 + this.tm / 8), 90, 60, 0.4F));
-        }
-      }
-    }
+    this.g.icon(Mobs.byId(name).icon(), x, y, 8 * s, 8 * s);
     if (holo) {
-      // Glanzstreifen, der ueber den Sticker wandert
-      float sx = (float) ((this.tm / 6) % (16 * s)) - 4 * s;
-      for (int r = 0; r < 8; r++) {
-        float lx = sx - r * s / 2;
-        float a = Math.max(x, lx), b = Math.min(x + 8 * s, lx + 2 * s);
-        if (b > a) {
-          this.g.r(a, y + r * s, b - a, s, "#ffffff70");
-        }
+      for (int k = 0; k < 5; k++) {
+        float a = (float) ((this.tm / 400 + k * 1.3) % 6.283);
+        this.g.r(x + 4 * s + (float) Math.cos(a) * 5 * s, y + 4 * s + (float) Math.sin(a) * 5 * s, 2, 2, "#fff6a0");
       }
     }
   }
+
 
   private void sticker(float x, float y, float w, String name, boolean holo) {
-    this.g.r(x + 2, y + 2, w, w + 12, "#0007");
-    this.g.r(x, y, w, w + 12, "#f4efe6");
-    this.g.r(x + 2, y + 2, w - 4, w - 4, "#d8d2c6");
-    float s = (float) Math.floor((w - 8) / 8);
-    this.mob(name, x + (w - 8 * s) / 2, y + (w - 8 * s) / 2, s, holo);
+    // genau wie im Sammelbuch: Spawn-Ei mit Schein in der Farbe der Seltenheit
+    MobStickers.draw(this.g.s, holo ? name + "*" : name, x, y, w, w + 12, 0F, false);
   }
 
+
   private void coin(float x, float y, float r, int i) {
-    this.g.circle(x + 1, y + 1, r, "#0006");
-    this.g.circle(x, y, r, COIN[i]);
-    this.g.circle(x - r * 0.3F, y - r * 0.3F, r * 0.45F, "#ffffff55");
-    this.g.ring(x, y, r * 0.72F + 0.5F, r * 0.72F - 0.5F, Px.c("#0005"));
-    this.g.tc(String.valueOf(i + 1), x, y - r * 0.45F, Math.max(6, r * 0.9F), "#0009");
+    this.g.icon(Coins.icon(i), x - r, y - r, 2 * r, 2 * r);
     if (i == 19) {
       for (int k = 0; k < 4; k++) {
         double a = this.tm / 400 + k * 1.57;
@@ -348,38 +332,28 @@ final class Scenes {
     }
   }
 
+
   private void holy(float x, float y, float r) {
-    if (r <= 0) {
-      return;
-    }
-    this.g.circle(x + 1, y + 1, r, "#0006");
-    this.g.circle(x, y, r, "#f2c94c");
-    this.g.circle(x - r * 0.3F, y - r * 0.3F, r * 0.4F, "#fff2a8");
-    this.g.r(x - r * 0.15F, y - r * 0.6F, r * 0.3F, r * 1.2F, "#8a6a10");
-    this.g.r(x - r * 0.45F, y - r * 0.3F, r * 0.9F, r * 0.28F, "#8a6a10");
+    this.g.icon(HOLY, x - r, y - r, 2 * r, 2 * r);
   }
+
 
   private void cake(float x, float y, float s) {
-    this.g.r(x, y + 4 * s, 8 * s, 4 * s, "#f4efe6");
-    this.g.r(x, y + 3 * s, 8 * s, s, "#fff");
-    this.g.r(x + s, y + 4 * s, s, s, "#d53a3a");
-    this.g.r(x + 5 * s, y + 5 * s, s, s, "#d53a3a");
-    this.g.r(x + 3 * s, y + s, s, 2 * s, "#e8e0c8");
-    this.g.r(x + 3 * s, y, s, s, "#ffb030");
+    this.g.icon(CAKE, x, y, 8 * s, 8 * s);
   }
 
-  private void book(float x, float y, float w, float h, String c, String title) {
-    this.g.r(x + 2, y + 2, w, h, "#0007");
-    this.g.r(x, y, w, h, c);
-    this.g.r(x, y, 2, h, "#0004");
-    this.g.r(x + w - 1, y, 1, h, "#fff3");
+
+
+  /** Buch im Regal wie im Notizbuch: der FK-Buchruecken, hochkant. */
+  private void book(float x, float y, float w, float h, int color, String title) {
+    this.g.push();
+    this.g.translate(x, y + h);
+    this.g.rot((float) (-Math.PI / 2), 0, 0);
+    G.spine(this.g.s, 0, 0, h, w, color, true);
     if (title != null && !title.isEmpty()) {
-      this.g.push();
-      this.g.translate(x + w / 2 + 3, y + h - 4);
-      this.g.rot((float) (-Math.PI / 2), 0, 0);
-      this.g.t(title, 0, 0, 7, "#fff");
-      this.g.pop();
+      this.g.t(title, h * 0.18F + 8, w / 2 - 3, 6, "#3a2a1a");
     }
+    this.g.pop();
   }
 
   private void cursor(float x, float y) {
@@ -452,24 +426,31 @@ final class Scenes {
     this.g.pointer(cx, cy - r - 10, 14, 14, "#f2c94c");
   }
 
+
+  /** Die echte Minecraft-Truhe von vorn; die Textur liegt kopfueber in der Datei, darum gespiegelt. */
   private void chestBox(float x, float y, float open) {
-    float w = 56;
-    this.g.r(x - w / 2 + 3, y + 3, w, 34, "#0006");
-    this.g.r(x - w / 2, y, w, 32, "#8a5a2a");
-    this.g.r(x - w / 2, y, w, 2, "#5a3a1a");
-    this.g.r(x - w / 2, y + 30, w, 2, "#4a2a10");
-    for (int i = 0; i < 4; i++) {
-      this.g.r(x - w / 2, y + 6 + i * 7, w, 1, "#7a4a20");
+    float u = 4;
+    this.g.r(x - 7 * u + 3, y + 3, 14 * u, 10 * u, "#0006");
+    this.flipped(42, 33, 14, 10, x - 7 * u, y, 14 * u, 10 * u);
+    float lidY = y - 5 * u - open * 14;
+    float lidH = 5 * u * Math.max(0.15F, 1 - open * 0.8F);
+    if (open > 0.05F) {
+      this.g.r(x - 7 * u + 2, y - 2, 14 * u - 4, 4, "#2a1a0a");
     }
-    float lh = 16 * Math.max(0.05F, 1 - open * 1.6F);
-    float top = y - 16 - open * 12;
-    this.g.r(x - w / 2, top + 16 - lh, w, lh, "#9a6a32");
-    this.g.r(x - w / 2, top + 16 - lh, w, 2, "#b8803c");
-    if (open > 0.4F) {
-      this.g.r(x - w / 2 + 2, y - 2, w - 4, 4, "#2a1a0a");
-    }
-    this.g.r(x - 3, y - 4 - open * 10, 6, 8, "#c0c6d4");
-    this.g.r(x - 2, y - 2 - open * 10, 4, 3, "#555");
+    this.flipped(42, 14, 14, 5, x - 7 * u, lidY + 5 * u - lidH, 14 * u, lidH);
+    this.flipped(1, 1, 2, 4, x - u, lidY + 5 * u - lidH + lidH * 0.4F, 2 * u, 4 * u);
+  }
+
+  private void flipped(int sx, int sy, int w, int h, float x, float y, float dw, float dh) {
+    this.g.push();
+    this.g.translate(x, y + dh);
+    this.g.scale(1, -1);
+    this.g.sprite(CHEST, sx, sy, w, h, 64, 64, 0, 0, dw, dh);
+    this.g.pop();
+  }
+
+  private void bucket(float x, float y, float u, String key) {
+    Bucket.draw(this.g.s, x, y, u, NameFx.bucketChoice(key), 7, (long) this.tm);
   }
 
   // ================================================================= Szenen
@@ -636,7 +617,7 @@ final class Scenes {
     this.g.t(t("Holzrahmen", "Wood frame"), 32, 148, 8, "#eef0f6");
     String[] ws = {"oak", "birch", "spruce", "cherry", "dark_oak"};
     for (int i = 0; i < 5; i++) {
-      this.g.r(140 + i * 20, 145, 16, 14, WOOD.get(ws[i])[0]);
+      this.g.icon(Grotto.block(ws[i] + "_planks"), 140 + i * 20, 145, 16, 14);
       if (i == this.cyc(1200) % 5) {
         this.g.stroke(139 + i * 20, 144, 18, 16, "#f2c94c");
       }
@@ -716,7 +697,7 @@ final class Scenes {
     this.dark();
     String[] nm = {t("einfach", "basic"), t("besser", "better"), t("extrem gut", "great"), t("extrem selten", "ultra rare")};
     String[] pr = {"25", "50", "75", "100"};
-    String[] ms = {"pig", "zombie", "fox", "enderman"};
+    String[] ms = {"pig", "fox", "axolotl", "villager"};
     for (int i = 0; i < 4; i++) {
       float x = 30 + i * 68;
       this.sticker(x, 8, 52, ms[i], false);
@@ -724,7 +705,7 @@ final class Scenes {
       this.holy(x + 18, 90, 4);
       this.g.t(pr[i], x + 24, 86, 8, "#f2c94c");
     }
-    this.sticker(140, 100, 40, "creeper", true);
+    this.sticker(140, 100, 40, "fox", true);
     this.g.ts(t("Holo-Sticker = doppelter Preis", "Holo sticker = double price"), 160, 158, 8, "#f2c94c", 1);
     this.sparkle(160, 120, 8, null);
   }
@@ -732,13 +713,13 @@ final class Scenes {
   private void shelf() {
     String[] ws = {"oak", "spruce", "cherry", "dark_oak"};
     this.planks(ws[this.cyc(2500) % 4]);
-    String[] cs = {"#8b2a2a", "#2a5a8b", "#2a8b4a", "#8b7a2a", "#6a2a8b", "#8b4a2a"};
+    int[] cs = G.BOOK_COLORS;
     for (int s = 0; s < 3; s++) {
       float y = 30 + s * 48;
       this.g.r(20, y + 40, 280, 6, "#3a2614");
       for (int b = 0; b < 12; b++) {
         float h = 28 + hash(b + s * 12) * 10;
-        this.book(26 + b * 22, y + 40 - h, 18, h, cs[(b + s) % 6], s == 0 && b < 6 ? NAMES[b] : "");
+        this.book(26 + b * 22, y + 40 - h, 18, h, cs[(b + s) % cs.length], s == 0 && b < 6 ? NAMES[b] : "");
       }
     }
     int hb = this.cyc(900) % 6;
@@ -770,8 +751,7 @@ final class Scenes {
         this.g.t(n[i], x + 6, y + 8, 8, "#3a2a1a");
       }
     }
-    this.g.r(232, 134, 20, 24, "#5a6270");
-    this.g.r(229, 131, 26, 4, "#7a8290");
+    this.g.icon(p > 0.35F && p < 0.7F ? G.TRASH_OPEN : G.TRASH, 230, 132, 24, 24);
     if (p > 0.35F && p < 0.7F) {
       this.cursor(250, 150);
     }
@@ -889,30 +869,29 @@ final class Scenes {
     }
   }
 
+
   private void scroll() {
     this.planks("dark_oak");
-    this.g.r(70, 10, 180, 8, "#c9a96e");
-    this.g.r(66, 8, 188, 12, "#8a6a3c");
-    this.g.r(70, 18, 180, 140, "#ecdcb0");
-    this.g.r(66, 156, 188, 12, "#8a6a3c");
-    this.g.tc(t("Die Verbannten", "The Banished"), 160, 24, 11, "#6b3a1a");
+    // unsere Schriftrolle: Stab oben/unten, Papierstreifen je Name, rotes Siegel
+    this.g.icon(ROLL, 64, 10, 192, 18);
+    this.g.ts(t("Die Verbannten", "The Banished"), 160, 32, 11, "#f2c94c", 1);
     String[] names = {"Nervensäge", "Spammer99", "xX_Griefer", "LautesKind"};
     int gone = (int) ((this.tm % 6000) / 1500);
     for (int i = 0; i < 4; i++) {
-      float y = 48 + i * 22;
+      float y = 50 + i * 24;
       if (i == 1 && gone >= 2) {
         continue;
       }
-      this.g.r(84, y, 152, 18, i == 1 && gone == 1 ? "#d8c690" : "#e6d4a4");
-      this.g.t(names[i], 94, y + 4, 8, "#3a2a1a");
-      this.g.circle(222, y + 9, 6, "#a8322a");
-      this.g.r(221, y + 8, 2, 2, "#f2c94c");
+      this.g.icon(ROW, 80, y, 160, 22);
+      this.g.t(names[i], 96, y + 7, 8, "#3a2a1a");
+      this.g.icon(SEAL, 212, y + 4, 14, 14);
     }
+    this.g.icon(ROLL, 64, 148, 192, 18);
     if (gone == 1) {
-      this.cursor(224, 82);
+      this.cursor(220, 86);
     }
     if (gone == 2) {
-      this.g.tc(t("Spammer99 zurückgeholt", "Spammer99 restored"), 160, 140, 8, "#2a6a2a");
+      this.g.ts(t("Spammer99 zurückgeholt", "Spammer99 restored"), 160, 132, 8, "#b6f08a", 1);
     }
   }
 
@@ -999,7 +978,7 @@ final class Scenes {
     if (this.cyc(3500) % 2 == 0) {
       this.toast(40, 10, 240, t("Tagebuch", "Diary"),
           t("Du hast heute noch kein Tagebuch geschrieben.", "You haven't written in your diary today."),
-          (x, y) -> this.book(x, y, 12, 15, "#6b2a1a", null));
+          (x, y) -> this.g.icon(BOOK, x - 2, y - 2, 16, 16));
     } else {
       this.panel(60, 30, 200, 90, t("Moment noch", "Hold on"));
       this.g.tc(t("Möchtest du vorher noch einen", "Do you want to write a diary"), 160, 52, 8, "#eef0f6");
@@ -1112,7 +1091,7 @@ final class Scenes {
       this.g.r(0, 56, 320, 74, "#000c");
       this.holy(110, 92, 10);
       this.g.ts("+4", 126, 82, 14, "#f2c94c", 0);
-      this.sticker(186, 62, 36, "enderman", true);
+      this.sticker(186, 62, 36, "axolotl", true);
       this.g.ts("+ Holo-Sticker", 204, 114, 8, "#fff", 1);
     }
   }
@@ -1124,11 +1103,11 @@ final class Scenes {
     this.toast(80, 10, 170, t("Glücksrad", "Wheel of fortune"), t("Dein Glücksrad ist bereit! /fk", "Your wheel is ready! /fk"),
         (x, y) -> this.holy(x + 7, y + 7, 6));
     String[] ws = {"oak", "jungle", "cherry", "warped"};
-    String[] c = WOOD.get(ws[this.cyc(1500) % 4]);
+    Icon wt = Grotto.block(ws[this.cyc(1500) % 4] + "_planks");
     this.g.r(110, 60, 100, 50, "#0006");
-    for (int y = 0; y < 46; y += 6) {
-      this.g.r(112, 62 + y, 96, Math.min(6, 46 - y), c[(y / 6) % 2]);
-      this.g.r(112, 62 + y + 5, 96, 1, c[2]);
+    for (int x = 0; x < 96; x += 24) {
+      this.g.icon(wt, 112 + x, 62, 24, 23);
+      this.g.icon(wt, 112 + x, 85, 24, 23);
     }
     this.g.tc(t("Hintergrund wählbar", "Background selectable"), 160, 114, 7, "#fff");
   }
@@ -1156,19 +1135,8 @@ final class Scenes {
       this.g.circle(x + 42, y + 28, (float) (24 + Math.sin(this.tm / 300 + i) * 2), glow[r]);
       switch (kind[i]) {
         case "s", "h" -> this.mob(val[i], x + 30, y + 14 + lift, 3, kind[i].equals("h"));
-        case "w" -> {
-          String[] wc = WOOD.get(val[i]);
-          this.g.r(x + 28, y + 14 + lift, 28, 28, wc[0]);
-          for (int j = 0; j < 4; j++) {
-            this.g.r(x + 28, y + 20 + j * 7 + lift, 28, 1, wc[2]);
-          }
-        }
-        default -> {
-          this.g.r(x + 31, y + 16 + lift, 22, 24, "#9aa1b4");
-          int top = kind[i].equals("c") ? Px.c(val[i]) : Px.hsl((float) (this.tm / 5 % 360), 90, 60, 1);
-          this.g.r(x + 33, y + 16 + lift, 18, 6, top);
-          this.g.r(x + 29, y + 14 + lift, 26, 3, "#c0c6d4");
-        }
+        case "w" -> this.g.icon(Grotto.block(val[i] + "_planks"), x + 28, y + 14 + lift, 28, 28);
+        default -> this.bucket(x + 30, y + 14 + lift, 1.5F, kind[i].equals("c") ? "col:11" : "fx:10");
       }
       this.g.r(x + 20, y + 44, 44, 11, "#f2c94c");
       this.g.tc(String.valueOf(pr[i]), x + 48, y + 45, 8, "#1a1400");
@@ -1204,11 +1172,7 @@ final class Scenes {
     int hot = this.cyc(900) % 12;
     for (int i = 0; i < 12; i++) {
       float x = 14 + (i % 6) * 50, y = 20 + (i / 6) * 76;
-      String[] c = WOOD.get(WOOD_IDS[i]);
-      for (int k = 0; k < 4; k++) {
-        this.g.r(x, y + k * 10, 44, 10, c[k % 2]);
-        this.g.r(x, y + k * 10 + 9, 44, 1, c[2]);
-      }
+      this.g.icon(Grotto.block(WOOD_IDS[i] + "_planks"), x, y, 44, 40);
       this.g.tc(this.g.de ? deN[i] : enN[i], x + 22, y + 44, 7, "#eef0f6");
       if (pr[i] == 0) {
         this.g.tc(t("gratis", "free"), x + 22, y + 55, 7, "#6fae46");
@@ -1246,9 +1210,7 @@ final class Scenes {
       float k = back((p - 0.32F) / 0.2F);
       for (int i = 0; i < 2; i++) {
         float x = 160 + (i == 0 ? -40 : 40) * k, y = 96 - 50 * k;
-        this.g.r(x - 9, y - 8, 18, 20, "#9aa1b4");
-        this.g.r(x - 7, y - 8, 14, 6, i == 1 ? Px.hsl((float) (this.tm / 4 % 360), 90, 60, 1) : Px.c("#ff8ab8"));
-        this.g.r(x - 10, y - 10, 20, 3, "#c0c6d4");
+        this.bucket(x - 12, y - 12, 1.5F, i == 0 ? "col:14" : "fx:10");
       }
       this.sparkle(160, 50, 14, null);
     }
