@@ -6,7 +6,6 @@ import de.ulgu.fkreis.core.loot.Loot;
 import de.ulgu.fkreis.core.ui.FkActivity;
 import de.ulgu.fkreis.core.ui.Screens;
 import java.util.List;
-import net.labymod.api.client.gui.icon.Icon;
 import net.labymod.api.client.gui.screen.activity.AutoActivity;
 import net.labymod.api.client.gui.screen.key.Key;
 import net.labymod.api.client.render.matrix.Stack;
@@ -23,12 +22,8 @@ public class TutorialActivity extends FkActivity {
   private static final int GOLD = 0xFFF2C94C;
   private static final ResourceLocation SKIN = ResourceLocation.create("fkreis", "textures/tutorial/horst.png");
 
-  private static final Icon PLANKS = de.ulgu.fkreis.core.gfx.Grotto.block("dark_oak_planks");
-  private static final Icon HOLY = G.tex("ui/holy_coin.png");
   private final Scenes scenes = new Scenes();
-  private int errors;
-  private final long openedAt = System.currentTimeMillis();
-  private final boolean german = "de".equals(L.t("diary.locale"));
+  private final boolean de = "de".equals(L.t("diary.locale"));
   private int page;
   private long pageAt = System.currentTimeMillis();
   private long rewardAt;
@@ -38,7 +33,6 @@ public class TutorialActivity extends FkActivity {
 
   public TutorialActivity() {
     G.click();
-    de.ulgu.fkreis.core.FkreisAddon.log().info("Tutorial geoeffnet");
   }
 
   // ---------------------------------------------------------------- Aufteilung
@@ -82,76 +76,48 @@ public class TutorialActivity extends FkActivity {
 
   @Override
   protected void draw(Stack s, float mx, float my) {
-    try {
-      this.drawSafe(s, mx, my);
-    } catch (Throwable t) {
-      // Nie den ganzen Bildschirm verlieren: Fehler einmal ins Log schreiben und weiterzeichnen
-      if (this.errors++ == 0) {
-        de.ulgu.fkreis.core.FkreisAddon.log().error("Tutorial: Fehler beim Zeichnen von Seite " + (this.page + 1), t);
-      }
-    }
-  }
-
-  private static void tile(Stack s, Icon tex, float x, float y, float w, float h, float size) {
-    for (float yy = y; yy < y + h; yy += size) {
-      for (float xx = x; xx < x + w; xx += size) {
-        G.icon(s, tex, xx, yy, Math.min(size, x + w - xx) + 0.3F, Math.min(size, y + h - yy) + 0.3F);
-      }
-    }
-  }
-
-  private void drawSafe(Stack s, float mx, float my) {
-    G.rect(s, this.x, this.y, this.w, this.h, 0xC0000000);
+    G.rect(s, this.x, this.y, this.w, this.h, 0xE00D0F15);
     float[] st = this.stage();
     float px = this.px(), pw = this.pw();
     float top = st[1] - 16, bottom = st[1] + st[3] + 128;
-    // Rahmen aus echten Schwarzeichen-Brettern (wie die Holz-Hintergruende im Addon)
-    G.rect(s, px - 2, top - 2, pw + 8, bottom - top + 8, 0x70000000);
-    tile(s, PLANKS, px - 5, top - 5, pw + 10, bottom - top + 10, 24);
-    G.rect(s, px - 5, top - 5, pw + 10, bottom - top + 10, 0x50000000);
-    G.outline(s, px - 5, top - 5, pw + 10, bottom - top + 10, 1, 0xFF1A120A);
+    G.rect(s, px + 3, top + 4, pw, bottom - top, 0x60000000);
+    G.rect(s, px, top, pw, bottom - top, 0xFF1C1F28);
+    G.outline(s, px, top, pw, bottom - top, 1, 0xFF3A4152);
+    G.rect(s, px, top, pw, 2, GOLD);
 
-    // Kopfzeile: Titel, Holy-Coins aus dem Tutorial, Ueberspringen
-    G.text(s, "Freundeskreis – Tutorial", px + 2, top + 3, GOLD, 0.85F, true);
+    // Kopfzeile: Kapitel, Holy-Coins aus dem Tutorial, Ueberspringen
+    G.text(s, "Freundeskreis – Tutorial", px + 8, top + 5, GOLD, 0.85F, true);
     float[] sk = this.skipRect();
     boolean overSkip = G.in(mx, my, sk[0], sk[1] - 2, sk[2], sk[3] + 4);
     if (this.page < Pages.SCENE.length - 1) {
-      G.text(s, L.t("tutorial.skip"), sk[0], sk[1], overSkip ? 0xFFFFFFFF : 0xFFD8CFC0, 0.75F, true);
-      G.rect(s, sk[0], sk[1] + 7, sk[2], 1, overSkip ? 0xFFFFFFFF : 0xFFA09080);
+      G.text(s, L.t("tutorial.skip"), sk[0], sk[1], overSkip ? 0xFFFFFFFF : 0xFF9AA1B4, 0.75F, false);
+      G.rect(s, sk[0], sk[1] + 7, sk[2], 1, overSkip ? 0xFFFFFFFF : 0xFF5A6070);
     }
     if (!Loot.get().tutorialDone) {
       String c = Tutorial.earned() + " / 10";
       float cw = G.width(c) * 0.8F;
-      float cx = sk[0] - cw - 24;
-      G.icon(s, HOLY, cx - 12, top + 2, 10, 10);
-      G.text(s, c, cx, top + 3, GOLD, 0.8F, true);
+      float cx = sk[0] - cw - 22;
+      G.rect(s, cx - 10, top + 4, 6, 6, GOLD);
+      G.text(s, c, cx, top + 4, GOLD, 0.8F, false);
     }
 
     // Szene
-    G.rect(s, st[0] - 2, st[1] - 2, st[2] + 4, st[3] + 4, 0xFF1A120A);
-    G.rect(s, st[0], st[1], st[2], st[3], 0xFF000000);
-    try {
-      this.scenes.draw(Pages.SCENE[this.page], s, st[0], st[1], st[2] / Px.W, this.german,
-          System.currentTimeMillis() - this.pageAt);
-    } catch (Throwable t) {
-      if (this.errors++ == 0) {
-        de.ulgu.fkreis.core.FkreisAddon.log().error("Tutorial: Fehler in der Szene " + Pages.SCENE[this.page], t);
-      }
-    }
+    G.rect(s, st[0] - 1, st[1] - 1, st[2] + 2, st[3] + 2, 0xFF000000);
+    this.scenes.draw(Pages.SCENE[this.page], s, st[0], st[1], st[2] / Px.W, this.de,
+        System.currentTimeMillis() - this.pageAt);
     String chap = L.t("tutorial.ch." + Pages.CHAPTER[this.page]);
     float chw = G.width(chap) * 0.75F + 8;
     G.rect(s, st[0] + 4, st[1] + 4, chw, 11, 0xA0000000);
     G.text(s, chap, st[0] + 8, st[1] + 6, GOLD, 0.75F, false);
     this.drawReward(s, st);
 
-    // Text auf Papier (unsere Papier-Textur wie bei den Notizen), Horst daneben
+    // Horst + Text
     float ty = st[1] + st[3] + 6;
-    G.icon(s, G.PAPER, px, ty - 3, pw, 98);
-    G.rect(s, px + 6, ty, 28, 28, 0xFF6B4A2E);
-    G.icon(s, G.sprite(SKIN, 8, 8, 8, 8, 64, 64), px + 8, ty + 2, 24, 24);
-    G.icon(s, G.sprite(SKIN, 40, 8, 8, 8, 64, 64), px + 8, ty + 2, 24, 24);
+    G.rect(s, px + 8, ty, 26, 26, 0xFF2A3166);
+    G.icon(s, G.sprite(SKIN, 8, 8, 8, 8, 64, 64), px + 9, ty + 1, 24, 24);
+    G.icon(s, G.sprite(SKIN, 40, 8, 8, 8, 64, 64), px + 9, ty + 1, 24, 24);
     String key = "tutorial.p" + (this.page + 1);
-    G.text(s, L.t(key + ".title"), px + 42, ty, 0xFF6B2A1A, 1.1F, false);
+    G.text(s, L.t(key + ".title"), px + 42, ty, GOLD, 1.1F, true);
     float ly = ty + 13, maxW = pw - 50, sc = 0.78F;
     for (String para : L.t(key + ".text").split("\n")) {
       boolean tip = para.startsWith("> ");
@@ -160,14 +126,14 @@ public class TutorialActivity extends FkActivity {
       float indent = bullet ? 6 : tip ? 5 : 0;
       List<String> lines = G.wrap(bullet ? txt.substring(2) : txt, maxW - indent, sc);
       if (tip) {
-        G.rect(s, px + 42, ly - 1, 2, lines.size() * 8.5F + 1, 0xFFB8902E);
-        G.rect(s, px + 44, ly - 1, maxW - 2, lines.size() * 8.5F + 1, 0x30B8902E);
+        G.rect(s, px + 42, ly - 1, 2, lines.size() * 8.5F + 1, GOLD);
+        G.rect(s, px + 44, ly - 1, maxW - 2, lines.size() * 8.5F + 1, 0x18F2C94C);
       }
       for (int i = 0; i < lines.size(); i++) {
         if (bullet && i == 0) {
-          G.text(s, "•", px + 42, ly, 0xFF8A5A2B, sc, false);
+          G.text(s, "•", px + 42, ly, GOLD, sc, false);
         }
-        G.text(s, lines.get(i), px + 42 + indent, ly, tip ? 0xFF5A4410 : 0xFF3A2A1A, sc, false);
+        G.text(s, lines.get(i), px + 42 + indent, ly, tip ? 0xFFE8DCAE : 0xFFDFE4EE, sc, false);
         ly += 8.5F;
       }
       ly += 2;
@@ -178,24 +144,20 @@ public class TutorialActivity extends FkActivity {
     boolean first = this.page == 0, last = this.page == Pages.SCENE.length - 1;
     this.hoverPrev = G.lerp(this.hoverPrev, !first && G.in(mx, my, pv[0], pv[1], pv[2], pv[3]) ? 1F : 0F, 0.3F);
     this.hoverNext = G.lerp(this.hoverNext, G.in(mx, my, nx[0], nx[1], nx[2], nx[3]) ? 1F : 0F, 0.3F);
-    G.rect(s, pv[0], pv[1], pv[2], pv[3], first ? 0x603A2A1A : G.mix(0xFF4A3420, 0xFF6B4A2E, this.hoverPrev));
-    G.rect(s, pv[0], pv[1] + pv[3] - 2, pv[2], 2, 0xFF1A120A);
-    G.centered(s, L.t("tutorial.prev"), pv[0] + pv[2] / 2F, pv[1] + 5, first ? 0x60EEF0F6 : 0xFFEEF0F6, 0.9F, true);
+    G.rect(s, pv[0], pv[1], pv[2], pv[3], first ? 0x60242836 : G.mix(0xFF242836, 0xFF343A4E, this.hoverPrev));
+    G.centered(s, L.t("tutorial.prev"), pv[0] + pv[2] / 2F, pv[1] + 5, first ? 0x60EEF0F6 : 0xFFEEF0F6, 0.9F, false);
     G.rect(s, nx[0], nx[1], nx[2], nx[3], G.mix(GOLD, 0xFFFFE08A, this.hoverNext));
     G.rect(s, nx[0], nx[1] + nx[3] - 2, nx[2], 2, 0xFF8A6A10);
     G.centered(s, L.t(last ? "tutorial.done" : "tutorial.next"), nx[0] + nx[2] / 2F, nx[1] + 5, 0xFF1A1400, 0.9F, false);
     float bx = pv[0] + pv[2] + 10, bw = nx[0] - 10 - bx, by = pv[1] + 3;
-    G.rect(s, bx, by, bw, 4, 0xFF1A120A);
+    G.rect(s, bx, by, bw, 4, 0xFF2C3140);
     G.rect(s, bx, by, bw * (this.page + 1) / Pages.SCENE.length, 4, GOLD);
     for (int i = 0; i < Pages.REWARD.length; i++) {
       float mxk = bx + bw * (Pages.REWARD[i] + 1) / Pages.SCENE.length;
       boolean got = (Loot.get().tutorialPaid & (1 << i)) != 0;
-      G.icon(s, HOLY, mxk - 4, by - 2, 8, 8);
-      if (!got) {
-        G.rect(s, mxk - 4, by - 2, 8, 8, 0x90000000);
-      }
+      G.rect(s, mxk - 2, by - 2, 4, 8, got ? GOLD : 0xFF5A4A1A);
     }
-    G.centered(s, L.t("tutorial.page", this.page + 1, Pages.SCENE.length), bx + bw / 2F, by + 8, 0xFFD8CFC0, 0.75F, true);
+    G.centered(s, L.t("tutorial.page", this.page + 1, Pages.SCENE.length), bx + bw / 2F, by + 7, 0xFF9AA1B4, 0.75F, false);
   }
 
   /** "+2" mittig auf der Szene, wenn gerade Holy-Coins kamen. */
@@ -236,11 +198,7 @@ public class TutorialActivity extends FkActivity {
   }
 
   private void close() {
-    // Nur als "erledigt" merken, wenn das Tutorial wirklich zu sehen war
-    if (this.errors == 0 && System.currentTimeMillis() - this.openedAt > 1500) {
-      Tutorial.markDone();
-    }
-    de.ulgu.fkreis.core.FkreisAddon.log().info("Tutorial geschlossen auf Seite " + (this.page + 1) + (this.errors > 0 ? " (mit Fehlern)" : ""));
+    Tutorial.markDone();
     Screens.close();
   }
 

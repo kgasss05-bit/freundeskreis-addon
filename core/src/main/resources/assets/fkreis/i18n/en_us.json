@@ -8,7 +8,7 @@
       },
       "tutorial": {
         "name": "Tutorial",
-        "description": "The tutorial explains everything in Freundeskreis again. The 10 Holy-Coins are only given the first time.",
+        "description": "Priest Horst explains everything in Freundeskreis again. The 10 Holy-Coins are only given the first time.",
         "text": "Start tutorial"
       },
       "profile": {
@@ -1148,7 +1148,7 @@
         "prev": "‹ Back",
         "next": "Next ›",
         "done": "Done ✓",
-        "skip": "Skip to the questions",
+        "skip": "Skip tutorial",
         "page": "Page %s of %s",
         "reward": "Holy-Coins · %s of 10",
         "coins": "Holy-Coins",
@@ -1167,12 +1167,11 @@
           "11": "Grotto Shop",
           "12": "Name colour",
           "13": "Lyrics",
-          "14": "End",
-          "15": "Setup"
+          "14": "End"
         },
         "p1": {
-          "title": "Welcome to Freundeskreis!",
-          "text": "Welcome to the Freundeskreis addon. I'll walk you through everything it can do, step by step – from profile cards and the sticker book to the wheel of fortune.\nPress Next to turn the page and Back to go back.\n> Reward: on pages 10, 20, 30 and 40 you get 2 Holy-Coins each, and 2 more at the end – 10 Holy-Coins in total. You only get them once."
+          "title": "Hi, I'm Priest Horst!",
+          "text": "Welcome to the Freundeskreis addon. I'll walk you through everything it can do, step by step – from profile cards and the sticker book to the wheel of fortune.\nPress Next to turn the page and Back to go back. Use the bar at the top to jump to a chapter.\n> Reward: on pages 10, 20, 30 and 40 you get 2 Holy-Coins each, and 2 more at the end – 10 Holy-Coins in total. You only get them once."
         },
         "p2": {
           "title": "What is Freundeskreis?",
@@ -1280,7 +1279,7 @@
         },
         "p28": {
           "title": "Who thinks like you?",
-          "text": "Once your quiz is done, Blockmatch searches the server for players who think like you. Only a percentage is shown – for this, the answers are sent to the other player's addon and compared there.\nFrom the circle you can also look at one player and see how well you match.\n> To be found by others, switch on “Take part”. It's about friendship, not dating."
+          "text": "Once your quiz is done, Blockmatch searches the server for players who think like you. You only see a percentage – never the individual answers.\nFrom the circle you can also look at one player and see how well you match.\n> To be found by others, switch on “Take part”. It's about friendship, not dating."
         },
         "p29": {
           "title": "Styling Blockmatch",
@@ -1353,58 +1352,7 @@
         "p46": {
           "title": "That's it!",
           "text": "Now you know everything in Freundeskreis. A good start: fill in your profile, spin the wheel and open the surprise chest on the name colour page.\nAs a thank-you here are the last 2 Holy-Coins – that makes 10 Holy-Coins, enough to browse the Grotto Shop right away.\n> You can restart the tutorial from the settings – but the coins are only given the first time."
-        },
-        "yes": "Yes",
-        "no": "No",
-        "q1": {
-          "title": "Should others be able to see your profile card?",
-          "text": "Players with the addon can then see your profile card when they look at you via the friend circle. Otherwise it stays just for you.\n> You can change this any time in the settings."
-        },
-        "q2": {
-          "title": "May others view your sticker book?",
-          "text": "This means everyone who gave you a sticker.\n> Highly recommended: your friends can see that their sticker arrived.\n> You can change this any time in the settings."
-        },
-        "q3": {
-          "title": "Take part in Blockmatch?",
-          "text": "Blockmatch is the matching in Freundeskreis: if you fill in the quiz and take part, others on the server who think like you can find you. For this your answers are sent to the other player's addon and compared there – only the percentage is shown.\n> You can change this any time in the settings."
-        },
-        "q4": {
-          "title": "Do you want to accept stickers from others?",
-          "text": "Other players can then give you their sticker, and it goes into your sticker book.\n> You can change this any time in the settings."
-        },
-        "q5": {
-          "title": "Remind you of your diary when quitting?",
-          "text": "If you close LabyMod and haven't written in your diary today, the addon asks once whether you'd like to write something.\n> You can change this any time in the settings."
-        },
-        "q6": {
-          "title": "Remind you of your diary when joining a server?",
-          "text": "When you join a server and haven't written in your diary today, you get a short reminder.\n> You can change this any time in the settings."
-        },
-        "q7": {
-          "title": "Remind you when your wheel is ready?",
-          "text": "Once a day, shortly after joining a server, you get a note that you can spin again.\n> You can change this any time in the settings."
-        },
-        "q8": {
-          "title": "Notify you about birthdays?",
-          "text": "When a friend has a birthday – or you do – you get a message.\n> You can change this any time in the settings."
-        },
-        "q9": {
-          "title": "See other players' coloured names?",
-          "text": "You'll then see the name colours and effects other players picked.\n> You can change this any time in the settings."
-        },
-        "q10": {
-          "title": "Show friendship coins?",
-          "text": "Next to your LabyMod friends' names you'll see the coin showing how long you've been friends.\n> You can change this any time in the settings."
-        },
-        "q11": {
-          "title": "Cake next to birthday names?",
-          "text": "Whoever has a birthday wears a little cake next to their name all day.\n> You can change this any time in the settings."
-        },
-        "q12": {
-          "title": "Should others see your name colour?",
-          "text": "Players with the addon on your server will then see the colour or effect you picked for your name. Otherwise only you see it.\n> You can change this any time in the settings."
-        },
-        "required": "Please choose Yes or No."
+        }
       },
       "lyrics": {
         "now": "Now playing",
@@ -1430,44 +1378,6 @@
           "not_found": "no lyrics found",
           "instrumental": "instrumental",
           "error": "lyrics error"
-        },
-        "msg": {
-          "yourStats": "Your stats",
-          "plays": "Songs played: §f%s §7(different: §f%s§7)",
-          "listenTime": "Listening time:",
-          "mostPlayed": "Most played:",
-          "favSong": "Favourite song:",
-          "favArtist": "Favourite artist:",
-          "reloading": "Reloading lyrics …",
-          "offsetExample": "Example: /lyrics offset 500",
-          "offsetSet": "Offset: %s ms",
-          "offsetNumber": "Please enter a number, e.g. /lyrics offset 500",
-          "noSong": "No song detected. Start music in the Spotify app.",
-          "notFound": "No synced lyrics found",
-          "loadFailed": "Lyrics could not be loaded",
-          "commands": "Commands: /lyrics stats, /lyrics reload, /lyrics offset <ms>, /cinematic",
-          "cineNotRunning": "Cinematic is not running.",
-          "cineRunning": "Cinematic is already running. Stop it with §e/cinematic stop",
-          "off": "Lyrics are switched off (/fk → Lyrics).",
-          "cineStarted": "Cinematic started. Stop it with §e/cinematic stop §for your cinematic key",
-          "shown": "Lyrics shown",
-          "hidden": "Lyrics hidden",
-          "wPlays": "Songs played",
-          "wTime": "Listening time",
-          "wTop": "Most played",
-          "wFavSong": "Favourite song",
-          "wFavArtist": "Favourite artist",
-          "hoursMin": "%s h %s min",
-          "minutes": "%s min",
-          "cineStopping": "Stopping",
-          "readyGo": "Lyrics ready – here we go",
-          "instrumental": "Instrumental, no lyrics",
-          "demo1": "Your lyrics appear here",
-          "demo2": "The sung word lights up",
-          "windowsOnly": "Only available on Windows (Windows media controls).",
-          "mediaError": "Media controls not reachable: %s",
-          "themeApplied": "Theme “%s” applied",
-          "resetDone": "All lyrics settings reset (keys stay)"
         }
       }
     },

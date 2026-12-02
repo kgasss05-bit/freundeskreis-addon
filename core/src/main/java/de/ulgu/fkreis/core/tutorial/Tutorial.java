@@ -50,25 +50,6 @@ public final class Tutorial {
     return 0;
   }
 
-  /** Die Einstellung hinter einer Frage-Seite (z. B. "profile.share"). */
-  static net.labymod.api.configuration.loader.property.ConfigProperty<Boolean> setting(String id) {
-    var c = FkreisAddon.get().configuration();
-    return switch (id) {
-      case "profile.share" -> c.profile().share();
-      case "stickerBook.share" -> c.stickerBook().share();
-      case "stickerBook.accept" -> c.stickerBook().accept();
-      case "match.participate" -> c.match().participate();
-      case "diary.askOnQuit" -> c.diary().askOnQuit();
-      case "diary.remind" -> c.diary().remind();
-      case "loot.daily" -> c.loot().daily();
-      case "calendar.reminders" -> c.calendar().reminders();
-      case "calendar.cake" -> c.calendar().cake();
-      case "nameTag.showOthers" -> c.nameTag().showOthers();
-      case "coins.enabled" -> c.coins().enabled();
-      default -> null;
-    };
-  }
-
   static int earned() {
     return 2 * Integer.bitCount(Loot.get().tutorialPaid);
   }

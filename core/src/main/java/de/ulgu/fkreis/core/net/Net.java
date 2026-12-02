@@ -357,9 +357,6 @@ public class Net {
         break;
       }
       case "PRF": {
-        if (payload == null || payload.length() > 8000) { // ein Steckbrief ist klein: Riesen-Nachrichten verwerfen
-          break;
-        }
         try {
           String json = new String(Base64.getUrlDecoder().decode(payload), StandardCharsets.UTF_8);
           ProfileData data = GSON.fromJson(json, ProfileData.class);
