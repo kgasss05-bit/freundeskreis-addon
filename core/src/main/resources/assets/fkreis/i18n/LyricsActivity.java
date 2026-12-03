@@ -30,7 +30,11 @@ public class LyricsActivity extends FkActivity {
   private static final float FRAME = 8;
   private static Icon disc;
   private final float[] hover = new float[6];
-  private boolean settings;
+
+  @Override
+  protected String settingsKey() {
+    return "lyrics";
+  }
 
   public LyricsActivity() {
     G.click();
@@ -64,14 +68,6 @@ public class LyricsActivity extends FkActivity {
     }
     float tw = (iw - 3 * 5) / 4F;
     return new float[] {ix + (i - 1) * (tw + 5), py + 102, tw, 30};
-  }
-
-  private float[] gear() {
-    return new float[] {this.px() + this.pw() - FRAME - 8 - 16, this.py() + FRAME + 6, 16, 14};
-  }
-
-  private float[] woodBox(int i) {
-    return new float[] {this.px() + FRAME + 8 + i * 11, this.py() + FRAME + 24, 9, 9};
   }
 
   /** Minecraft-Knopf: grauer Block mit heller Oberkante und dunkler Unterkante. */
@@ -115,25 +111,6 @@ public class LyricsActivity extends FkActivity {
     boolean on = this.m().active();
     boolean cine = this.m().cinematic().isActive();
     NowPlaying np = this.m().engine().nowPlaying();
-
-    // ---- Zahnrad (Einstellungen dieses Menues)
-    float[] g = this.gear();
-    this.hover[5] = G.lerp(this.hover[5], G.in(mx, my, g[0], g[1], g[2], g[3]) ? 1F : 0F, 0.3F);
-    this.mcButton(s, g[0], g[1], g[2], g[3], this.hover[5], 0, 0xFF777777);
-    float gx = g[0] + g[2] / 2F, gy = g[1] + g[3] / 2F;
-    G.rect(s, gx - 1, gy - 5, 2, 10, 0xFFFFFFFF);
-    G.rect(s, gx - 5, gy - 1, 10, 2, 0xFFFFFFFF);
-    G.rect(s, gx - 4, gy - 4, 8, 8, 0xFFFFFFFF);
-    G.rect(s, gx - 2, gy - 2, 4, 4, 0xFF555555);
-
-    // ---- Holzfarben (nur freigeschaltete anklickbar)
-    WoodType[] all = WoodType.values();
-    for (int i = 0; i < all.length; i++) {
-      float[] b = this.woodBox(i);
-      boolean owned = Loot.get().owns("wood:" + all[i].name().toLowerCase(java.util.Locale.ROOT)) || all[i] == wood;
-      G.rect(s, b[0] - 1, b[1] - 1, b[2] + 2, b[3] + 2, all[i] == wood ? 0xFF2A1D0C : G.shade(all[i].plank, 0.5F));
-      G.rect(s, b[0], b[1], b[2], b[3], owned ? all[i].plank : G.mix(all[i].plank, 0xFF303030, 0.7F));
-    }
 
     // ---- Jetzt laeuft: Minecraft-Schallplatte (dreht sich), Titel, Kuenstler, Fortschritt
     float ry = iy + 38;
@@ -237,23 +214,6 @@ public class LyricsActivity extends FkActivity {
       G.centered(s, l, px + pw / 2F, hy, INK_MID, 0.7F, false);
       hy += 9;
     }
-
-    // ---- kleines Einstellungs-Fenster (Menue bleibt offen)
-    if (this.settings) {
-      float sx = g[0] + g[2] - 150, sy = g[1] + g[3] + 4;
-      G.rect(s, sx + 2, sy + 2, 150, 54, 0x60000000);
-      G.rect(s, sx, sy, 150, 54, ROW_BG);
-      G.outline(s, sx, sy, 150, 54, 1, 0xFF7A5A2B);
-      G.text(s, L.t("lyrics.settingsTitle"), sx + 6, sy + 5, INK, 0.85F, false);
-      this.toggle(s, sx + 6, sy + 20, L.t("lyrics.setToast"), this.c().songToast().get());
-      this.toggle(s, sx + 6, sy + 35, L.t("lyrics.setHide"), this.c().hideInMenus().get());
-    }
-  }
-
-  private void toggle(Stack s, float x, float y, String label, boolean v) {
-    G.rect(s, x, y, 10, 10, 0xFF4A3A20);
-    G.rect(s, x + 1, y + 1, 8, 8, v ? 0xFF7EC850 : 0xFFB9A987);
-    G.text(s, label, x + 15, y + 1, INK, 0.75F, false);
   }
 
   private String status() {
@@ -263,42 +223,6 @@ public class LyricsActivity extends FkActivity {
 
   @Override
   protected boolean onClick(float mx, float my, boolean left) {
-    float[] g = this.gear();
-    if (G.in(mx, my, g[0], g[1], g[2], g[3])) {
-      this.settings = !this.settings;
-      G.click();
-      return true;
-    }
-    if (this.settings) {
-      float sx = g[0] + g[2] - 150, sy = g[1] + g[3] + 4;
-      if (G.in(mx, my, sx, sy + 18, 150, 14)) {
-        this.c().songToast().set(!this.c().songToast().get());
-        G.click();
-        return true;
-      }
-      if (G.in(mx, my, sx, sy + 33, 150, 14)) {
-        this.c().hideInMenus().set(!this.c().hideInMenus().get());
-        G.click();
-        return true;
-      }
-      if (G.in(mx, my, sx, sy, 150, 54)) {
-        return true;
-      }
-      this.settings = false;
-    }
-    WoodType[] all = WoodType.values();
-    for (int i = 0; i < all.length; i++) {
-      float[] b = this.woodBox(i);
-      if (G.in(mx, my, b[0], b[1], b[2], b[3])) {
-        if (Loot.get().owns("wood:" + all[i].name().toLowerCase(java.util.Locale.ROOT))) {
-          this.c().wood().set(all[i].name());
-          G.click();
-        } else {
-          G.sound("block.note_block.bass", 0.6F);
-        }
-        return true;
-      }
-    }
     float[] b = this.rect(0);
     if (G.in(mx, my, b[0], b[1], b[2], b[3])) {
       boolean now = !this.c().enabled().get();
@@ -358,11 +282,7 @@ public class LyricsActivity extends FkActivity {
   @Override
   protected boolean onKey(Key key) {
     if (key == Key.ESCAPE) {
-      if (this.settings) {
-        this.settings = false;
-      } else {
-        Screens.close();
-      }
+      Screens.close();
       return true;
     }
     return false;

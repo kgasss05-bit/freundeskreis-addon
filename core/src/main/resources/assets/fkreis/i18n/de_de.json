@@ -1411,6 +1411,24 @@
         },
         "required": "Bitte wähle Ja oder Nein."
       },
+      "gear": {
+        "title": "Einstellungen",
+        "path": "Esc → Mods → Freundeskreis → %s",
+        "k": {
+          "stickerBook": "Sticker-Buch",
+          "notebook": "Notizbuch",
+          "calendar": "Kalender",
+          "profile": "Profil",
+          "nameTag": "Name-Farbe",
+          "coins": "Coins",
+          "diary": "Tagebuch",
+          "lyrics": "Lyrics",
+          "match": "Blockmatch",
+          "loot": "Glücksrad",
+          "shop": "Sticker-Grotte",
+          "vanish": "Ausblenden"
+        }
+      },
       "lyrics": {
         "now": "Jetzt läuft",
         "offNote": "Lyrics sind aus",

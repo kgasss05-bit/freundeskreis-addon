@@ -1411,6 +1411,24 @@
         },
         "required": "Please choose Yes or No."
       },
+      "gear": {
+        "title": "Settings",
+        "path": "Esc → Mods → Freundeskreis → %s",
+        "k": {
+          "stickerBook": "Sticker book",
+          "notebook": "Notebook",
+          "calendar": "Calendar",
+          "profile": "Profile",
+          "nameTag": "Name colour",
+          "coins": "Coins",
+          "diary": "Diary",
+          "lyrics": "Lyrics",
+          "match": "Blockmatch",
+          "loot": "Wheel of fortune",
+          "shop": "Sticker Grotto",
+          "vanish": "Vanish"
+        }
+      },
       "lyrics": {
         "now": "Now playing",
         "offNote": "Lyrics are off",

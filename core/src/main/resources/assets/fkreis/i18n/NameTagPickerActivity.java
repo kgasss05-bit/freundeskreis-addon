@@ -20,6 +20,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class NameTagPickerActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "nameTag";
+  }
+
   private static String choice() {
     return FkreisAddon.get().configuration().nameTag().choice().get();
   }

@@ -26,6 +26,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class StickerShopActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "shop";
+  }
+
   private static final int[] GLOW = {0xFF7CFFB0, 0xFF7CC8FF, 0xFFD59AFF, 0xFFFFE27A};
   private static final int COUNT = 6;
 
