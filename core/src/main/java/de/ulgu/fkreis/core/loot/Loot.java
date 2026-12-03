@@ -130,6 +130,20 @@ public final class Loot {
               l.lastDay = "";
             }
             l.coins = Math.max(0, l.coins);
+            // Nur zum Testen: liegt loot-reset.flag neben der Truhe, werden Start-Farben und Tutorial einmal zurueckgesetzt.
+            try {
+              Path flag = FILE.resolveSibling("loot-reset.flag");
+              if (Files.exists(flag)) {
+                l.owned.removeIf(id -> id.startsWith("col:") || id.startsWith("fx:"));
+                l.starterDone = false;
+                l.tutorialDone = false;
+                l.tutorialPaid = 0;
+                l.save();
+                Files.deleteIfExists(flag);
+              }
+            } catch (Exception ignored) {
+              // Zuruecksetzen ist optional
+            }
             if (!STICKER_SET.equals(l.stickerSet)) { // Mob-Sticker aus der Testphase einmal entfernen
               l.stickerSet = STICKER_SET;
               l.owned.removeIf(id -> id.startsWith("mob:") || id.startsWith("holo:"));

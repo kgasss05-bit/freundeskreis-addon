@@ -73,7 +73,7 @@
         },
         "open": {
           "name": "Open sticker book",
-          "description": "Opens your album.",
+          "description": "Opens your sticker book.",
           "text": "Open"
         },
         "openKeys": {
@@ -251,8 +251,8 @@
           "description": "Ready-made looks: pick one, then press “Apply theme”. Changes colours and animation.",
           "entries": {
             "standard": "Standard",
-            "kati": "Kati",
-            "horst": "Horst",
+            "kati": "KT",
+            "horst": "Holy",
             "axolotl": "Axolotl",
             "regenbogen": "Rainbow",
             "weihnachten": "Christmas",
@@ -419,7 +419,7 @@
       },
       "shop": {
         "name": "Grotto Shop",
-        "description": "Every day four random mob stickers are on offer, the same for all players. You pay with Holy Coins from the daily wheel of fortune, bought stickers go into your sticker book.",
+        "description": "Every day six offers are available, the same for all players: 2 mob stickers, 2 backgrounds and 2 colour buckets. You pay with Holy Coins from the daily wheel of fortune.",
         "open": {
           "name": "Open shop",
           "description": "Opens today's offer.",
@@ -432,7 +432,7 @@
       },
       "nameTag": {
         "name": "Name tag colour",
-        "description": "Colour your name tag. Other addon users on your server can see it, if you want that. Effects are bought in the Grotto Shop (third cave).",
+        "description": "Colour your name tag. Other addon users on your server can see it, if you want that. Colour buckets are bought in the Grotto Shop.",
         "share": {
           "name": "Show my colour to others",
           "description": "Other addon users on your server see your name tag in your colour. Off by default – nothing is sent until you turn it on."
@@ -1030,7 +1030,7 @@
         "colors": "Colour buckets",
         "effects": "Effect buckets",
         "none": "No colour buckets yet – buy some in the shop",
-        "shop": "To the colour bucket shop",
+        "shop": "To the Grotto Shop",
         "worn": "worn",
         "take": "Take off",
         "wear": "Wear",
@@ -1216,7 +1216,7 @@
         },
         "p12": {
           "title": "Mob & holo stickers",
-          "text": "Besides player heads there are mob stickers. You don't get them as gifts – you buy them in the Grotto Shop. The rarer the mob, the pricier: 25, 50, 75 or 100 Holy-Coins.\nHolo stickers are extra special: they shimmer in every colour and cost double. With luck you can also win one on the wheel.\n> “Others may view my sticker book” shows your album to everyone who gave you a sticker."
+          "text": "Besides player heads there are mob stickers. You don't get them as gifts – you buy them in the Grotto Shop. The rarer the mob, the pricier: 25, 50, 75 or 100 Holy-Coins.\nHolo stickers are extra special: they shimmer in every colour and cost double. With luck you can also win one on the wheel.\n> “Others may view my sticker book” shows your sticker book to everyone who gave you a sticker."
         },
         "p13": {
           "title": "The notebook shelf",

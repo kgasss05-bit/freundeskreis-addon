@@ -73,7 +73,7 @@
         },
         "open": {
           "name": "Sammelbuch öffnen",
-          "description": "Öffnet dein Album.",
+          "description": "Öffnet dein Sammelbuch.",
           "text": "Öffnen"
         },
         "openKeys": {
@@ -82,7 +82,7 @@
         },
         "share": {
           "name": "Andere dürfen mein Sammelbuch ansehen",
-          "description": "Wer dir einen Sticker gegeben hat, kann dein Stickerbuch öffnen und sehen, welche Sticker du hast. Übertragen werden nur Kopf, Name und Datum. Standardmäßig aus."
+          "description": "Wer dir einen Sticker gegeben hat, kann dein Sammelbuch öffnen und sehen, welche Sticker du hast. Übertragen werden nur Kopf, Name und Datum. Standardmäßig aus."
         }
       },
       "notebook": {
@@ -251,8 +251,8 @@
           "description": "Fertige Looks: wählen und dann „Theme anwenden“ drücken. Ändert Farben und Animation.",
           "entries": {
             "standard": "Standard",
-            "kati": "Kati",
-            "horst": "Horst",
+            "kati": "KT",
+            "horst": "Holy",
             "axolotl": "Axolotl",
             "regenbogen": "Regenbogen",
             "weihnachten": "Weihnachten",
@@ -419,7 +419,7 @@
       },
       "shop": {
         "name": "Grotten-Shop",
-        "description": "Jeden Tag stehen vier zufällige Mob-Sticker im Angebot, für alle Spieler dieselben. Bezahlt wird mit Holy-Coins vom täglichen Glücksrad, gekaufte Sticker landen in deinem Sammelbuch.",
+        "description": "Jeden Tag stehen sechs Angebote bereit, für alle Spieler dieselben: 2 Mob-Sticker, 2 Hintergründe und 2 Farbeimer. Bezahlt wird mit Holy-Coins vom täglichen Glücksrad.",
         "open": {
           "name": "Laden öffnen",
           "description": "Öffnet das Angebot von heute.",
@@ -432,7 +432,7 @@
       },
       "nameTag": {
         "name": "Name-Tag-Farbe",
-        "description": "Färbe deinen Name-Tag. Andere Addon-Nutzer auf deinem Server sehen ihn so, wenn du das möchtest. Effekte kaufst du im Grotten-Shop (dritte Höhle).",
+        "description": "Färbe deinen Name-Tag. Andere Addon-Nutzer auf deinem Server sehen ihn so, wenn du das möchtest. Farbeimer kaufst du im Grotten-Shop.",
         "share": {
           "name": "Meine Farbe anderen zeigen",
           "description": "Andere Addon-Nutzer auf deinem Server sehen deinen Name-Tag in deiner Farbe. Standardmäßig aus – es wird nichts gesendet, bis du es einschaltest."
@@ -1030,7 +1030,7 @@
         "colors": "Farbeimer",
         "effects": "Effekt-Eimer",
         "none": "Noch keine Farbeimer – im Shop kaufen",
-        "shop": "Zum Farbeimer-Shop",
+        "shop": "Zum Grotten-Shop",
         "worn": "getragen",
         "take": "Ablegen",
         "wear": "Anlegen",
@@ -1216,7 +1216,7 @@
         },
         "p12": {
           "title": "Mob-Sticker & Holo-Sticker",
-          "text": "Neben Spielerköpfen gibt es Mob-Sticker. Die bekommst du nicht geschenkt, sondern kaufst sie im Grotten-Shop. Je seltener der Mob, desto teurer: 25, 50, 75 oder 100 Holy-Coins.\nGanz besonders sind Holo-Sticker: sie schimmern in allen Farben und kosten das Doppelte. Mit Glück gewinnst du einen auch am Glücksrad.\n> Mit „Andere dürfen mein Sammelbuch ansehen“ zeigst du dein Album allen, die dir einen Sticker gegeben haben."
+          "text": "Neben Spielerköpfen gibt es Mob-Sticker. Die bekommst du nicht geschenkt, sondern kaufst sie im Grotten-Shop. Je seltener der Mob, desto teurer: 25, 50, 75 oder 100 Holy-Coins.\nGanz besonders sind Holo-Sticker: sie schimmern in allen Farben und kosten das Doppelte. Mit Glück gewinnst du einen auch am Glücksrad.\n> Mit „Andere dürfen mein Sammelbuch ansehen“ zeigst du dein Sammelbuch allen, die dir einen Sticker gegeben haben."
         },
         "p13": {
           "title": "Das Notizbuch-Regal",
