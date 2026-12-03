@@ -28,8 +28,20 @@ public class WoodPickerActivity extends FkActivity {
     this.profile = profile;
   }
 
+  /** true: waehlt den Holzrahmen des Lyrics-Menues. */
+  private boolean lyrics;
+
+  public static WoodPickerActivity forLyrics() {
+    WoodPickerActivity a = new WoodPickerActivity(false, false);
+    a.lyrics = true;
+    return a;
+  }
+
   private net.labymod.api.configuration.loader.property.ConfigProperty<String> target() {
     var c = FkreisAddon.get().configuration();
+    if (this.lyrics) {
+      return c.lyrics().wood();
+    }
     return this.profile ? c.profile().wood() : c.notebook().wood();
   }
 

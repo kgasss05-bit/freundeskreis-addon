@@ -22,6 +22,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class CalendarActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "calendar";
+  }
+
 
   private YearMonth month = YearMonth.now();
   private List<Birthdays.Entry> list = new ArrayList<>();

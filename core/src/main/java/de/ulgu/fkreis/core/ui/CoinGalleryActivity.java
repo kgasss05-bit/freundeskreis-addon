@@ -13,6 +13,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class CoinGalleryActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "coins";
+  }
+
   private final float[] hover = new float[Coins.COUNT];
 
   @Override

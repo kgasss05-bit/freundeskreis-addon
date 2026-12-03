@@ -23,6 +23,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class StickerBookActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "stickerBook";
+  }
+
   private static final int PER_PAGE = 9;
   private static final int PER_SPREAD = 18;
   private static final int COVER = 0xFF7A3E1F;

@@ -19,6 +19,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class NotebookActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "notebook";
+  }
+
   private static final int COLS = 5;
   private static final int PER = 5;
   private static final int MIN_ROWS = 4;

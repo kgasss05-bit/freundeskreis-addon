@@ -20,6 +20,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class ProfileScrollActivity extends FkActivity implements Net.ProfileListener {
 
+  @Override
+  protected String settingsKey() {
+    return "profile";
+  }
+
   private final UUID uuid;
   private final String playerName;
   private Net.Result result = Net.Result.LOADING;

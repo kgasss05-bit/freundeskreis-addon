@@ -33,12 +33,43 @@ public abstract class FkActivity extends Activity {
     de.ulgu.fkreis.core.gfx.Cv.begin(context, context.stack());
     try {
       this.draw(context.stack(), mx, my);
+      this.drawGear(context.stack(), mx, my);
     } finally {
       de.ulgu.fkreis.core.gfx.Cv.end();
     }
   }
 
   protected abstract void draw(Stack s, float mx, float my);
+
+  /** Name der Einstellungsseite dieses Menues (null = kein Zahnrad). */
+  protected String settingsKey() {
+    return null;
+  }
+
+  private float[] gearBox() {
+    return new float[] {this.x + this.w - 30, this.y + 12, 18, 18};
+  }
+
+  /** Kleines Zahnrad oben rechts: oeffnet die Einstellungen genau dieses Menues. */
+  private void drawGear(Stack s, float mx, float my) {
+    if (this.settingsKey() == null) {
+      return;
+    }
+    float[] g = this.gearBox();
+    boolean over = de.ulgu.fkreis.core.gfx.G.in(mx, my, g[0], g[1], g[2], g[3]);
+    de.ulgu.fkreis.core.gfx.G.rect(s, g[0], g[1] + 2, g[2], g[3], 0xFF222222);
+    int fill = over ? 0xFF7D8CB9 : 0xFF777777;
+    de.ulgu.fkreis.core.gfx.G.rect(s, g[0], g[1], g[2], g[3], fill);
+    de.ulgu.fkreis.core.gfx.G.rect(s, g[0], g[1], g[2], 2, 0xFFB8B8B8);
+    de.ulgu.fkreis.core.gfx.G.rect(s, g[0], g[1], 2, g[3], 0xFFB8B8B8);
+    de.ulgu.fkreis.core.gfx.G.rect(s, g[0], g[1] + g[3] - 2, g[2], 2, 0xFF3B3B3B);
+    de.ulgu.fkreis.core.gfx.G.rect(s, g[0] + g[2] - 2, g[1], 2, g[3], 0xFF3B3B3B);
+    float cx = g[0] + g[2] / 2F, cy = g[1] + g[3] / 2F;
+    de.ulgu.fkreis.core.gfx.G.rect(s, cx - 1, cy - 6, 2, 12, 0xFFFFFFFF);
+    de.ulgu.fkreis.core.gfx.G.rect(s, cx - 6, cy - 1, 12, 2, 0xFFFFFFFF);
+    de.ulgu.fkreis.core.gfx.G.rect(s, cx - 5, cy - 5, 10, 10, 0xFFFFFFFF);
+    de.ulgu.fkreis.core.gfx.G.rect(s, cx - 2, cy - 2, 4, 4, 0xFF555555);
+  }
 
   protected float age() {
     return (System.currentTimeMillis() - this.openedAt) / 1000F;
@@ -70,6 +101,13 @@ public abstract class FkActivity extends Activity {
 
   @Override
   public boolean mouseClicked(MutableMouse mouse, MouseButton mouseButton) {
+    if (this.settingsKey() != null && mouseButton == MouseButton.LEFT) {
+      float[] g = this.gearBox();
+      if (de.ulgu.fkreis.core.gfx.G.in((float) mouse.getX(), (float) mouse.getY(), g[0], g[1], g[2], g[3])) {
+        de.ulgu.fkreis.core.ui.SettingsLink.open(this.settingsKey());
+        return true;
+      }
+    }
     if (this.onClick((float) mouse.getX(), (float) mouse.getY(), mouseButton == MouseButton.LEFT)) {
       return true;
     }
