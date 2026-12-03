@@ -43,7 +43,20 @@ public abstract class FkActivity extends Activity {
 
   /** Name der Einstellungsseite dieses Menues (null = kein Zahnrad). */
   protected String settingsKey() {
-    return null;
+    switch (this.getClass().getSimpleName()) {
+      case "StickerBookActivity": return "stickerBook";
+      case "NotebookActivity": return "notebook";
+      case "CalendarActivity": return "calendar";
+      case "ProfileScrollActivity": return "profile";
+      case "NameTagPickerActivity": return "nameTag";
+      case "CoinGalleryActivity": return "coins";
+      case "DiaryActivity": return "diary";
+      case "LyricsActivity": return "lyrics";
+      case "MatchActivity": return "match";
+      case "LootActivity": return "loot";
+      case "StickerShopActivity": return "shop";
+      default: return null;
+    }
   }
 
   private float[] gearBox() {
