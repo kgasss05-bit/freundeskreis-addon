@@ -111,6 +111,20 @@ public class LyricsSettings extends Config {
 
   // ---------------- Getter ----------------
 
+  /** Holzart des Menue-Rahmens (WoodType-Name). */
+  private final ConfigProperty<String> wood = new ConfigProperty<>("OAK");
+
+  @MethodOrder(after = "songToast")
+  @net.labymod.api.configuration.loader.annotation.IntroducedIn(namespace = "fkreis", value = "3.0.0")
+  @net.labymod.api.client.gui.screen.widget.widgets.activity.settings.ActivitySettingWidget.ActivitySetting
+  public net.labymod.api.client.gui.screen.activity.Activity woodPicker() {
+    return de.ulgu.fkreis.core.ui.WoodPickerActivity.forLyrics();
+  }
+
+  public ConfigProperty<String> wood() {
+    return this.wood;
+  }
+
   public ConfigProperty<Boolean> enabled() {
     return this.enabled;
   }
