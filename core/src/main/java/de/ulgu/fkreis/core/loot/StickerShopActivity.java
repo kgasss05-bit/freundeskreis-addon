@@ -26,6 +26,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class StickerShopActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "shop";
+  }
+
   private static final int[] GLOW = {0xFF7CFFB0, 0xFF7CC8FF, 0xFFD59AFF, 0xFFFFE27A};
   private static final int COUNT = 6;
 
@@ -202,8 +207,11 @@ public class StickerShopActivity extends FkActivity {
       }
     }
     LocalDateTime t = LocalDateTime.now();
-    long min = Duration.between(t, t.toLocalDate().plusDays(1).atStartOfDay()).toMinutes();
-    G.centered(s, L.t("loot.next", String.format("%02d:%02d", min / 60, min % 60)), this.x + this.w / 2F, this.y + this.h - 11, 0xFFC9BCE6, 0.8F, true);
+    long sec = Math.max(0, Duration.between(t, t.toLocalDate().plusDays(1).atStartOfDay()).getSeconds());
+    String left = sec >= 3600 ? (sec / 3600) + " " + L.t("loot.unitH") + " " + (sec % 3600 / 60) + " " + L.t("loot.unitM")
+        : sec >= 60 ? (sec / 60) + " " + L.t("loot.unitM") + " " + (sec % 60) + " " + L.t("loot.unitS")
+        : sec + " " + L.t("loot.unitS");
+    G.centered(s, L.t("loot.next", left), this.x + this.w / 2F, this.y + this.h - 11, 0xFFC9BCE6, 0.8F, true);
     this.grotto.veil(s, this.x, this.y, this.w, this.h);
   }
 

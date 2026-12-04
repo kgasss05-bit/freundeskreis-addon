@@ -21,6 +21,11 @@ import net.labymod.api.client.resources.ResourceLocation;
 @AutoActivity
 public class MatchActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "match";
+  }
+
   /** Farbwelten: Hintergrund oben/unten, Karte, Akzent, dunkler Akzent, Text, blasser Text, Knopf, Knopf unter der Maus. */
   private static final String[] THEMES = {"pink", "blue", "mint", "lilac", "classic", "peach", "lemon"};
   private static final int[][] COLORS = {

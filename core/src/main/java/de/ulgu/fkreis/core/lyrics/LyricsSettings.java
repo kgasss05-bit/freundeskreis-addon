@@ -121,6 +121,14 @@ public class LyricsSettings extends Config {
     return de.ulgu.fkreis.core.ui.WoodPickerActivity.forLyrics();
   }
 
+  /** Hoer-Statistik (Woche / Gesamt) als kleines Menue in den Einstellungen. */
+  @MethodOrder(after = "woodPicker")
+  @net.labymod.api.configuration.loader.annotation.IntroducedIn(namespace = "fkreis", value = "3.1.0")
+  @net.labymod.api.client.gui.screen.widget.widgets.activity.settings.ActivitySettingWidget.ActivitySetting
+  public net.labymod.api.client.gui.screen.activity.Activity statsMenu() {
+    return new de.ulgu.fkreis.core.lyrics.stats.StatsActivity();
+  }
+
   public ConfigProperty<String> wood() {
     return this.wood;
   }

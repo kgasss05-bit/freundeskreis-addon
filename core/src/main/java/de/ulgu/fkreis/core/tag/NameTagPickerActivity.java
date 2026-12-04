@@ -20,8 +20,10 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class NameTagPickerActivity extends FkActivity {
 
-  private int scroll;
-  private int maxScroll;
+  @Override
+  protected String settingsKey() {
+    return "nameTag";
+  }
 
   private static String choice() {
     return FkreisAddon.get().configuration().nameTag().choice().get();
@@ -62,23 +64,190 @@ public class NameTagPickerActivity extends FkActivity {
     paintName(s, text, choice, cx - G.width(text) * scale / 2F, y, scale, now);
   }
 
-  private static int ownedColors() {
-    int n = 0;
+  // ------------------------------------------------------------------ Fass-Raeder
+
+  private static final float BW = 56F;      // Fass-Breite
+  private static final float SP = 46F;      // Abstand der Eimer
+  private static final float GRIP = 12F;    // Griffleiste neben dem Fass
+  private static final float U = 2.5F;      // Pixelgroesse der Eimer (16 x 16)
+
+  /** Drehstand beider Raeder in Eimer-Einheiten (0 = Farben, 1 = Effekte). */
+  private final float[] pos = new float[2];
+  private final int[] lastTick = new int[2];
+  private int dragWheel = -1;
+  private float dragLastY;
+  /** Aufgenommener Eimer: -1 = keiner, 0 = Farbe, 1 = Effekt. */
+  private int heldKind = -1;
+  private String heldChoice = "";
+  private long appliedAt;
+
+  private List<Integer> colorIds() {
+    List<Integer> out = new ArrayList<>();
     for (int i = 0; i < NameFx.COLORS.length; i++) {
       if (Loot.get().owns("col:" + i)) {
-        n++;
+        out.add(i);
       }
     }
-    return n;
+    return out;
   }
 
-  /** Reihen fuer die einfarbigen Eimer (acht pro Reihe, mindestens zwei, damit sich das Layout nicht staendig verschiebt). */
-  private static int colorRows() {
-    return Math.max(2, (ownedColors() + 7) / 8);
+  private String choiceAt(int wheel, int idx) {
+    return wheel == 0 ? NameFx.solid(NameFx.COLORS[this.colorIds().get(idx)]) : NameFx.effect(this.owned().get(idx));
   }
 
-  private float swatch() {
-    return Math.max(14F, Math.min(24F, (this.w - 60F) / 8F - 4F));
+  private int count(int wheel) {
+    return wheel == 0 ? this.colorIds().size() : this.owned().size();
+  }
+
+  private float panelW() {
+    return Math.min(340F, this.w - 20F);
+  }
+
+  private float panelH() {
+    return Math.min(300F, this.h - 16F);
+  }
+
+  private float panelX() {
+    return this.x + (this.w - this.panelW()) / 2F;
+  }
+
+  private float panelY() {
+    return this.y + (this.h - this.panelH()) / 2F;
+  }
+
+  private float[] nameBox() {
+    float f = 8F;
+    return new float[] {this.panelX() + f + 8, this.panelY() + f + 20, this.panelW() - 2 * f - 16, 38};
+  }
+
+  private float barrelX(int wheel) {
+    float f = 8F, iw = this.panelW() - 2 * f;
+    return this.panelX() + f + iw * (wheel == 0 ? 0.27F : 0.73F);
+  }
+
+  private float barrelTop() {
+    return this.nameBox()[1] + 38 + 18;
+  }
+
+  private float barrelH() {
+    return this.panelY() + this.panelH() - 8F - 30F - this.barrelTop();
+  }
+
+  private float winTop() {
+    return this.barrelTop() + 14;
+  }
+
+  private float winH() {
+    return this.barrelH() - 28;
+  }
+
+  /** Mitte eines Eimers im Fenster, Groesse 0..1 (waechst aus dem Schlitz heraus). */
+  private float[] slot(int wheel, int i, int k) {
+    int n = this.count(wheel);
+    float d = i - this.pos[wheel];
+    d -= n * (float) Math.floor((d + n / 2F) / n);
+    d += k * n;
+    float cy = this.winTop() + this.winH() / 2F + d * SP;
+    float edge = this.winH() / 2F - Math.abs(d * SP);
+    float f = Math.max(0F, Math.min(1F, edge / (SP * 0.45F)));
+    return new float[] {this.barrelX(wheel), cy, f};
+  }
+
+  private float[] grip(int wheel, int side) {
+    float bx = this.barrelX(wheel);
+    return new float[] {side == 0 ? bx - BW / 2F - GRIP - 2 : bx + BW / 2F + 2, this.barrelTop(), GRIP, this.barrelH()};
+  }
+
+  private void drawBarrel(Stack s, int wheel, long now, float mx, float my) {
+    float bx = this.barrelX(wheel) - BW / 2F, top = this.barrelTop(), bh = this.barrelH();
+    // Holzdauben
+    for (int k = 0; k < 4; k++) {
+      float sx = bx + k * BW / 4F;
+      G.rect(s, sx, top, BW / 4F, bh, k % 2 == 0 ? 0xFF8A5E2C : 0xFF7A5124);
+      G.rect(s, sx, top, 1, bh, 0x40000000);
+      G.rect(s, sx + 3, top, 2, bh, 0x14FFFFFF);
+    }
+    G.rect(s, bx, top, 3, bh, 0xFF2A1D0D);
+    G.rect(s, bx + BW - 3, top, 3, bh, 0xFF2A1D0D);
+    // Eisenbaender
+    for (float by : new float[] {top + 4, top + bh - 10}) {
+      G.rect(s, bx - 2, by, BW + 4, 6, 0xFF4A4A4F);
+      G.rect(s, bx - 2, by, BW + 4, 1, 0xFF8A8A92);
+    }
+    // Fenster
+    G.rect(s, bx + 3, this.winTop(), BW - 6, this.winH(), 0xFF14100A);
+    // Griffleisten links und rechts, gleich lang wie das Fass; die Kerben laufen beim Drehen mit
+    for (int side = 0; side < 2; side++) {
+      float[] g = this.grip(wheel, side);
+      boolean over = G.in(mx, my, g[0], g[1], g[2], g[3]) || this.dragWheel == wheel;
+      G.rect(s, g[0], g[1], g[2], g[3], over ? 0xFF6E4A22 : 0xFF5A3D1C);
+      G.rect(s, g[0], g[1], g[2], 2, 0xFF2A1D0D);
+      G.rect(s, g[0], g[1] + g[3] - 2, g[2], 2, 0xFF2A1D0D);
+      float off = ((this.pos[wheel] * SP) % 12F + 12F) % 12F;
+      for (float yy = g[1] + 4 + off; yy < g[1] + g[3] - 6; yy += 12F) {
+        G.rect(s, g[0] + 2, yy, g[2] - 4, 3, 0xFFC9A363);
+        G.rect(s, g[0] + 2, yy + 3, g[2] - 4, 1, 0xFF2A1D0D);
+      }
+    }
+    // Eimer (hinten nach vorne ist egal: sie liegen nie uebereinander)
+    int n = this.count(wheel);
+    String cur = choice();
+    for (int i = 0; i < n; i++) {
+      for (int k = -1; k <= 1; k++) {
+        float[] sl = this.slot(wheel, i, k);
+        if (sl[2] <= 0.05F) {
+          continue;
+        }
+        String c = this.choiceAt(wheel, i);
+        float u = U * sl[2], size = 16 * u;
+        if (c.equals(cur)) {
+          G.rect(s, sl[0] - size / 2F - 2, sl[1] - size / 2F - 2, size + 4, size + 4, 0x66F2C94C);
+        }
+        Bucket.draw(s, sl[0] - size / 2F, sl[1] - size / 2F, u, c, i, now);
+        if (wheel == 1 && sl[2] > 0.9F && Math.abs(sl[1] - (this.winTop() + this.winH() / 2F)) < SP / 2F) {
+          String label = L.raw("fkreis.ui.fx." + c.substring(2));
+          G.centered(s, G.fit(label, BW + 20, 0.7F), sl[0], sl[1] + size / 2F + 1, 0xFFFFFFFF, 0.7F, true);
+        }
+      }
+    }
+    // Schlitze oben und unten, aus denen die Eimer kommen
+    for (float sy : new float[] {this.winTop() - 8, this.winTop() + this.winH() - 2}) {
+      G.rect(s, bx - 2, sy, BW + 4, 10, 0xFF3A3A40);
+      G.rect(s, bx + 3, sy + 3, BW - 6, 4, 0xFF0A0805);
+      G.rect(s, bx - 2, sy, BW + 4, 2, 0xFF8A8A92);
+    }
+    if (n == 0) {
+      float cy = this.winTop() + this.winH() / 2F;
+      int k = 0;
+      for (String l : G.wrap(L.t("nametag.none"), BW - 4, 0.65F)) {
+        G.centered(s, l, bx + BW / 2F, cy - 16 + k * 8, 0xFFB8A888, 0.65F, false);
+        k++;
+      }
+    }
+    // Ticken, wenn ein Eimer vorbeikommt
+    int r = Math.round(this.pos[wheel]);
+    if (r != this.lastTick[wheel]) {
+      this.lastTick[wheel] = r;
+      G.sound("block.note_block.hat", 2F);
+    }
+  }
+
+  private void mcButton(Stack s, float x, float y, float w, float h, boolean over, int base) {
+    int fill = over ? G.mix(base, 0xFF7D8CB9, 0.8F) : base;
+    G.rect(s, x, y + 2, w, h, 0xFF222222);
+    G.rect(s, x, y, w, h, fill);
+    G.rect(s, x, y, w, 2, G.shade(fill, 1.45F));
+    G.rect(s, x, y, 2, h, G.shade(fill, 1.45F));
+    G.rect(s, x, y + h - 2, w, 2, G.shade(fill, 0.45F));
+    G.rect(s, x + w - 2, y, 2, h, G.shade(fill, 0.45F));
+  }
+
+  private float[] shopBtn() {
+    return new float[] {this.panelX() + this.panelW() / 2F + 4, this.panelY() + this.panelH() - 8F - 24F, this.panelW() / 2F - 20, 18};
+  }
+
+  private float[] clearBtn() {
+    return new float[] {this.panelX() + 16, this.panelY() + this.panelH() - 8F - 24F, this.panelW() / 2F - 20, 18};
   }
 
   @Override
@@ -87,61 +256,70 @@ public class NameTagPickerActivity extends FkActivity {
     String cur = choice();
     G.rect(s, this.x, this.y, this.w, this.h, 0xF0151926);
     this.header(s, L.raw("fkreis.settings.nameTag.picker.name"), mx, my);
-    float cx = this.x + this.w / 2F, top = this.y + 44;
-    // Vorschau
-    G.rect(s, cx - 120, top, 240, 34, 0xFF0E1018);
-    G.outline(s, cx - 120, top, 240, 34, 1, 0xFF3A4152);
-    paintNameCentered(s, name(), cur, cx, top + 9, 2F, now);
-    top += 44;
-    // freie Farben
-    G.text(s, L.t("nametag.colors"), this.x + 30, top, 0xFFB8BCC8, 0.9F, false);
-    top += 12;
-    float sw = this.swatch(), gap = 4F, rowW = 8 * (sw + gap) - gap, x0 = cx - rowW / 2F;
-    int slot = 0;
-    for (int i = 0; i < NameFx.COLORS.length; i++) {
-      if (!Loot.get().owns("col:" + i)) {
-        continue;
+    float px = this.panelX(), py = this.panelY(), pw = this.panelW(), ph = this.panelH();
+    de.ulgu.fkreis.core.data.WoodType wood = de.ulgu.fkreis.core.data.WoodType.parse(FkreisAddon.get().configuration().profile().wood().get());
+    G.rect(s, px + 3, py + 4, pw, ph, 0x60000000);
+    G.planks(s, px, py, pw, ph, wood.plank, 5);
+    int edge = G.shade(wood.plank, 0.45F);
+    G.outline(s, px, py, pw, ph, 1, edge);
+    G.rect(s, px + 8 - 1, py + 8 - 1, pw - 14, ph - 14, edge);
+    G.rect(s, px + 8, py + 8, pw - 16, ph - 16, 0xFF3A2C1A);
+    float n = 3F;
+    for (float[] p : new float[][] {{px + n, py + n}, {px + pw - n - 2, py + n}, {px + n, py + ph - n - 2}, {px + pw - n - 2, py + ph - n - 2}}) {
+      G.rect(s, p[0], p[1], 2, 2, 0xFFB4B4B4);
+      G.rect(s, p[0] + 1, p[1] + 1, 1, 1, 0xFF5A5A5A);
+    }
+    G.centered(s, L.raw("fkreis.settings.nameTag.picker.name"), px + pw / 2F, py + 12, 0xFFFFFFFF, 1.1F, true);
+
+    // Name im Pixelrahmen
+    float[] nb = this.nameBox();
+    boolean target = this.heldKind >= 0 && G.in(mx, my, nb[0], nb[1] - 10, nb[2], nb[3] + 20);
+    G.rect(s, nb[0] - 4, nb[1] - 4, nb[2] + 8, nb[3] + 8, 0xFF1A1208);
+    G.rect(s, nb[0] - 2, nb[1] - 2, nb[2] + 4, nb[3] + 4, 0xFFC39A58);
+    G.rect(s, nb[0], nb[1], nb[2], nb[3], 0xFF2A2F3D);
+    for (float xx = nb[0]; xx < nb[0] + nb[2]; xx += 8) {
+      for (float yy = nb[1]; yy < nb[1] + nb[3]; yy += 8) {
+        if (((int) ((xx - nb[0]) / 8) + (int) ((yy - nb[1]) / 8)) % 2 == 0) {
+          G.rect(s, xx, yy, 4, 4, 0xFF343A4E);
+        }
       }
-      float px = x0 + (slot % 8) * (sw + gap), py = top + (slot / 8) * (sw + gap);
-      slot++;
-      String c = NameFx.solid(NameFx.COLORS[i]);
-      boolean over = G.in(mx, my, px, py, sw, sw), on = c.equals(cur);
-      G.rect(s, px - 1, py - 1, sw + 2, sw + 2, on ? 0xFFF2C94C : over ? 0xFFFFFFFF : 0xFF000000);
-      G.rect(s, px, py, sw, sw, 0xFF000000 | NameFx.COLORS[i]);
     }
-    if (slot == 0) {
-      G.centered(s, L.t("nametag.none"), cx, top + 4, 0xFF8A90A0, 0.9F, false);
+    for (float[] c : new float[][] {{nb[0] - 4, nb[1] - 4}, {nb[0] + nb[2] - 4, nb[1] - 4}, {nb[0] - 4, nb[1] + nb[3] - 4}, {nb[0] + nb[2] - 4, nb[1] + nb[3] - 4}}) {
+      G.rect(s, c[0], c[1], 8, 8, 0xFFD8D8DE);
+      G.rect(s, c[0] + 4, c[1] + 4, 4, 4, 0xFF6A6A72);
     }
-    top += colorRows() * (sw + gap) + 4;
-    // gekaufte Effekte
-    G.text(s, L.t("nametag.effects"), this.x + 30, top, 0xFFB8BCC8, 0.9F, false);
-    top += 12;
-    List<Integer> mine = this.owned();
-    float tw = (this.w - 60F - 12F) / 3F, th = 20F, bottom = this.y + this.h - 36F;
-    int rows = Math.max(1, (int) ((bottom - top) / (th + 4F)));
-    this.maxScroll = Math.max(0, (mine.size() + 2) / 3 - rows);
-    this.scroll = Math.max(0, Math.min(this.maxScroll, this.scroll));
-    if (mine.isEmpty()) {
-      G.centered(s, L.t("nametag.noneEffects"), cx, top + 8, 0xFF8A90A0, 0.9F, false);
+    if (target) {
+      G.dashed(s, nb[0] - 4, nb[1] - 4, nb[2] + 8, nb[3] + 8, 0xFFFFFFFF);
     }
-    for (int k = this.scroll * 3; k < mine.size() && k < (this.scroll + rows) * 3; k++) {
-      int id = mine.get(k);
-      float px = this.x + 30 + (k % 3) * (tw + 6), py = top + (k / 3 - this.scroll) * (th + 4);
-      String c = NameFx.effect(id);
-      boolean over = G.in(mx, my, px, py, tw, th), on = c.equals(cur);
-      G.rect(s, px - 1, py - 1, tw + 2, th + 2, on ? 0xFFF2C94C : over ? 0xFFFFFFFF : 0xFF2A3040);
-      G.rect(s, px, py, tw, th, 0xFF0E1018);
-      paintNameCentered(s, G.fit(name(), tw - 8, 1F), c, px + tw / 2F, py + 6, 1F, now);
+    float bump = Math.max(0F, 1F - (now - this.appliedAt) / 500F);
+    paintNameCentered(s, name(), cur, nb[0] + nb[2] / 2F, nb[1] + 11 - bump * 4F, 2F, now);
+
+    // Beschriftung + Fass-Raeder
+    for (int wh = 0; wh < 2; wh++) {
+      G.centered(s, L.t(wh == 0 ? "nametag.colors" : "nametag.effects"), this.barrelX(wh), this.barrelTop() - 10, 0xFFF0D9A0, 0.85F, true);
+      if (this.dragWheel != wh) {
+        float t = Math.round(this.pos[wh]);
+        this.pos[wh] += (t - this.pos[wh]) * 0.22F;
+      }
+      this.drawBarrel(s, wh, now, mx, my);
     }
-    if (this.maxScroll > 0) {
-      G.text(s, "▲▼ " + (this.scroll + 1) + "/" + (this.maxScroll + 1), this.x + this.w - 70, top - 12, 0xFF8A90A0, 0.8F, false);
+    // aufgenommener Eimer folgt der Maus
+    if (this.heldKind >= 0) {
+      Bucket.draw(s, mx - 20, my - 20, 2.5F, this.heldChoice, 0, now);
     }
-    // unten: Shop-Knopf
-    float bx = cx - 90, by = this.y + this.h - 28;
-    boolean over = G.in(mx, my, bx, by, 180, 18);
-    G.rect(s, bx, by, 180, 18, over ? 0xFFFFE08A : 0xFFF2C94C);
-    G.rect(s, bx, by + 16, 180, 2, 0xFF8A6A10);
-    G.centered(s, L.t("nametag.shop"), cx, by + 5, 0xFF1A1400, 0.95F, false);
+    // Hinweis: nur beim allerersten Mal
+    if (!Loot.get().barrelHint) {
+      for (String l : G.wrap(L.t("nametag.dragHint"), pw - 30, 0.65F)) {
+        G.centered(s, l, px + pw / 2F, this.barrelTop() + this.barrelH() + 2, 0xFFD7C79C, 0.65F, false);
+        break;
+      }
+    }
+    // unten: Keine Farbe + Shop
+    float[] cb = this.clearBtn(), sb = this.shopBtn();
+    this.mcButton(s, cb[0], cb[1], cb[2], cb[3], G.in(mx, my, cb[0], cb[1], cb[2], cb[3]), 0xFF777777);
+    G.centered(s, L.t("nametag.clear"), cb[0] + cb[2] / 2F, cb[1] + 5, 0xFFFFFFFF, 0.8F, true);
+    this.mcButton(s, sb[0], sb[1], sb[2], sb[3], G.in(mx, my, sb[0], sb[1], sb[2], sb[3]), 0xFF8A6A10);
+    G.centered(s, L.t("nametag.shop"), sb[0] + sb[2] / 2F, sb[1] + 5, 0xFFFFF0B0, 0.8F, true);
     if (this.starterVisible()) {
       this.drawStarter(s, mx, my, now);
     }
@@ -396,44 +574,82 @@ public class NameTagPickerActivity extends FkActivity {
       Screens.close();
       return true;
     }
-    String cur = choice();
-    float cx = this.x + this.w / 2F, top = this.y + 44 + 44 + 12;
-    float sw = this.swatch(), gap = 4F, rowW = 8 * (sw + gap) - gap, x0 = cx - rowW / 2F;
-    int slot = 0;
-    for (int i = 0; i < NameFx.COLORS.length; i++) {
-      if (!Loot.get().owns("col:" + i)) {
-        continue;
+    for (int wh = 0; wh < 2; wh++) {
+      for (int side = 0; side < 2; side++) {
+        float[] g = this.grip(wh, side);
+        if (G.in(mx, my, g[0], g[1], g[2], g[3])) {
+          this.dragWheel = wh;
+          this.dragLastY = my;
+          this.hint();
+          return true;
+        }
       }
-      float px = x0 + (slot % 8) * (sw + gap), py = top + (slot / 8) * (sw + gap);
-      slot++;
-      if (G.in(mx, my, px, py, sw, sw)) {
-        String c = NameFx.solid(NameFx.COLORS[i]);
-        set(c.equals(cur) ? "" : c);
-        return true;
-      }
-    }
-    top += colorRows() * (sw + gap) + 4 + 12;
-    List<Integer> mine = this.owned();
-    float tw = (this.w - 60F - 12F) / 3F, th = 20F, bottom = this.y + this.h - 36F;
-    int rows = Math.max(1, (int) ((bottom - top) / (th + 4F)));
-    for (int k = this.scroll * 3; k < mine.size() && k < (this.scroll + rows) * 3; k++) {
-      float px = this.x + 30 + (k % 3) * (tw + 6), py = top + (k / 3 - this.scroll) * (th + 4);
-      if (G.in(mx, my, px, py, tw, th)) {
-        String c = NameFx.effect(mine.get(k));
-        set(c.equals(cur) ? "" : c);
-        return true;
+      // Eimer aufnehmen
+      int n = this.count(wh);
+      for (int i = 0; i < n; i++) {
+        for (int k = -1; k <= 1; k++) {
+          float[] sl = this.slot(wh, i, k);
+          float half = 16 * U * sl[2] / 2F;
+          if (sl[2] > 0.6F && G.in(mx, my, sl[0] - half, sl[1] - half, half * 2, half * 2)) {
+            this.heldKind = wh;
+            this.heldChoice = this.choiceAt(wh, i);
+            this.hint();
+            G.sound("entity.item.pickup", 1.2F);
+            return true;
+          }
+        }
       }
     }
-    if (G.in(mx, my, cx - 90, this.y + this.h - 28, 180, 18)) {
+    float[] cb = this.clearBtn(), sb = this.shopBtn();
+    if (G.in(mx, my, cb[0], cb[1], cb[2], cb[3])) {
+      set("");
+      return true;
+    }
+    if (G.in(mx, my, sb[0], sb[1], sb[2], sb[3])) {
       Screens.now(StickerShopActivity.effects());
       return true;
     }
     return true;
   }
 
+  private void hint() {
+    if (!Loot.get().barrelHint) {
+      Loot.get().barrelHint = true;
+      Loot.get().save();
+    }
+  }
+
+  @Override
+  protected boolean onDrag(float mx, float my) {
+    if (this.dragWheel >= 0) {
+      this.pos[this.dragWheel] -= (my - this.dragLastY) / SP;
+      this.dragLastY = my;
+      return true;
+    }
+    return this.heldKind >= 0;
+  }
+
+  @Override
+  protected boolean onRelease(float mx, float my) {
+    boolean used = this.dragWheel >= 0 || this.heldKind >= 0;
+    this.dragWheel = -1;
+    if (this.heldKind >= 0) {
+      float[] nb = this.nameBox();
+      if (G.in(mx, my, nb[0] - 6, nb[1] - 16, nb[2] + 12, nb[3] + 32)) {
+        set(this.heldChoice);
+        this.appliedAt = System.currentTimeMillis();
+        G.sound("entity.player.levelup", 1.6F);
+      }
+      this.heldKind = -1;
+    }
+    return used;
+  }
+
   @Override
   protected boolean onScroll(float mx, float my, float delta) {
-    this.scroll = Math.max(0, Math.min(this.maxScroll, this.scroll + (delta < 0 ? 1 : -1)));
+    int wh = mx < this.x + this.w / 2F ? 0 : 1;
+    this.pos[wh] += delta < 0 ? 1 : -1;
+    this.hint();
     return true;
   }
 }

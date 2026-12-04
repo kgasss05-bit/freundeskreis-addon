@@ -50,6 +50,8 @@ public final class Loot {
   public boolean starterDone;
   /** Tutorial schon einmal geschlossen (danach gibt es dafuer keine Holy-Coins mehr). */
   public boolean tutorialDone;
+  /** Der Hinweis "Zieh am Fass" wurde schon einmal gezeigt. */
+  public boolean barrelHint;
   /** Welche der 5 Tutorial-Belohnungen (je 2 Holy-Coins) schon ausgezahlt wurden, als Bits. */
   public int tutorialPaid;
   /** Holz hinter dem Gluecksrad (wie bei den anderen Menues waehlbar und freischaltbar). */

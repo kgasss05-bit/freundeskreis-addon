@@ -32,7 +32,7 @@ public class StatsWidget extends SimpleHudWidget<StatsWidget.Config> {
 
   @Override
   public void render(RenderPhase phase, ScreenContext context, boolean isEditorContext, HudSize size) {
-    Stats.Summary s = Stats.summary();
+    Stats.Summary s = Stats.today();
     String[][] rows = {
         {L.t("lyrics.msg.wPlays"), String.valueOf(s.plays())},
         {L.t("lyrics.msg.wTime"), Stats.duration(s.totalMs())},

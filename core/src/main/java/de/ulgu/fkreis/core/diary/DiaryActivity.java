@@ -21,6 +21,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class DiaryActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "diary";
+  }
+
   private static final float LH = 11F;
   private static final int INK = 0xFF2C2540, SEPIA = 0xFF8A7245, SEPIA_DARK = 0xFF5D4721, ORN = 0xFFB39A62, PAGE = 0xFFF3E6C2;
 

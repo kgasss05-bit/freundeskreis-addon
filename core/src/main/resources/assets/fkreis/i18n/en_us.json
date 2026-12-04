@@ -234,6 +234,14 @@
           "name": "Song change popup",
           "description": "Shows “Now playing …” and whether lyrics are ready."
         },
+        "woodPicker": {
+          "name": "Wood type",
+          "description": "Wood type for the lyrics menu. Click one to choose it."
+        },
+        "statsMenu": {
+          "name": "Listening stats",
+          "description": "Shows what you listened to per week and overall. The live widget only counts today."
+        },
         "hideInMenus": {
           "name": "Hide in menus",
           "description": "Hides the lyrics while inventory, chat or a menu is open."
@@ -1460,6 +1468,34 @@
           "not_found": "no lyrics found",
           "instrumental": "instrumental",
           "error": "lyrics error"
+        },
+        "stats": {
+          "tabWeek": "Week",
+          "tabAll": "Total",
+          "thisWeek": "This week",
+          "lastWeek": "Last week",
+          "weekOf": "Week",
+          "none": "Nothing was played in this period yet.",
+          "sum": "Here you listened for %s, most on %s (%s) and played the song %s most often (%sx).",
+          "sumNoSong": "Here you listened for %s, most on %s (%s).",
+          "allSum": "In total you listened for %s and counted %s songs.",
+          "topWeek": "Top songs of the week",
+          "topAll": "Your top 5 overall",
+          "hint": "A song counts after 30 seconds. The data stays on your PC only.",
+          "day0": "Monday",
+          "day1": "Tuesday",
+          "day2": "Wednesday",
+          "day3": "Thursday",
+          "day4": "Friday",
+          "day5": "Saturday",
+          "day6": "Sunday",
+          "short0": "Mon",
+          "short1": "Tue",
+          "short2": "Wed",
+          "short3": "Thu",
+          "short4": "Fri",
+          "short5": "Sat",
+          "short6": "Sun"
         },
         "msg": {
           "yourStats": "Your stats",

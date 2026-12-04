@@ -17,6 +17,11 @@ import net.labymod.api.client.render.matrix.Stack;
 @AutoActivity
 public class LootActivity extends FkActivity {
 
+  @Override
+  protected String settingsKey() {
+    return "loot";
+  }
+
   /** Reihenfolge der Felder im Uhrzeigersinn, grosse und kleine Zahlen gemischt. */
   private static final int[] FIELDS = {1, 6, 3, 9, 2, 7, 10, 4, 8, 5};
   private static final int[] COLORS = {0xFFC8372D, 0xFF2F6FB5, 0xFFE08A1E, 0xFF2E9A5B, 0xFF8E44AD, 0xFFD4A017, 0xFF1F8A8A, 0xFFC2417A, 0xFF4A58C4, 0xFF6FA82E};

@@ -234,6 +234,14 @@
           "name": "Einblendung beim Songwechsel",
           "description": "Zeigt „Jetzt läuft …“ und ob die Lyrics bereit sind."
         },
+        "woodPicker": {
+          "name": "Holzart",
+          "description": "Holzart für das Lyrics-Menü. Klick eine an, um sie zu wählen."
+        },
+        "statsMenu": {
+          "name": "Hör-Statistik",
+          "description": "Zeigt, was du pro Woche und insgesamt gehört hast. Das Live-Widget zählt nur den heutigen Tag."
+        },
         "hideInMenus": {
           "name": "In Menüs ausblenden",
           "description": "Blendet die Lyrics aus, solange Inventar, Chat oder ein Menü offen ist."
@@ -1460,6 +1468,34 @@
           "not_found": "keine Lyrics gefunden",
           "instrumental": "Instrumental",
           "error": "Lyrics-Fehler"
+        },
+        "stats": {
+          "tabWeek": "Woche",
+          "tabAll": "Gesamt",
+          "thisWeek": "Diese Woche",
+          "lastWeek": "Letzte Woche",
+          "weekOf": "Woche",
+          "none": "In diesem Zeitraum wurde noch nichts gehört.",
+          "sum": "Hier hast du %s gehört, am meisten am %s (%s) und am öftesten den Song %s (%sx).",
+          "sumNoSong": "Hier hast du %s gehört, am meisten am %s (%s).",
+          "allSum": "Insgesamt hast du %s gehört und %s Songs gezählt.",
+          "topWeek": "Top Songs der Woche",
+          "topAll": "Deine Top 5 insgesamt",
+          "hint": "Ein Song zählt nach 30 Sekunden. Die Daten bleiben nur auf deinem PC.",
+          "day0": "Montag",
+          "day1": "Dienstag",
+          "day2": "Mittwoch",
+          "day3": "Donnerstag",
+          "day4": "Freitag",
+          "day5": "Samstag",
+          "day6": "Sonntag",
+          "short0": "Mo",
+          "short1": "Di",
+          "short2": "Mi",
+          "short3": "Do",
+          "short4": "Fr",
+          "short5": "Sa",
+          "short6": "So"
         },
         "msg": {
           "yourStats": "Deine Statistik",
